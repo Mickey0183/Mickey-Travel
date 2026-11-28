@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>390px 미리보기 (임시)</title>
+<style>
+  body{margin:0;background:#ded6c8;font:12px/1.5 system-ui,sans-serif;color:#5c5145}
+  .bar{padding:10px 16px;letter-spacing:.08em}
+  .frames{display:flex;gap:20px;padding:0 16px 30px;align-items:flex-start}
+  figure{margin:0}
+  figcaption{margin:0 0 6px;letter-spacing:.08em}
+  iframe{width:390px;border:0;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.18);display:block}
+</style>
+</head>
+<body>
+<div class="bar">390px PREVIEW — index.html / hiroshima-2026/index.html</div>
+<div class="frames">
+  <figure><figcaption>01 index.html</figcaption><iframe id="a" src="../index.html" title="index mobile"></iframe></figure>
+  <figure><figcaption>02 hiroshima-2026</figcaption><iframe id="b" src="../hiroshima-2026/index.html" title="hiroshima mobile"></iframe></figure>
+</div>
+<script>
+  function fit(id){
+    var f = document.getElementById(id);
+    function set(){
+      try { f.style.height = Math.max(800, f.contentDocument.documentElement.scrollHeight) + 'px'; } catch (e) {}
+    }
+    f.addEventListener('load', function(){ set(); setTimeout(set, 1500); setTimeout(set, 4000); });
+  }
+  fit('a'); fit('b');
+</script>
+</body>
+</html>
