@@ -122,6 +122,11 @@
         path: '/search',
         params: { q: '오사카', tab: 'tour' }
       },
+      'tokyo-tours': {
+        label: '도쿄 투어·티켓',
+        path: '/search',
+        params: { q: '도쿄', tab: 'tour' }
+      },
       'fukuoka-tours': {
         label: '후쿠오카 투어·티켓',
         path: '/search',
