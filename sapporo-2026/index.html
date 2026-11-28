@@ -211,6 +211,23 @@
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   @media (max-width:620px){ .grid2{grid-template-columns:1fr} }
 
+  /* 시즌 프로모션 배너 */
+  .promo{
+    margin-top:10px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+    padding:15px 18px;border:1px solid #e6dbc6;border-radius:3px;
+    background:linear-gradient(110deg,#fdf8ee,#f7efe1);transition:border-color .3s
+  }
+  .promo:hover{border-color:#d9c9ac}
+  .promo .ptag{
+    flex:0 0 auto;font-size:9.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--coral-d);border:1px solid rgba(180,81,58,.32);border-radius:2px;padding:3px 8px
+  }
+  .promo .pbody{flex:1 1 260px;min-width:0}
+  .promo h4{margin:0;font-family:'Noto Serif KR',Georgia,serif;font-size:15px;font-weight:400;letter-spacing:-.02em;color:var(--ink);line-height:1.45}
+  .promo p{margin:3px 0 0;font-size:11.8px;color:var(--ink2);line-height:1.6}
+  .promo .pgo{flex:0 0 auto;font-size:11.5px;color:var(--coral-d);border-bottom:1px solid rgba(180,81,58,.3);padding-bottom:1px;white-space:nowrap}
+  .promo:hover .pgo{border-color:var(--coral-d)}
+
   /* 담백한 인라인 링크 · 슬림 카드 */
   .alink{
     display:inline-block;font-size:11.8px;line-height:1.5;color:var(--coral-d);
