@@ -314,7 +314,7 @@
   body{
     font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
     background:var(--bg); color:var(--ink); font-size:15.5px; line-height:1.72;
-    letter-spacing:-.003em
+    letter-spacing:-.003em; word-break:keep-all; overflow-wrap:break-word
   }
   h1,h2,h3,h4,h5,.sec-head h2,.day-head h3,.panel h4,.fcard h4{font-family:'Noto Serif KR',Georgia,serif}
 
@@ -532,6 +532,8 @@
   @media (max-width:520px){
     .hero h1{font-size:26px} .hero{padding:28px 16px 24px}
     .day{margin:20px 12px 0} section{padding:24px 12px 0}
+    .panel table{min-width:480px}
+    .panel .scroll{-webkit-overflow-scrolling:touch}
   }
 
   @media print{
