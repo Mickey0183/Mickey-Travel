@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>미키 여행노트 ✈️ · 여행 가이드 모음</title>
+<meta name="description" content="직접 다녀보고 확인한 여행 가이드 모음. 히로시마 3박 4일 동선·이동·맛집 가이드와 앞으로의 여행 노트를 한곳에.">
+<meta property="og:title" content="미키 여행노트 ✈️">
+<meta property="og:description" content="동선·이동·맛집까지 한 페이지에 담은 여행 가이드 모음.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="hiroshima-2026/images/itsukushima.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%88%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#141b26; --ink2:#415065; --muted:#7c8798;
+    --bg:#f7f6f3; --card:#fff; --line:#e9e4dc;
+    --coral:#ff6b5a; --coral-d:#e2453a;
+    --emerald:#12a37f; --indigo:#5b5bd6; --amber:#f2a33c; --sky:#3aa0d8;
+    --grad:linear-gradient(120deg,#ff6b5a 0%,#ff8a5b 22%,#f2a33c 42%,#12a37f 68%,#5b5bd6 100%);
+  }
+  *{box-sizing:border-box;-webkit-text-size-adjust:100%}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink); background:var(--bg);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+    line-height:1.6; font-size:16px; -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .shell{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* ---------- header ---------- */
+  .site-head{
+    position:sticky;top:0;z-index:50;
+    background:rgba(247,246,243,.86);backdrop-filter:saturate(180%) blur(14px);
+    border-bottom:1px solid rgba(233,228,220,.9);
+  }
+  .site-head .shell{display:flex;align-items:center;justify-content:space-between;gap:14px;height:60px}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:900;letter-spacing:-.03em;font-size:17px}
+  .brand .mark{
+    width:28px;height:28px;border-radius:9px;background:var(--grad);
+    display:grid;place-items:center;font-size:15px;box-shadow:0 4px 12px rgba(226,69,58,.28)
+  }
+  .head-nav{display:flex;align-items:center;gap:6px}
+  .head-nav a{
+    font-size:13.5px;font-weight:700;color:var(--ink2);padding:7px 11px;border-radius:999px;
+    transition:background .18s,color .18s
+  }
+  .head-nav a:hover{background:#fff;color:var(--ink)}
+  .head-nav a.blog{background:#03c75a;color:#fff;box-shadow:0 4px 12px rgba(3,199,90,.24)}
+  .head-nav a.blog:hover{background:#02b451;color:#fff}
+  @media (max-width:640px){
+    .site-head .shell{height:54px;padding:0 14px}
+    .brand{font-size:15.5px}
+    .head-nav a{font-size:12.5px;padding:6px 9px}
+    .head-nav a.hide-sm{display:none}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;color:#fff;isolation:isolate}
+  .hero-bg{position:absolute;inset:0;z-index:-2}
+  .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 42%}
+  .hero-bg::after{
+    content:"";position:absolute;inset:0;
+    background:
+      linear-gradient(115deg,rgba(255,107,90,.90) 0%,rgba(226,69,58,.82) 24%,rgba(120,72,190,.78) 58%,rgba(18,163,127,.85) 100%),
+      linear-gradient(180deg,rgba(18,12,30,.20),rgba(18,12,30,.55));
+    mix-blend-mode:multiply;
+  }
+  .hero .shell{padding:64px 20px 58px;max-width:1080px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:900;
+    letter-spacing:.2em;text-transform:uppercase;background:rgba(255,255,255,.18);
+    border:1px solid rgba(255,255,255,.42);padding:5px 12px;border-radius:999px;backdrop-filter:blur(6px)
+  }
+  .hero h1{
+    margin:18px 0 10px;font-size:clamp(30px,5.6vw,52px);line-height:1.14;letter-spacing:-.04em;
+    text-shadow:0 3px 24px rgba(0,0,0,.34)
+  }
+  .hero h1 em{font-style:normal;color:#ffe3a3}
+  .hero p.lede{margin:0;max-width:520px;font-size:clamp(14px,1.9vw,16.5px);color:rgba(255,255,255,.95);text-shadow:0 1px 10px rgba(0,0,0,.4)}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+  .hero-meta span{
+    background:rgba(255,255,255,.92);color:#23303f;font-size:12.5px;font-weight:800;
+    padding:6px 13px;border-radius:999px
+  }
+  @media (max-width:640px){
+    .hero .shell{padding:44px 16px 40px}
+  }
+
+  /* ---------- section heads ---------- */
+  .sec{padding:54px 0 10px}
+  .sec-label{
+    display:inline-block;font-size:11px;font-weight:900;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--coral-d);margin-bottom:6px
+  }
+  .sec h2{margin:0 0 6px;font-size:clamp(22px,3.2vw,30px);letter-spacing:-.035em;line-height:1.25}
+  .sec .sub{margin:0 0 26px;color:var(--muted);font-size:14.5px}
+  @media (max-width:640px){ .sec{padding:40px 0 6px} }
+
+  /* ---------- featured card ---------- */
+  .featured{
+    display:grid;grid-template-columns:1.05fr 1fr;background:var(--card);
+    border:1px solid var(--line);border-radius:26px;overflow:hidden;
+    box-shadow:0 18px 44px -22px rgba(28,34,48,.28);transition:transform .3s,box-shadow .3s
+  }
+  .featured:hover{transform:translateY(-3px);box-shadow:0 26px 56px -24px rgba(28,34,48,.34)}
+  .fmedia{position:relative;min-height:340px;background:#101828;display:grid;grid-template-rows:1fr 1fr;grid-template-columns:1fr 1fr;gap:2px}
+  .fmedia a{display:block;overflow:hidden}
+  .fmedia a:first-child{grid-column:1 / -1;grid-row:1}
+  .fmedia img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .fmedia a:hover img{transform:scale(1.05)}
+  .fmedia .flip{position:absolute;left:14px;top:14px;z-index:2}
+  .fmedia .flip span{
+    display:inline-block;background:rgba(255,255,255,.94);color:#1c2634;font-size:11.5px;font-weight:900;
+    letter-spacing:.06em;padding:5px 11px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.18)
+  }
+  .fbody{padding:30px 30px 30px 28px;display:flex;flex-direction:column}
+  .badge{
+    align-self:flex-start;font-size:11.5px;font-weight:900;letter-spacing:.04em;
+    color:#8a3a12;background:#fff1e3;border:1px solid #ffdcc0;padding:4px 10px;border-radius:999px
+  }
+  .fbody h3{margin:14px 0 8px;font-size:clamp(20px,2.6vw,26px);line-height:1.3;letter-spacing:-.03em}
+  .fdate{display:flex;align-items:center;gap:7px;margin:0 0 12px;font-size:13.5px;font-weight:800;color:var(--indigo)}
+  .fbody p.desc{margin:0 0 16px;font-size:14px;color:var(--ink2)}
+  .tagrow{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
+  .tagrow span{
+    font-size:12px;font-weight:700;color:#3c4a5c;background:#f2f4f8;border:1px solid #e6eaf1;
+    padding:4px 9px;border-radius:8px
+  }
+  .actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:auto}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    font-size:14px;font-weight:800;padding:12px 20px;border-radius:14px;
+    transition:transform .18s,box-shadow .18s,background .18s
+  }
+  .btn:active{transform:scale(.98)}
+  .btn.primary{background:var(--coral);color:#fff;box-shadow:0 10px 22px -10px rgba(226,69,58,.85)}
+  .btn.primary:hover{background:var(--coral-d)}
+  .btn.ghost{background:#fff;color:var(--ink);border:1.6px solid var(--line)}
+  .btn.ghost:hover{background:#faf7f2;border-color:#dcd5c9}
+  @media (max-width:820px){
+    .featured{grid-template-columns:1fr;border-radius:22px}
+    .fmedia{min-height:260px;grid-template-rows:1fr 1fr}
+    .fbody{padding:22px 20px 24px}
+  }
+
+  /* ---------- upcoming ---------- */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .ucard{
+    position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;
+    padding:22px 20px;min-height:190px;display:flex;flex-direction:column;overflow:hidden
+  }
+  .ucard .glow{
+    position:absolute;inset:-40% -30% auto auto;width:190px;height:190px;border-radius:50%;
+    filter:blur(26px);opacity:.5
+  }
+  .ucard.sapporo .glow{background:#8fd4ff}
+  .ucard.osaka .glow{background:#ffc98f}
+  .ucard.fukuoka .glow{background:#a8f0d4}
+  .ucard .flag{font-size:24px;line-height:1}
+  .ucard h3{margin:12px 0 4px;font-size:17px;letter-spacing:-.025em;position:relative}
+  .ucard p{margin:0;font-size:13px;color:var(--muted);position:relative}
+  .ucard .soon{
+    margin-top:auto;align-self:flex-start;font-size:11.5px;font-weight:900;color:#5a6474;
+    background:#f3f4f7;border:1px dashed #d8dce4;padding:4px 10px;border-radius:999px;position:relative
+  }
+  @media (max-width:820px){ .grid{grid-template-columns:1fr 1fr;gap:14px} }
+  @media (max-width:520px){ .grid{grid-template-columns:1fr} }
+
+  /* ---------- blog band ---------- */
+  .blog-band{
+    margin-top:56px;border-radius:26px;padding:34px 30px;color:#fff;position:relative;overflow:hidden;
+    background:linear-gradient(120deg,#0f9b73 0%,#12a37f 45%,#2c7fb8 100%);
+    display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap
+  }
+  .blog-band::after{
+    content:"✈";position:absolute;right:18px;bottom:-38px;font-size:150px;opacity:.13;line-height:1
+  }
+  .blog-band h3{margin:0 0 6px;font-size:clamp(19px,2.6vw,24px);letter-spacing:-.03em}
+  .blog-band p{margin:0;font-size:14px;color:rgba(255,255,255,.9)}
+  .blog-band .btn{background:#fff;color:#0b8567;box-shadow:0 10px 24px -12px rgba(0,0,0,.5);position:relative}
+  .blog-band .btn:hover{background:#f2fffa}
+
+  /* ---------- footer ---------- */
+  footer{margin-top:44px;border-top:1px solid var(--line);padding:30px 0 46px}
+  .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+  .foot .fbrand{font-weight:900;letter-spacing:-.03em;display:flex;align-items:center;gap:8px}
+  .foot .fbrand .mark{width:22px;height:22px;border-radius:7px;background:var(--grad);display:grid;place-items:center;font-size:12px}
+  .foot small{color:var(--muted);font-size:12.5px}
+  .foot .fl{display:flex;gap:14px;font-size:13px;font-weight:800}
+  .foot .fl a{color:var(--ink2);border-bottom:2px solid transparent;padding-bottom:1px}
+  .foot .fl a:hover{color:var(--ink);border-color:var(--coral)}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="shell">
+    <a class="brand" href="./"><span class="mark">✈️</span> 미키 여행노트</a>
+    <nav class="head-nav">
+      <a class="hide-sm" href="#guides">여행 가이드</a>
+      <a class="hide-sm" href="#upcoming">다음 여행</a>
+      <a class="blog" href="https://blog.naver.com/pkh830" target="_blank" rel="noopener">네이버 블로그 ↗</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-bg"><img src="hiroshima-2026/images/itsukushima.jpg" alt="미야지마 이쓰쿠시마 신사"></div>
+  <div class="shell">
+    <span class="eyebrow">Travel Notes · 2026</span>
+    <h1>직접 가보고 확인한 여정을<br><em>한 페이지</em>에 담았습니다</h1>
+    <p class="lede">공항에서 숙소까지의 이동, 시간대별 동선, 문 열고 닫는 시간까지 확인한 맛집까지. 떠나기 전에 필요한 것만 골라 정리한 여행 가이드 모음입니다.</p>
+    <div class="hero-meta">
+      <span>🗺 가이드 1편</span>
+      <span>📷 사진 24장</span>
+      <span>📄 PDF 저장 가능</span>
+      <span>📱 모바일 최적화</span>
+    </div>
+  </div>
+</section>
+
+<main>
+  <div class="shell">
+
+    <section class="sec" id="guides">
+      <div class="sec-label">Featured Guide</div>
+      <h2>여행 가이드</h2>
+      <p class="sub">가장 최근 여행부터 순서대로 정리합니다.</p>
+
+      <article class="featured">
+        <div class="fmedia">
+          <div class="flip"><span>2026.12.10 ~ 12.13 · 3박 4일</span></div>
+          <a href="./hiroshima-2026/" aria-label="히로시마 가이드 열기"><img src="hiroshima-2026/images/itsukushima.jpg" alt="이쓰쿠시마 신사 도리이"></a>
+          <a href="./hiroshima-2026/"><img src="hiroshima-2026/images/atomic-dome.jpg" alt="원폭 돔"></a>
+          <a href="./hiroshima-2026/"><img src="hiroshima-2026/images/nagataya.jpg" alt="나가타야 오코노미야키"></a>
+        </div>
+        <div class="fbody">
+          <span class="badge">🇯🇵 일본 · 히로시마 · 미야지마</span>
+          <h3>히로시마 · 미야지마<br>3박 4일 완벽 가이드</h3>
+          <p class="fdate">📅 2026.12.10(목) ~ 12.13(일) · 미야지마 관광 + 천연온천</p>
+          <p class="desc">공항 도착부터 호텔 체크인, 이쓰쿠시마 신사와 로프웨이, 오코노미야키 거리까지. 전차·페리·버스 타는 법과 요일별 영업시간을 확인해 시간대별 동선으로 묶었습니다.</p>
+          <div class="tagrow">
+            <span>원폭 돔</span><span>이쓰쿠시마 신사</span><span>미야지마 로프웨이</span>
+            <span>천연온천</span><span>오코노미야키</span><span>교통·요금</span>
+          </div>
+          <div class="actions">
+            <a class="btn primary" href="./hiroshima-2026/">가이드 보기 →</a>
+            <a class="btn ghost" href="./hiroshima-2026/hiroshima-3n4d-guide.pdf" download>📄 PDF 다운로드</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="sec" id="upcoming">
+      <div class="sec-label">Up Next</div>
+      <h2>다음 여행 노트</h2>
+      <p class="sub">새 가이드가 완성되는 대로 이 자리에 추가됩니다.</p>
+
+      <div class="grid">
+        <div class="ucard sapporo">
+          <div class="glow"></div>
+          <div class="flag">🇯🇵</div>
+          <h3>삿포로 · 오타루</h3>
+          <p>겨울 눈축제와 오타루 운하, 게 요리 골목</p>
+          <span class="soon">준비 중</span>
+        </div>
+        <div class="ucard osaka">
+          <div class="glow"></div>
+          <div class="flag">🇯🇵</div>
+          <h3>오사카 · 교토</h3>
+          <p>도톤보리 야경과 교토 사찰 산책 코스</p>
+          <span class="soon">준비 중</span>
+        </div>
+        <div class="ucard fukuoka">
+          <div class="glow"></div>
+          <div class="flag">🇯🇵</div>
+          <h3>후쿠오카 · 유후인</h3>
+          <p>하카타 라멘과 온천 마을 2박 3일</p>
+          <span class="soon">준비 중</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="blog-band">
+      <div>
+        <h3>여행 중의 사진과 이야기는 블로그에</h3>
+        <p>가이드에 담지 못한 풍경과 후기는 <b>미키 여행노트</b> 블로그에서 이어집니다.</p>
+      </div>
+      <a class="btn" href="https://blog.naver.com/pkh830" target="_blank" rel="noopener">네이버 블로그 바로가기 ↗</a>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="shell foot">
+    <div>
+      <div class="fbrand"><span class="mark">✈️</span> 미키 여행노트</div>
+      <small>© 2026 Mickey Travel Notes. 모든 가이드는 직접 확인한 정보로 작성했습니다.</small>
+    </div>
+    <div class="fl">
+      <a href="./hiroshima-2026/">히로시마 가이드</a>
+      <a href="https://blog.naver.com/pkh830" target="_blank" rel="noopener">네이버 블로그</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
