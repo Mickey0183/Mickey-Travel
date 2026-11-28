@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f2ea">
+<title>삿포로 · 오타루 3박 4일 · 실제 여행 기록</title>
+<meta name="description" content="2025.12.10~13 삿포로·오타루 3박 4일. 공항리무진과 스스키노 숙소, 호헤이쿄 온천·오타루 데이투어 비교, 12월 날씨와 옷차림까지 직접 다녀온 기록.">
+<meta property="og:title" content="삿포로 · 오타루 3박 4일 · 실제 여행 기록">
+<meta property="og:description" content="눈 내리는 호헤이쿄 노천탕, 오타루 운하, 시로이 코이비토 파크 야경. 12월 삿포로 3박 4일 동선과 요금.">
+<meta property="og:image" content="https://mickey0183.github.io/Mickey-Travel/sapporo-2026/photos/hero-beer-museum-tree.jpg">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Serif+KR:wght@300;400;500;600&display=swap">
+<style>
+  :root{
+    --ink:#1a1613; --ink2:#4a423a; --muted:#8b8378;
+    --paper:#f6f2ea; --card:#fffdf9; --line:#e5dccd;
+    --coral:#b4513a; --coral-d:#8e3b28; --coral-t:#f9ece7;
+    --frost:#3d6b7d; --frost-d:#2c5261; --frost-t:#eaf1f3;
+    --gold:#a9762f; --gold-d:#8a5d20;
+  }
+  *{box-sizing:border-box;-webkit-text-size-adjust:100%}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+    background:var(--paper); color:var(--ink); font-size:15.5px; line-height:1.72;
+    letter-spacing:-.003em; word-break:keep-all; overflow-wrap:break-word;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact
+  }
+  h1,h2,h3,h4,h5{font-family:'Noto Serif KR',Georgia,serif}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%}
+  .num{font-family:'Instrument Serif',Georgia,serif;font-variant-numeric:tabular-nums}
+  .wrap{max-width:880px;margin:0 auto;padding-bottom:30px}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;color:#fff;padding:38px 22px 34px;overflow:hidden}
+  .hero .bg{position:absolute;inset:0;background:url("photos/hero-beer-museum-tree.jpg") center 42%/cover no-repeat}
+  .hero .veil{position:absolute;inset:0;background:linear-gradient(122deg,rgba(18,26,32,.9) 0%,rgba(38,56,66,.72) 46%,rgba(28,24,20,.9) 100%)}
+  .hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,16,20,.14),rgba(12,16,20,.5))}
+  .hero>*:not(.bg):not(.veil):not(.shade){position:relative;z-index:2}
+  .kicker{
+    display:inline-block;font-size:10px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;
+    padding:5px 11px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);
+    border-radius:2px;backdrop-filter:blur(6px)
+  }
+  .hero h1{margin:15px 0 8px;font-size:34px;font-weight:500;line-height:1.28;letter-spacing:-.038em;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+  .hero h1 em{font-style:normal;color:#e9d3ae}
+  .hero .sub{font-size:13px;line-height:1.8;color:rgba(250,246,240,.88);margin:0 0 18px;max-width:34em}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{background:rgba(250,247,241,.94);color:#2b241d;border-radius:2px;padding:5px 10px;font-size:11.5px;font-weight:500;box-shadow:0 1px 3px rgba(0,0,0,.14)}
+  .chip b{font-weight:700}
+
+  /* ---------- photo strip ---------- */
+  .strip{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:4px;background:var(--card)}
+  .strip figure{margin:0;position:relative;aspect-ratio:1/1;overflow:hidden;border-radius:3px}
+  .strip img{width:100%;height:100%;object-fit:cover;display:block}
+  .strip figcaption{
+    position:absolute;left:0;right:0;bottom:0;padding:12px 4px 4px;font-size:8.5px;line-height:1.25;
+    color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.78));text-align:center;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+  }
+
+  /* ---------- home bar + nav ---------- */
+  .homebar{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:10px 16px;background:rgba(255,253,249,.96);border-bottom:1px solid var(--line)
+  }
+  .homebar a{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:500;color:var(--ink2)}
+  .homebar a.home{color:var(--ink);font-weight:600}
+  .homebar a.home .ar{color:var(--coral-d);font-size:14px;line-height:1}
+  .homebar a.blog{background:#f1ece2;color:var(--ink);padding:5px 11px;border-radius:2px;font-weight:600}
+  .homebar a.blog:hover{background:#e7e0d3}
+
+  .nav{
+    position:sticky;top:0;z-index:20;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;
+    padding:10px 12px;background:rgba(246,242,234,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)
+  }
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{
+    flex:0 0 auto;font-size:11.5px;font-weight:600;letter-spacing:.02em;padding:6px 12px;
+    border-radius:2px;border:1px solid transparent;white-space:nowrap
+  }
+  .nav a.n1{background:var(--coral);color:#fff}
+  .nav a.n2{background:var(--frost);color:#fff}
+  .nav a.n3{background:var(--gold);color:#fff}
+  .nav a.nx{background:transparent;color:var(--ink2);border-color:var(--line)}
+  .nav a.nx:hover{background:#fff;color:var(--ink)}
+
+  /* ---------- sections ---------- */
+  section{padding:30px 18px 4px}
+  section[id],.day[id]{scroll-margin-top:60px}
+  .sec-head{display:flex;align-items:center;gap:8px;margin-bottom:5px;padding-top:6px;border-top:1px solid var(--line);flex-wrap:wrap}
+  .sec-head h2{font-size:21px;font-weight:500;letter-spacing:-.03em;line-height:1.4;margin:0}
+  .sec-head .tag{
+    font-size:9px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--coral-d);border:1px solid rgba(180,81,58,.32);padding:3px 9px;border-radius:2px
+  }
+  .sec-desc{font-size:12.8px;line-height:1.8;color:var(--muted);margin:4px 0 16px}
+
+  /* ---------- day card ---------- */
+  .day{
+    margin:26px 18px 0;border:1px solid var(--line);border-radius:4px;background:var(--card);overflow:hidden;
+    box-shadow:0 1px 2px rgba(26,22,19,.03),0 24px 48px -38px rgba(26,22,19,.55)
+  }
+  .day-head{position:relative;padding:22px 20px 20px;color:#fff;background-size:cover;background-position:center 55%}
+  .day-head .veil{position:absolute;inset:0}
+  .day-head>*:not(.veil){position:relative;z-index:1}
+  .d1 .day-head .veil{background:linear-gradient(120deg,rgba(26,22,18,.88),rgba(92,48,32,.72) 58%,rgba(44,30,24,.9))}
+  .d2 .day-head .veil{background:linear-gradient(120deg,rgba(16,28,32,.88),rgba(32,72,86,.72) 58%,rgba(22,36,42,.9))}
+  .d3 .day-head .veil{background:linear-gradient(120deg,rgba(24,24,32,.88),rgba(58,54,86,.7) 58%,rgba(28,26,40,.9))}
+  .d4 .day-head .veil{background:linear-gradient(120deg,rgba(28,26,20,.88),rgba(84,62,30,.72) 58%,rgba(40,32,22,.9))}
+  .day-head .no{
+    display:inline-block;font-size:9.5px;font-weight:600;letter-spacing:.22em;
+    padding:3px 8px;border-radius:2px;border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.14)
+  }
+  .day-head h3{margin:10px 0 6px;font-size:21px;font-weight:500;line-height:1.34;letter-spacing:-.03em;text-shadow:0 2px 12px rgba(0,0,0,.32)}
+  .day-head .meta{font-size:11.8px;color:rgba(250,246,240,.86)}
+  .day-body{padding:6px 18px 20px}
+
+  .point{
+    margin:16px 0 6px;padding:12px 14px;border-radius:3px;font-size:12.8px;line-height:1.8;
+    background:var(--coral-t);border:1px solid #eed6cd;color:#7c3a28
+  }
+  .d2 .point{background:var(--frost-t);border-color:#d4e2e7;color:#2b5261}
+  .d3 .point{background:#eeedf5;border-color:#dcd9ea;color:#43406e}
+  .d4 .point{background:#faf2e4;border-color:#ecdcc0;color:#7a5a24}
+  .point b{font-weight:700;color:inherit}
+
+  /* ---------- timeline ---------- */
+  .tl{list-style:none;margin:14px 0 0;padding:0;position:relative}
+  .tl:before{content:"";position:absolute;left:53px;top:8px;bottom:8px;width:1px;background:var(--line)}
+  .tl>li{position:relative;padding:14px 0 14px 70px}
+  .tl .t{
+    position:absolute;left:0;top:16px;width:46px;text-align:right;
+    font-family:'Pretendard Variable',Pretendard,sans-serif;font-size:12px;font-weight:700;
+    color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:.01em
+  }
+  .tl .dot{position:absolute;left:48.5px;top:21px;width:11px;height:11px;border-radius:50%;background:var(--card);border:2px solid var(--coral)}
+  .d2 .tl .dot{border-color:var(--frost)}
+  .d3 .tl .dot{border-color:#5b5790}
+  .d4 .tl .dot{border-color:var(--gold)}
+  .tl .dot.food{background:var(--coral)}
+  .ttl{font-size:15px;font-weight:600;letter-spacing:-.015em;line-height:1.5}
+  .ttl small{font-size:11px;font-weight:400;color:var(--muted);margin-left:4px}
+  .desc{font-size:13.2px;line-height:1.8;color:var(--ink2);margin:5px 0 0}
+  .desc .note{font-size:12px;color:var(--muted)}
+  .desc b{color:var(--ink)}
+  .ride{
+    display:block;margin:8px 0 0;border-radius:3px;background:#f8f5ef;border:1px solid var(--line);
+    font-size:11.8px;line-height:1.7;color:var(--ink2);padding:8px 10px
+  }
+  .badge{display:inline-block;border-radius:2px;color:#fff;font-size:10px;font-weight:700;letter-spacing:.06em;padding:2px 7px;margin-right:4px}
+  .badge.bus{background:#3d6b7d} .badge.sub{background:#4a6a8a} .badge.jr{background:#2f6098}
+  .badge.walk{background:#7b7a6e} .badge.time{background:#3f6b52} .badge.shut{background:#9b4a3c}
+  .board{
+    display:block;margin:8px 0 0;border-radius:3px;background:#f6f4ee;border:1px solid var(--line);
+    font-size:12px;line-height:1.75;color:var(--ink2);padding:8px 10px
+  }
+  .board .lbl{color:var(--coral-d);letter-spacing:.12em;font-weight:700;margin-right:5px}
+  .board b{color:var(--ink)}
+  .why{
+    display:block;margin:8px 0 0;padding:8px 10px;border-left:2px solid var(--coral);
+    background:#fbf4ef;color:#7c4530;font-size:12.2px;line-height:1.75
+  }
+  .why b{color:#5f3121}
+
+  .shot{margin:10px 0 0;border-radius:3px;overflow:hidden;background:#eee8dd}
+  .shot img{display:block;width:100%;height:auto}
+  .shot figcaption{font-size:11px;color:var(--muted);padding:6px 2px 0}
+  .shots{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .shots figure{margin:0;border-radius:3px;overflow:hidden;background:#eee8dd}
+  .shots img{display:block;width:100%;height:100%;aspect-ratio:4/3;object-fit:cover}
+  .shots figcaption{font-size:10.5px;color:var(--muted);padding:5px 2px 0;line-height:1.5}
+
+  /* ---------- panel / table ---------- */
+  .panel{
+    margin:16px 0 0;padding:16px 15px;border:1px solid var(--line);border-radius:4px;background:var(--card)
+  }
+  .panel h4{margin:0 0 8px;font-size:14.5px;font-weight:500;letter-spacing:-.02em}
+  .panel h4 .ico{display:inline-block;margin-right:6px;background:#f2ede4;border-radius:2px;padding:1px 6px;font-size:12px}
+  .panel p{margin:8px 0 0;font-size:13px;line-height:1.8;color:var(--ink2)}
+  .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -2px}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.6}
+  th{
+    text-align:left;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--muted);background:#f7f4ee;border-bottom:1px solid var(--line);padding:7px 8px;white-space:nowrap
+  }
+  td{padding:8px;border-bottom:1px solid #f0ebe2;color:var(--ink2);vertical-align:top}
+  td b{color:var(--ink)}
+  tbody tr:nth-child(even) td{background:#fcfaf6}
+  tfoot td{background:var(--frost-t);color:#2b5261}
+
+  ul.check{list-style:none;margin:8px 0 0;padding:0}
+  ul.check li{position:relative;padding:5px 0 5px 22px;font-size:12.8px;line-height:1.7;color:var(--ink2)}
+  ul.check li:before{
+    content:"";position:absolute;left:0;top:10px;width:11px;height:11px;border:1px solid #cbbfae;border-radius:2px;background:#fffdf9
+  }
+
+  .callout{
+    margin:16px 0 0;padding:12px 14px;border-radius:3px;border:1px solid #ecdfc4;
+    background:linear-gradient(135deg,#fdf8ee,#fbf3e2);color:#6d5327;font-size:12.6px;line-height:1.8
+  }
+  .callout b{color:#5a441e}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media (max-width:620px){ .grid2{grid-template-columns:1fr} }
+
+  /* 마이리얼트립 버튼 */
+  .mrt{
+    display:inline-flex;align-items:center;gap:7px;margin-top:10px;
+    padding:7px 13px;border:1px solid rgba(180,81,58,.38);border-radius:2px;
+    background:#fffdf9;color:var(--coral-d);
+    font-size:11.8px;font-weight:600;letter-spacing:.01em;line-height:1.3;
+    transition:background .25s,color .25s,border-color .25s
+  }
+  .mrt:before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.8;flex:0 0 auto}
+  .mrt .ar{font-family:'Instrument Serif',Georgia,serif;font-size:13px;line-height:1;opacity:.8}
+  .mrt:hover{background:var(--coral-d);border-color:var(--coral-d);color:#fff}
+
+  .book-intro{
+    font-size:12.8px;line-height:1.8;color:var(--ink2);
+    background:#f7f4ee;border:1px solid var(--line);border-radius:4px;
+    padding:12px 14px;margin:0 0 14px
+  }
+  .book-intro b{color:var(--ink);font-weight:600}
+  .book-grid{display:grid;gap:9px}
+  .book{
+    display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;
+    background:var(--card);border:1px solid var(--line);border-radius:4px;padding:15px 16px;
+    transition:border-color .3s,box-shadow .3s
+  }
+  .book:hover{border-color:#d9cfbd;box-shadow:0 20px 36px -34px rgba(26,22,19,.6)}
+  .book .k{display:block;font-size:9.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--coral-d);margin-bottom:5px}
+  .book h5{margin:0;font-size:14.5px;font-weight:500;letter-spacing:-.02em;line-height:1.5}
+  .book p{margin:6px 0 0;font-size:12.3px;line-height:1.7;color:var(--ink2)}
+  .book .mrt{margin-top:0;white-space:nowrap}
+  .partner-note{font-size:11.3px;line-height:1.8;color:var(--muted);margin:14px 0 0}
+  .partner-note b{color:var(--ink2);font-weight:600}
+  @media (max-width:560px){
+    .book{grid-template-columns:1fr;gap:10px;padding:14px}
+    .book .mrt{justify-self:start}
+  }
+
+  /* B조 비교 카드 */
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  @media (max-width:620px){ .vs{grid-template-columns:1fr} }
+  .vs .col{border:1px solid var(--line);border-radius:3px;padding:13px 14px;background:#fdfbf6}
+  .vs .col.pick{border-color:#c8dbe1;background:#f4f9fa}
+  .vs h5{margin:0 0 4px;font-size:13.8px;font-weight:600;letter-spacing:-.02em}
+  .vs .who{font-size:10px;font-weight:700;letter-spacing:.12em;color:var(--coral-d);text-transform:uppercase}
+  .vs .col.pick .who{color:var(--frost-d)}
+  .vs ul{margin:8px 0 0;padding-left:16px;font-size:12.4px;line-height:1.75;color:var(--ink2)}
+  .vs .price{font-size:11.6px;color:var(--muted);margin-top:8px}
+
+  /* footer */
+  .foot{font-size:11.3px;line-height:1.9;color:var(--muted);padding:32px 20px 16px}
+  .foot b{color:var(--ink2)}
+  .foot a{color:var(--coral-d);border-bottom:1px solid rgba(180,81,58,.3)}
+  .foot .credits{margin-top:10px;font-size:10.8px;line-height:1.85}
+
+  @media (max-width:520px){
+    .hero h1{font-size:27px} .hero{padding:30px 16px 26px}
+    .day{margin:22px 12px 0} section{padding:26px 13px 0}
+    .panel table{min-width:430px}
+    .day-body{padding:2px 14px 18px}
+    .tl>li{padding-left:62px} .tl:before{left:47px} .tl .dot{left:42.5px} .tl .t{width:40px}
+  }
+
+  @media print{
+    .nav,.homebar,.mrt,.book,#book,.partner-note{display:none !important}
+    body{background:#fff;font-size:9.6pt}
+    .wrap{max-width:none}
+    .day{break-inside:avoid;box-shadow:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <div class="bg"></div>
+    <div class="veil"></div>
+    <div class="shade"></div>
+    <span class="kicker">Sapporo &amp; Otaru · Winter 2025</span>
+    <h1>삿포로 · 오타루<br><em>3박 4일</em>, 눈 내리는 노천탕</h1>
+    <p class="sub">2025년 12월 10일—13일. 스스키노에 묵고, 둘째 날은 호헤이쿄 온천과 오타루, 시로이 코이비토 파크를 하루에 도는 버스투어로. 현장에서 확인한 요금과 시간 그대로 정리했습니다.</p>
+    <div class="chips">
+      <span class="chip"><b>3박 4일</b> 12.10—12.13</span>
+      <span class="chip">스스키노 그랑벨호텔</span>
+      <span class="chip">호헤이쿄 온천 데이투어</span>
+      <span class="chip">12월 폭설 · 안면마스크</span>
+    </div>
+  </header>
+
+  <div class="strip">
+    <figure><img src="photos/hero-beer-museum-tree.jpg" alt="삿포로 맥주 박물관 앞마당의 크리스마스 트리" loading="eager"><figcaption>맥주박물관 앞 전나무</figcaption></figure>
+    <figure><img src="photos/beer-museum-kettle.jpg" alt="삿포로 맥주 박물관의 구리 자비솥" loading="lazy"><figcaption>구리 자비솥</figcaption></figure>
+    <figure><img src="photos/tasting-flight.jpg" alt="맥주 3종 시음 세트" loading="lazy"><figcaption>3종 시음 1,200엔</figcaption></figure>
+    <figure><img src="photos/tasting-hall.jpg" alt="맥주 박물관 테이스팅 홀" loading="lazy"><figcaption>테이스팅 홀</figcaption></figure>
+    <figure><img src="photos/snow-street.jpg" alt="눈 덮인 삿포로 주택가" loading="lazy"><figcaption>스스키노 가는 길</figcaption></figure>
+  </div>
+
+  <div class="homebar">
+    <a class="home" href="../"><span class="ar">←</span> 미키 여행노트</a>
+    <a class="blog" href="https://blog.naver.com/pkh830" target="_blank" rel="noopener">블로그 원문 ↗</a>
+  </div>
+
+  <nav class="nav" aria-label="페이지 목차">
+    <a class="nx" href="#plan">일정 한눈에</a>
+    <a class="n1" href="#day1">1일차</a>
+    <a class="n2" href="#day2">2일차</a>
+    <a class="nx" href="#day34">3·4일차</a>
+    <a class="n3" href="#weather">날씨·옷차림</a>
+    <a class="nx" href="#book">예약</a>
+  </nav>
+
+  <!-- ================= OVERVIEW ================= -->
+  <section id="plan">
+    <div class="sec-head"><span class="tag">Overview</span><h2>3박 4일, 이렇게 움직였습니다</h2></div>
+    <p class="sec-desc">삿포로 시내 2일, 데이투어 1일, 귀국 1일. 겨울이라 일정을 빽빽하게 잡지 않은 게 결과적으로 좋았습니다. 눈이 쏟아진 날은 이동 시간이 한 시간씩 늘어납니다.</p>
+
+    <div class="point">
+      <b>이 여행의 중심은 2일차.</b> 조잔케이 료칸에 묵는 대신, 호헤이쿄 온천과 오타루를 하루에 도는 일일 버스투어를 넣었습니다.
+      눈 내리는 노천탕이 목적이었고, 운전 걱정 없이 세 곳을 옮길 수 있다는 점이 결정적이었습니다.
+    </div>
+
+    <div class="panel">
+      <h4><span class="ico">🗓</span>4일 요약</h4>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>날짜</th><th>하루의 핵심</th><th>대표 시간</th><th>먹은 것</th></tr></thead>
+          <tbody>
+            <tr><td><b>12.10 수</b></td><td>신치토세 → 리무진 → 스스키노 체크인 → 삿포로 맥주 박물관</td><td class="num">15:10 / 18:30</td><td>맥주 3종 시음</td></tr>
+            <tr><td><b>12.11 목</b></td><td>호헤이쿄 온천 → 오타루 → 시로이 코이비토 파크 야경</td><td class="num">08:30 / 18:30</td><td>인도 카레 · 말차 디저트</td></tr>
+            <tr><td><b>12.12 금</b></td><td>오도리 · 타누키코지 · 스스키노, 시내 하루</td><td class="num">10:00 / 19:00</td><td>수프카레 · 징기스칸</td></tr>
+            <tr><td><b>12.13 토</b></td><td>체크아웃 → 공항 리무진 → 귀국</td><td class="num">08:30 / 11:00</td><td>공항에서 기념품</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h4><span class="ico">💴</span>현장에서 낸 돈 (1인 기준, 2025년 12월)</h4>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>항목</th><th>요금</th><th>비고</th></tr></thead>
+          <tbody>
+            <tr><td>공항 리무진 (신치토세 → 스스키노)</td><td class="num">1,300~1,500엔</td><td>버스 회사·정류장에 따라 다름</td></tr>
+            <tr><td>지하철</td><td class="num">210~290엔</td><td>1~3구간. 스스키노↔오도리 210엔</td></tr>
+            <tr><td>삿포로 맥주 박물관 3종 시음</td><td class="num">1,200엔</td><td>2026년 7월부터 일반 관람 유료(1,000엔)</td></tr>
+            <tr><td>호헤이쿄 온천 입욕</td><td class="num">1,300엔</td><td>수건은 220엔 / 대형 500엔</td></tr>
+            <tr><td>시로이 코이비토 파크 유료 구역</td><td class="num">1,200엔</td><td>야경·기념품만 보면 무료 구역으로 충분</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="font-size:12px;color:var(--muted)">데이투어·숙소·항공은 예약 시점 가격이 달라 아래 <a href="#book" style="border-bottom:1px solid rgba(180,81,58,.3);color:var(--coral-d)">예약</a> 항목에 링크로 모았습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= DAY 1 ================= -->
+  <div class="day d1" id="day1">
+    <div class="day-head" style="background-image:url('photos/snow-street.jpg')">
+      <div class="veil"></div>
+      <div class="no">DAY 1 · 12.10 수</div>
+      <h3>공항리무진 → 스스키노 → 맥주 박물관 → 첫 야경</h3>
+      <div class="meta">15:10 리무진 · 16:30 체크인 · 18:30 맥주 박물관</div>
+    </div>
+    <div class="day-body">
+      <div class="point">
+        <b>첫날은 이동과 적응.</b> 숙소가 스스키노라 삿포로역에서 내리는 JR보다 공항 리무진이 편했습니다.
+        짐을 풀고 지하철로 맥주 박물관까지 — 어두워질 무렵 도착하면 붉은 벽돌 건물과 조명이 가장 예쁩니다.
+      </div>
+
+      <ul class="tl">
+        <li>
+          <span class="t">14:40</span><span class="dot"></span>
+          <div class="ttl">신치토세 공항 도착 <small>입국·수하물 30분</small></div>
+          <p class="desc">겨울 성수기라 입국장이 붐빕니다. Visit Japan Web QR을 미리 만들어 두면 세관 줄이 짧아집니다.
+          <span class="note">이 페이지의 시간은 2025년 12월 10일 실제 동선을 기준으로 재구성한 것이니, 항공편에 맞춰 ±30분 조정하세요.</span></p>
+          <a class="mrt" href="https://myrealt.rip/18Jnb7a" data-mrt="japan-flights">항공권 최저가·할인 보기 <span class="ar">↗</span></a>
+        </li>
+        <li>
+          <span class="t">15:10</span><span class="dot"></span>
+          <div class="ttl">국제선 84번 승강장 → 호쿠토 교통 리무진 <small>스스키노 하차</small></div>
+          <p class="desc">국제선 1층을 나와 <b>84번 승강장</b>. 호쿠토 교통과 홋카이도 주오 버스가 번갈아 오고, 승차권은 1층 발매기나 카운터에서 삽니다.
+          스스키노·오도리 방면은 <b>약 70~95분</b>. 이날은 눈이 오지 않아 1시간 20분쯤 걸렸습니다.</p>
+          <span class="ride"><span class="badge bus">BUS</span>국제선 84번 → 스스키노 <b>1,300~1,500엔</b> · 약 1시간 20분 · 예약 없이 선착순</span>
+          <span class="board"><span class="lbl">타는 곳</span>국제선 1층 <b>84번</b> · 승차권은 발매기/카운터(현금·카드) · 큰 캐리어는 트렁크에</span>
+          <p class="desc"><span class="note">삿포로역 근처 숙소라면 JR 쾌속 에어포트가 37~45분·1,230엔으로 더 빠릅니다. 스스키노·나카지마공원 쪽이면 리무진이 유리합니다.</span></p>
+        </li>
+        <li>
+          <span class="t">16:30</span><span class="dot"></span>
+          <div class="ttl">스스키노 그랑벨호텔 체크인 <small>미나미5조 니시2초메</small></div>
+          <p class="desc">스스키노 한복판, 지하철 스스키노역에서 도보 3분. 이 호텔의 이유는 <b>최상층 노천탕</b> 하나입니다.
+          크지 않지만 눈 맞으며 몸을 녹일 수 있어 매일 들렀습니다. 방은 좁고 뷰는 기대하지 않는 편이 좋습니다.</p>
+          <span class="ride"><span class="badge walk">STAY</span>삿포로시 주오구 미나미5조 니시2초메 6-2 · 최상층 노천탕 · 조식·피트니스 있음</span>
+          <figure class="shot"><img src="photos/hotel-snow-view.jpg" alt="호텔에서 내려다본 눈 덮인 삿포로 시내" loading="lazy"><figcaption>숙소 창밖. 눈이 그친 아침의 지붕들.</figcaption></figure>
+        </li>
+        <li>
+          <span class="t">17:40</span><span class="dot"></span>
+          <div class="ttl">맥주 박물관으로 <small>지하철 + 도보 25분</small></div>
+          <p class="desc">스스키노에서 지하철로 25분 남짓, 내려서 10분쯤 걷습니다. 눈 덮인 주택가와 놀이터를 지나다 보면 붉은 벽돌 건물이 나옵니다.
+          길을 따라 걷는 것 자체가 이 동네의 겨울을 보는 일입니다.</p>
+          <span class="ride"><span class="badge sub">SUB</span>스스키노 → (환승) → 히가시구청 앞 권역 · 도보 포함 약 25분 · 250~290엔</span>
+        </li>
+        <li>
+          <span class="t">18:30</span><span class="dot"></span>
+          <div class="ttl">삿포로 맥주 박물관 <small>11:00–18:00 / 테이스팅 18:30까지</small></div>
+          <p class="desc">1876년 홋카이도 개척사가 세운 관영 양조장이 시작입니다. 전시관에는 당시의 구리 자비솥과 시대별 병·라벨이 이어집니다.
+          로고의 빨간 별은 개척사의 별 문양에서 왔다는 것도 여기서 알게 됩니다.</p>
+          <div class="shots">
+            <figure><img src="photos/beer-museum-kettle.jpg" alt="구리색 자비솥" loading="lazy"><figcaption>관람의 중심, 구리 자비솥</figcaption></figure>
+            <figure><img src="photos/beer-museum-exhibit2.jpg" alt="맥주 박물관 전시관" loading="lazy"><figcaption>1876년부터 이어진 전시</figcaption></figure>
+          </div>
+          <span class="board"><span class="lbl">입장</span>2025년 방문 당시 무료 → <b>2026년 7월부터 성인 1,000엔</b> · 관람 11:00–18:00</span>
+        </li>
+        <li>
+          <span class="t">19:30</span><span class="dot food"></span>
+          <div class="ttl">테이스팅 홀 · 3종 비교 시음 <small>1,200엔</small></div>
+          <p class="desc"><b>쿠로라벨 · 삿포로 클래식 · 개척사</b> 세 잔을 나란히 받습니다. 클래식은 홋카이도 한정이라 여기서만 마셔 볼 수 있고,
+          개척사는 여과하지 않은 맛이 남습니다. 직원이 전용 탭에서 직접 따라 줍니다.</p>
+          <div class="shots">
+            <figure><img src="photos/tasting-flight.jpg" alt="맥주 세 잔이 놓인 나무 트레이" loading="lazy"><figcaption>3종 시음 세트 1,200엔</figcaption></figure>
+            <figure><img src="photos/beer-pour.jpg" alt="직원이 맥주를 따르는 모습" loading="lazy"><figcaption>전용 탭에서 한 잔씩</figcaption></figure>
+          </div>
+          <a class="mrt" href="https://www.myrealtrip.com/" data-mrt="sapporo-city-tour">삿포로 시내 투어 상품 보기 <span class="ar">↗</span></a>
+        </li>
+        <li>
+          <span class="t">21:00</span><span class="dot"></span>
+          <div class="ttl">스스키노로 복귀 · 늦은 저녁</div>
+          <p class="desc">돌아와서는 호텔 최상층 노천탕. 눈이 오는 날이면 하늘에서 눈송이가 떨어지는 걸 보며 앉아 있게 됩니다.
+          스스키노 골목은 자정까지도 국수집과 이자카야가 열려 있어 첫날 저녁을 놓쳐도 괜찮습니다.</p>
+        </li>
+      </ul>
+
+      <div class="panel">
+        <h4><span class="ico">🍺</span>삿포로 맥주 박물관 기본 정보</h4>
+        <div class="scroll">
+          <table>
+            <tbody>
+              <tr><td><b>주소</b></td><td>삿포로시 히가시구 기타7조 히가시9초메 1-1</td></tr>
+              <tr><td><b>관람</b></td><td>11:00–18:00 (테이스팅 홀 18:30까지)</td></tr>
+              <tr><td><b>입장료</b></td><td>2025년 무료 → 2026년 7월부터 성인 1,000엔</td></tr>
+              <tr><td><b>3종 시음</b></td><td>1,200엔 (쿠로라벨·클래식·개척사)</td></tr>
+              <tr><td><b>가는 법</b></td><td>지하철 + 도보 약 25분 / 삿포로역에서 버스·택시도 가능</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= DAY 2 ================= -->
+  <div class="day d2" id="day2">
+    <div class="day-head" style="background-image:url('photos/shiroi-park.jpg')">
+      <div class="veil"></div>
+      <div class="no">DAY 2 · 12.11 목</div>
+      <h3>호헤이쿄 온천 → 오타루 → 시로이 코이비토 파크</h3>
+      <div class="meta">08:30 픽업 · 10:00 온천 · 14:00 오타루 · 18:30 야경</div>
+    </div>
+    <div class="day-body">
+      <div class="point">
+        <b>하루에 세 곳, 이동은 차에 맡깁니다.</b> 조잔케이까지 30km, 다시 오타루까지 45km. 눈이 쏟아지는 날 이 구간을 직접 운전하는 건 무리라고 판단했습니다.
+        온천 2시간 30분, 오타루 자유시간 2시간 30분이 주어집니다.
+      </div>
+
+      <ul class="tl">
+        <li>
+          <span class="t">08:30</span><span class="dot"></span>
+          <div class="ttl">호텔에서 도보 11분, 픽업 장소 <small>카톡으로 안내</small></div>
+          <p class="desc">가이드가 전날 카카오톡으로 탑승 장소를 다시 알려 줍니다. 스스키노 숙소에서 걸어서 11분 거리였습니다.</p>
+          <span class="board"><span class="lbl">주의</span>상품 페이지의 출발 장소가 예약 시점과 다를 수 있습니다. <b>예약 직후 가이드·판매처에 한 번 더 확인</b>하세요.</span>
+          <figure class="shot"><img src="photos/tour-van.jpg" alt="눈 덮인 도로에 세워진 투어 승합차" loading="lazy"><figcaption>이날의 차. 8인승 승합차.</figcaption></figure>
+        </li>
+        <li>
+          <span class="t">09:00</span><span class="dot"></span>
+          <div class="ttl">조잔케이로 <small>약 30km · 1시간</small></div>
+          <p class="desc">고속도로를 타고 삿포로 시내를 벗어납니다. 시내보다 눈이 훨씬 많고, 도로 옆 적설량이 눈에 띄게 달라집니다.</p>
+          <span class="ride"><span class="badge bus">TOUR</span>삿포로 시내 → 조잔케이 · 약 30km · 1시간</span>
+        </li>
+        <li>
+          <span class="t">10:00</span><span class="dot"></span>
+          <div class="ttl">호헤이쿄 온천 <small>2시간 30분 자유시간</small></div>
+          <p class="desc">이 여행의 목적지. 물을 섞거나 데우지 않고 <b>100% 원천 가케나가시</b>로 흘려보내는 온천입니다.
+          노천탕은 200명이 들어갈 수 있는 규모이고, 뜨거운 원천을 식히는 물레방아가 눈 속에 서 있습니다.
+          그날은 눈이 펑펑 쏟아져서, 물에 몸을 담그고 눈송이가 얼굴에 닿는 걸 그냥 바라보고 있었습니다.</p>
+          <span class="ride"><span class="badge time">10:00–22:30</span><span class="badge shut">당일 입욕만</span>성인 1,300엔 · 어린이 600엔 · 수건 220엔/500엔</span>
+          <span class="board"><span class="lbl">준비</span><b>수건은 챙겨 가세요.</b> 샴푸·바디워시는 비치되어 있습니다. 젖은 수건 담을 비닐봉지 하나.</span>
+        </li>
+        <li>
+          <span class="t">12:30</span><span class="dot food"></span>
+          <div class="ttl">온천 안 인도 카레 <small>한국어 메뉴판 있음</small></div>
+          <p class="desc">호헤이쿄의 또 다른 명물. 원래 삿포로에서 인도 음식점을 하던 사장이 온천을 이어받으면서 네팔 출신 요리사·직원들과 함께 옮겨 왔다고 합니다.
+          목욕 후에 먹는 카레와 초코우유 조합이 이곳의 정석입니다.</p>
+          <span class="ride"><span class="badge time">11:00–</span>온천 식당 · 한국어 메뉴판 제공 · 온천 입욕객이면 누구나</span>
+        </li>
+        <li>
+          <span class="t">12:50</span><span class="dot"></span>
+          <div class="ttl">오타루로 이동 <small>약 45km · 1시간</small></div>
+          <p class="desc">조잔케이에서 오타루로 넘는 길은 홋카이도 도도 1호선. 삿포로호와 아사리 고개를 지나는 산악도로로,
+          창밖이 계속 그림입니다. 다만 겨울엔 야간 통행 제한이나 기상 통제가 있을 수 있습니다.</p>
+          <span class="ride"><span class="badge bus">TOUR</span>조잔케이 → 오타루 · 약 45km · 1시간 · 눈길 감속</span>
+        </li>
+        <li>
+          <span class="t">14:00</span><span class="dot"></span>
+          <div class="ttl">오타루 오르골당 <small>무료 · 09:00–18:00</small></div>
+          <p class="desc">1915년에 지어진 옛 쌀 도매회사 사옥입니다. 지금은 오타루시 지정 역사적 건조물 제17호로, 일본 최대급 오르골 전문점이 들어와 있습니다.
+          높은 목조 천장 아래로 오르골 멜로디가 겹칩니다. 30~40분이면 충분히 봅니다.</p>
+          <figure class="shot"><img src="photos/orgel-hall.jpg" alt="오타루 오르골당 붉은 벽돌 건물" loading="lazy"><figcaption>오르골당. 입구 앞에 증기시계가 서 있습니다.</figcaption></figure>
+        </li>
+        <li>
+          <span class="t">15:00</span><span class="dot"></span>
+          <div class="ttl">증기시계 · 사카이마치 <small>15분마다 멜로디</small></div>
+          <p class="desc">오르골당 앞 증기시계는 1994년 밴쿠버 시계 장인이 만든 5.5m 높이의 시계로, 밴쿠버 개스타운의 증기시계와 자매입니다.
+          매시 00·15·30·45분에 증기를 뿜으며 멜로디를 연주합니다. 그 뒤로 사카이마치 거리 — 무릎 높이까지 눈이 쌓여 있었습니다.</p>
+          <div class="shots">
+            <figure><img src="photos/steam-clock.jpg" alt="증기를 뿜는 오타루 증기시계" loading="lazy"><figcaption>증기시계</figcaption></figure>
+            <figure><img src="photos/sakaimachi.jpg" alt="눈 덮인 사카이마치 거리" loading="lazy"><figcaption>사카이마치</figcaption></figure>
+          </div>
+        </li>
+        <li>
+          <span class="t">15:30</span><span class="dot food"></span>
+          <div class="ttl">사와와 말차 와라비모치 <small>사카이마치 4-14</small></div>
+          <p class="desc">눈밭에서 유일하게 초록인 가게. 말차 소프트아이스크림과, 손으로 잘라 말차 가루를 듬뿍 묻힌 와라비모치가 대표입니다.
+          인절미·젤리·말차가 겹치는 식감이라 추운 날에도 먹게 됩니다.</p>
+          <figure class="shot"><img src="photos/sawawa.jpg" alt="사와와 말차 가게 앞" loading="lazy"><figcaption>사와와 오타루점. 영업 09:30–17:30.</figcaption></figure>
+        </li>
+        <li>
+          <span class="t">16:30</span><span class="dot"></span>
+          <div class="ttl">오타루 운하 <small>집결지</small></div>
+          <p class="desc">1923년 완성된 운하. 원래는 항구의 화물을 창고까지 옮기던 물류 시설이었고, 1986년 산책로를 정비하면서 지금의 모습이 됐습니다.
+          낮에도 좋지만 해가 진 뒤 가로등이 켜질 때가 이곳의 얼굴입니다.</p>
+          <figure class="shot"><img src="photos/otaru-canal.jpg" alt="눈 내리는 오타루 운하" loading="lazy"><figcaption>운하에서 버스로 다시 집결.</figcaption></figure>
+        </li>
+        <li>
+          <span class="t">17:30</span><span class="dot"></span>
+          <div class="ttl">시로이 코이비토 파크 <small>무료 구역 + 유료 1,200엔</small></div>
+          <p class="desc">홋카이도 과자 '시로이 코이비토'를 만드는 ISHIYA의 테마파크. 해가 진 뒤 유럽풍 건물과 시계탑에 조명이 들어오면,
+          인공 눈이 아니라 그날 내린 진짜 눈 위에 빛이 반사됩니다. 실내 계단 위에서 내려다보는 전구 커튼도 놓치지 마세요.</p>
+          <span class="board"><span class="lbl">입장</span>정원·기념품점은 무료 · 제조 견학 등 유료 구역 성인 1,200엔 / 어린이 600엔 · 10:00–18:00(유료 구역 마지막 입장 16:30)</span>
+          <div class="shots">
+            <figure><img src="photos/shiroi-park.jpg" alt="시로이 코이비토 파크 야경" loading="lazy"><figcaption>겨울 일루미네이션</figcaption></figure>
+            <figure><img src="photos/shiroi-inside.jpg" alt="시로이 코이비토 파크 실내" loading="lazy"><figcaption>실내 전구 커튼</figcaption></figure>
+          </div>
+        </li>
+        <li>
+          <span class="t">19:30</span><span class="dot"></span>
+          <div class="ttl">삿포로 복귀 <small>스스키노 도착</small></div>
+          <p class="desc">돌아오는 차 안에서 잠들기 일쑤입니다. 스스키노에 내려 늦은 저녁, 그리고 다시 노천탕.
+          이날 밤부터 눈이 몰아쳐 다음 날 아침 거리는 완전히 달라져 있었습니다.</p>
+        </li>
+      </ul>
+
+      <div class="panel">
+        <h4><span class="ico">🚌</span>두 투어, 무엇이 달랐나</h4>
+        <p>둘 다 호헤이쿄 온천이 포함입니다. 갈림길은 <b>온천 뒤에 무엇을 넣느냐</b>였습니다.</p>
+        <div class="vs">
+          <div class="col pick">
+            <span class="who">내가 고른 것</span>
+            <h5>오시호 버스투어</h5>
+            <p style="font-size:12.4px;margin:4px 0 0;color:var(--ink2)">호헤이쿄 온천 + 오타루 자유시간 + 시로이 코이비토 파크 야경</p>
+            <ul>
+              <li>오타루에서 2시간 30분 자유시간</li>
+              <li>시로이 코이비토 파크 겨울 야경 포함</li>
+              <li>버스 투어라 가격 부담이 적음</li>
+              <li>대신 자유시간이 짧게 느껴질 수 있음</li>
+            </ul>
+            <p class="price">이런 분께 — 오타루 골목과 디저트, 야경 사진이 목적</p>
+            <a class="mrt" href="https://www.myrealtrip.com/" data-mrt="sapporo-oshio-tour">오시호 투어 보기 <span class="ar">↗</span></a>
+          </div>
+          <div class="col">
+            <span class="who">함께 비교한 것</span>
+            <h5>니카 위스키 소규모 투어</h5>
+            <p style="font-size:12.4px;margin:4px 0 0;color:var(--ink2)">호헤이쿄 온천 + 오타루 + 니카 위스키 요이치 증류소 (최대 8명)</p>
+            <ul>
+              <li>석탄 직화 증류소 견학·시음</li>
+              <li>8명 안팎 소규모 차량 이동</li>
+              <li>위스키 역사를 좋아한다면 압도적</li>
+              <li>시로이 코이비토 파크는 코스에 없음</li>
+            </ul>
+            <p class="price">이런 분께 — 증류소와 위스키, 조용한 소규모 이동</p>
+            <a class="mrt" href="https://www.myrealtrip.com/" data-mrt="sapporo-nikka-tour">니카 투어 보기 <span class="ar">↗</span></a>
+          </div>
+        </div>
+        <p class="note" style="font-size:12px;color:var(--muted)">니카 위스키는 1934년 홋카이도 요이치에서 시작된 브랜드입니다. 창업자 다케쓰루 마사타카는 스코틀랜드에서 양조를 배웠고,
+        이후 산토리 창업자 도리이 신지로가 그를 영입해 야마자키 증류소가 시작됐습니다. 두 회사의 뿌리가 같은 셈입니다.</p>
+      </div>
+
+      <div class="panel">
+        <h4><span class="ico">♨️</span>호헤이쿄 온천 기본 정보</h4>
+        <div class="scroll">
+          <table>
+            <tbody>
+              <tr><td><b>위치</b></td><td>삿포로시 미나미구 조잔케이 608-2 (시내에서 차로 약 1시간)</td></tr>
+              <tr><td><b>운영</b></td><td>10:00–22:30 (최종 입장 21:45) · 숙박 불가, 당일 입욕만</td></tr>
+              <tr><td><b>요금</b></td><td>성인 1,300엔 / 어린이 600엔 · 수건 220엔·500엔</td></tr>
+              <tr><td><b>수질</b></td><td>나트륨 염화물천 · 100% 가케나가시 · 분당 8,600L 용출</td></tr>
+              <tr><td><b>명물</b></td><td>인도 카레(한국어 메뉴판), 물레방아, 200명 규모 노천탕</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note" style="font-size:12px;color:var(--muted)">요금·시간은 바뀔 수 있으니 방문 전 공식 홈페이지(hoheikyo.co.jp)를 확인하세요.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= DAY 3·4 ================= -->
+  <div class="day d3" id="day34">
+    <div class="day-head" style="background-image:url('photos/odori-illumination.jpg')">
+      <div class="veil"></div>
+      <div class="no">DAY 3 · 12.12 금 / DAY 4 · 12.13 토</div>
+      <h3>시내 하루, 그리고 공항으로</h3>
+      <div class="meta">10:00 오도리 · 13:00 타누키코지 · 19:00 스스키노</div>
+    </div>
+    <div class="day-body">
+      <div class="point">
+        <b>3일차는 시내.</b> 폭설 다음 날이라 이동을 최소화하고 오도리공원—타누키코지—스스키노를 걷는 것으로 잡았습니다.
+        아래 맛집은 <b>이번 여행에서 먹은 곳이 아니라, 다음에 간다면 이 순서로</b> — 지역과 메뉴 기준으로 적었습니다.
+      </div>
+
+      <ul class="tl">
+        <li>
+          <span class="t">10:00</span><span class="dot"></span>
+          <div class="ttl">오도리공원 <small>지하철 오도리역 바로 위</small></div>
+          <p class="desc">눈이 쌓인 공원을 가로질러 삿포로 TV타워까지. 12월이면 공원 곳곳에 일루미네이션이 들어와 있고,
+          해가 진 뒤(16시 넘어)가 진짜입니다. 낮에는 눈밭 산책로로 충분히 걸을 만합니다.</p>
+          <figure class="shot"><img src="photos/odori-illumination.jpg" alt="오도리공원 겨울 일루미네이션" loading="lazy"><figcaption>오도리공원의 겨울 조명. 사진은 공개 라이선스(Wikimedia · popsaurus, CC BY 3.0).</figcaption></figure>
+        </li>
+        <li>
+          <span class="t">11:30</span><span class="dot food"></span>
+          <div class="ttl">니조시장 <small>오도리역에서 도보 5분</small></div>
+          <p class="desc">게·성게·연어알이 늘어선 시장. 아침 겸 점심으로 해산물 덮밥을 먹거나, 통째로 산 게를 그 자리에서 쪄 먹습니다.
+          겨울이라 홋카이도 게가 제철입니다.</p>
+        </li>
+        <li>
+          <span class="t">13:00</span><span class="dot"></span>
+          <div class="ttl">타누키코지 쇼핑 <small>오도리에서 도보 10분</small></div>
+          <p class="desc">삿포로에서 가장 오래된 쇼핑 골목. 눈을 맞으며 들어가면 카페·잡화·기념품점이 이어집니다.
+          삿포로 팩토리(쥬얼리·과자·잡화가 모인 상가)까지 걸어서 이어집니다.</p>
+        </li>
+        <li>
+          <span class="t">15:30</span><span class="dot food"></span>
+          <div class="ttl">수프카레 <small>삿포로 시내</small></div>
+          <p class="desc">삿포로가 시작한 음식. 루를 밥 위에 붓는 방식이라 국물처럼 마시게 됩니다.
+          이름이 알려진 집은 점심부터 줄이 길어, <b>15~16시 사이</b>에 들어가면 대기가 짧습니다.</p>
+        </li>
+        <li>
+          <span class="t">17:00</span><span class="dot"></span>
+          <div class="ttl">삿포로 TV타워 · 오도리공원 야경 <small>전망대 유료</small></div>
+          <p class="desc">공원 한가운데 서 있는 타워. 전망대에 오르면 오도리공원의 빛줄기가 일직선으로 뻗은 것이 보입니다.
+          눈이 내리는 날엔 유리에 붙은 눈송이까지 사진이 됩니다.</p>
+          <figure class="shot"><img src="photos/sapporo-tv-tower.jpg" alt="눈 내리는 밤의 삿포로 TV타워" loading="lazy"><figcaption>삿포로 TV타워. Wikimedia · Chiranthi W., CC BY-SA 4.0.</figcaption></figure>
+        </li>
+        <li>
+          <span class="t">18:30</span><span class="dot food"></span>
+          <div class="ttl">스스키노 · 미소라멘 <small>라멘 요코초</small></div>
+          <p class="desc">스스키노의 좁은 골목, 간판 하나씩 걸린 라멘집들이 모인 곳. 삿포로 미소라멘은 기름이 두껍게 떠서 식지 않습니다.
+          밖에서 20분 기다릴 각오를 하고 가면 실망이 적습니다.</p>
+          <figure class="shot"><img src="photos/susukino-night.jpg" alt="눈 내리는 스스키노 밤거리" loading="lazy"><figcaption>스스키노의 밤. 눈과 네온이 겹치는 도시.</figcaption></figure>
+        </li>
+        <li>
+          <span class="t">20:00</span><span class="dot food"></span>
+          <div class="ttl">징기스칸 <small>스스키노·오도리 주변</small></div>
+          <p class="desc">둥근 철판에 양고기를 올려 굽는 홋카이도식. 연기가 세고 옷에 냄새가 배기 때문에
+          마지막 날 전날 저녁에 두는 게 좋습니다. 술을 곁들이면 두 시간이 금방 갑니다.</p>
+        </li>
+      </ul>
+
+      <div class="panel">
+        <h4><span class="ico">✈️</span>4일차 — 공항으로</h4>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>시간</th><th>할 일</th><th>메모</th></tr></thead>
+            <tbody>
+              <tr><td class="num">08:30</td><td>체크아웃</td><td>호텔 프런트에 짐 보관 요청 가능</td></tr>
+              <tr><td class="num">09:00</td><td>스스키노 정류장 → 신치토세 공항</td><td>리무진 약 70~95분 · 1,300~1,500엔</td></tr>
+              <tr><td class="num">10:30</td><td>공항 도착 · 체크인</td><td>겨울 성수기는 수하물 줄이 깁니다</td></tr>
+              <tr><td class="num">11:00</td><td>면세·기념품</td><td>시로이 코이비토·말차 과자·위스키는 공항에도 있습니다</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note" style="font-size:12px;color:var(--muted)">눈이 많이 오는 날은 리무진이 지연됩니다. 출발 3시간 전 공항 도착을 기준으로 잡으세요.</p>
+        <a class="mrt" href="https://myrealt.rip/18Jnb7a" data-mrt="japan-flights">항공권 최저가·할인 보기 <span class="ar">↗</span></a>
+      </div>
+
+      <div class="panel">
+        <h4><span class="ico">🌃</span>다음에 간다면 — 시간이 남을 때</h4>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>장소</th><th>무엇을</th><th>메모</th></tr></thead>
+            <tbody>
+              <tr><td><b>모이와야마 전망대</b></td><td>삿포로 시내를 내려다보는 야경</td><td>로프웨이 · 겨울엔 방한 필수</td></tr>
+              <tr><td><b>홋카이도 신궁</b></td><td>눈 덮인 숲길 산책</td><td>마루야마공원역 도보 15분</td></tr>
+              <tr><td><b>삿포로 팩토리</b></td><td>실내 쇼핑·카페</td><td>눈이 심한 날 대안</td></tr>
+              <tr><td><b>JR타워 T38</b></td><td>삿포로역 위 전망</td><td>귀국 전 마지막 코스로</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <figure class="shot"><img src="photos/t38-night-view.jpg" alt="JR타워 전망대에서 본 삿포로 야경" loading="lazy"><figcaption>T38에서 본 시내. Wikimedia · 掬茶, CC BY-SA 4.0.</figcaption></figure>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= WEATHER ================= -->
+  <section id="weather">
+    <div class="sec-head"><span class="tag">Weather &amp; Wear</span><h2>12월 삿포로, 숫자보다 춥습니다</h2></div>
+    <p class="sec-desc">기온만 보면 한국 한겨울과 비슷합니다. 다른 건 눈과 바람, 그리고 얼어붙은 보도입니다. 이번 여행에서 가장 잘한 준비는 안면마스크, 가장 아쉬웠던 건 방한화였습니다.</p>
+
+    <div class="panel">
+      <h4><span class="ico">🌡</span>12월 평년값 (일본 기상청 1991–2020)</h4>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>항목</th><th>값</th><th>읽는 법</th></tr></thead>
+          <tbody>
+            <tr><td>월평균 기온</td><td class="num">-0.9℃</td><td>하루 종일 영하권인 날이 많음</td></tr>
+            <tr><td>평균 최고 / 최저</td><td class="num">2.1℃ / -4.1℃</td><td>12월 10~13일은 최고 2~3℃, 최저 -3~-4℃</td></tr>
+            <tr><td>월 누적 강설량</td><td class="num">132cm</td><td>한 번에 쌓이는 높이가 아니라 한 달 합계</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="font-size:12px;color:var(--muted)">통계일 뿐이고, 실제 여행은 달랐습니다.</p>
+    </div>
+
+    <div class="panel">
+      <h4><span class="ico">❄️</span>이번 여행의 실제 날씨</h4>
+      <ul class="check">
+        <li><b>12.10 (도착일)</b> — 눈은 오지 않았지만 도로와 보도가 얼어 있었습니다. 걷는 내내 미끄러웠고, 저녁엔 마스크가 필요했습니다.</li>
+        <li><b>12.11 (데이투어)</b> — 조잔케이는 시내보다 눈이 훨씬 많았고, 저녁에 삿포로로 돌아오니 폭설이 시작돼 있었습니다.</li>
+        <li><b>12.12 (시내)</b> — 가장 추웠습니다. 눈이 얼굴에 달라붙고 바람이 후드 안으로 들어왔습니다.</li>
+        <li><b>12.13 (귀국)</b> — 눈은 그쳤지만 길은 그대로 얼어 있었습니다.</li>
+      </ul>
+      <div class="shots">
+        <figure><img src="photos/sapporo-street-snow.jpg" alt="얼어붙은 삿포로 거리" loading="lazy"><figcaption>얼어붙은 보도. 운동화로는 위험합니다.</figcaption></figure>
+        <figure><img src="photos/susukino-night.jpg" alt="폭설 내리는 스스키노" loading="lazy"><figcaption>폭설이 시작된 밤</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h4><span class="ico">🧥</span>추천 옷차림</h4>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>부위</th><th>구성</th><th>이유</th></tr></thead>
+          <tbody>
+            <tr><td><b>상의</b></td><td>발열 내의 + 니트/맨투맨 + <b>후드 패딩</b></td><td>후드가 머리·귀를 덮어 모자 없이도 버팀</td></tr>
+            <tr><td><b>하의</b></td><td>발열 내의 + 기모 바지</td><td>청바지 하나로는 오타루에서 버티기 어려움</td></tr>
+            <tr><td><b>신발</b></td><td>방수 + 미끄럼 방지 겨울 부츠</td><td>얼어붙은 보도가 눈보다 위험</td></tr>
+            <tr><td><b>소품</b></td><td><b>안면마스크</b> + 장갑 + 목도리 + 핫팩</td><td>코·볼·귀를 덮는 것이 체감을 바꿈</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <b>가장 잘한 준비는 안면마스크.</b> 패딩은 몸을 덮지만 얼굴은 그대로 노출됩니다. 눈보라가 치는 날, 안면마스크를 쓴 덕에
+        실내로 피하지 않고 거리를 더 걸을 수 있었습니다. 입김이 차서 젖으므로 <b>여분 하나</b>를 챙기면 좋습니다.
+        안경을 쓴다면 김 서림을 미리 확인하세요.
+      </div>
+      <div class="callout" style="background:linear-gradient(135deg,#fdf1ee,#fbe6e0);border-color:#eecfc6;color:#7c4530">
+        <b>아쉬웠던 것 — 방한화.</b> 고민 끝에 방한화와 아이젠을 두고 갔는데, 발이 시리고 계속 미끄러졌습니다.
+        현지인들은 대부분 방한화를 신고 있었고, 눈이 많이 온 날엔 아이젠을 한 사람도 눈에 띄었습니다.
+      </div>
+      <p class="note" style="font-size:12px;color:var(--muted)">피해야 할 것 — 밑창이 평평한 운동화, 주머니에 손 넣고 빙판 걷기(넘어질 때 손을 쓸 수 없습니다).</p>
+    </div>
+
+    <div class="panel">
+      <h4><span class="ico">🎒</span>준비물 체크리스트</h4>
+      <div class="grid2">
+        <div>
+          <p style="margin-top:0"><b>반드시</b></p>
+          <ul class="check">
+            <li>방풍·방수 후드 패딩</li>
+            <li>안면마스크(여분 포함)</li>
+            <li>발열 내의 · 기모 바지</li>
+            <li>미끄럼 방지 겨울 부츠</li>
+            <li>두꺼운 양말 + 여분</li>
+            <li>장갑 · 목도리 · 모자</li>
+          </ul>
+        </div>
+        <div>
+          <p style="margin-top:0"><b>있으면 편한 것</b></p>
+          <ul class="check">
+            <li>휴대용 핫팩</li>
+            <li>립밤 · 보습크림</li>
+            <li>보조배터리(추위에 빨리 닳음)</li>
+            <li>젖은 물건 담을 방수 파우치</li>
+            <li>터치 되는 장갑</li>
+            <li>온천용 수건(호헤이쿄)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= BOOK ================= -->
+  <section id="book">
+    <div class="sec-head"><span class="tag">Book</span><h2>예약 · 입장권</h2></div>
+    <p class="sec-desc">이 여행에서 실제로 쓴 링크 그대로입니다. 투어·숙소·eSIM·항공권 모두 마이리얼트립에서 예약합니다.</p>
+
+    <div class="book-intro">
+      <b>현장에서 사는 편이 나은 것</b> — 공항 리무진(1,300~1,500엔), 지하철, 호헤이쿄 입욕(1,300엔), 시로이 코이비토 파크 입장(1,200엔),
+      삿포로 맥주 박물관(2026년 7월부터 1,000엔)은 예약 없이 그대로 가면 됩니다. 이 가이드의 시간표도 현장 발권 기준입니다.
+    </div>
+
+    <div class="book-grid">
+      <article class="book">
+        <div>
+          <span class="k">데이투어 · 내가 탄 것</span>
+          <h5>호헤이쿄 온천 + 오타루 + 시로이 코이비토 파크</h5>
+          <p>2일차에 실제로 이용한 오시호 버스투어. 온천 2시간 30분, 오타루 자유시간 2시간 30분, 야경까지.</p>
+        </div>
+        <a class="mrt" href="https://www.myrealtrip.com/" data-mrt="sapporo-oshio-tour">예약하기 <span class="ar">↗</span></a>
+      </article>
+
+      <article class="book">
+        <div>
+          <span class="k">데이투어 · 비교한 것</span>
+          <h5>니카 위스키 증류소 + 호헤이쿄 온천 (최대 8명)</h5>
+          <p>요이치 증류소 견학과 시음이 포함된 소규모 투어. 위스키를 좋아한다면 이쪽.</p>
+        </div>
+        <a class="mrt" href="https://www.myrealtrip.com/" data-mrt="sapporo-nikka-tour">예약하기 <span class="ar">↗</span></a>
+      </article>
+
+      <article class="book">
+        <div>
+          <span class="k">시내 투어</span>
+          <h5>삿포로 &amp; 오타루 감성 일일투어 — 모에레누마 + 맥주박물관</h5>
+          <p>1일차에 다녀온 맥주 박물관을 포함한 한국인 가이드 투어. 시내 동선을 짜기 번거로울 때.</p>
+        </div>
+        <a class="mrt" href="https://www.myrealtrip.com/" data-mrt="sapporo-city-tour">예약하기 <span class="ar">↗</span></a>
+      </article>
+
+      <article class="book">
+        <div>
+          <span class="k">숙소</span>
+          <h5>그랑벨 호텔 스스키노</h5>
+          <p>스스키노역 도보 3분, 최상층 노천탕. 방은 좁지만 위치와 노천탕으로 만족한 숙소.</p>
+        </div>
+        <a class="mrt" href="https://www.myrealtrip.com/" data-mrt="sapporo-hotel">날짜별 비교 <span class="ar">↗</span></a>
+      </article>
+
+      <article class="book">
+        <div>
+          <span class="k">통신</span>
+          <h5>일본 eSIM</h5>
+          <p>도착해서 바로 쓰는 데이터. 공항에서 유심을 바꾸지 않아도 되고, 출국 전 설치하면 도착 즉시 켜집니다.</p>
+        </div>
+        <a class="mrt" href="https://www.myrealtrip.com/" data-mrt="japan-esim">살펴보기 <span class="ar">↗</span></a>
+      </article>
+
+      <article class="book">
+        <div>
+          <span class="k">항공</span>
+          <h5>일본 항공권 최저가 · 할인</h5>
+          <p>12월 초는 항공·호텔이 상대적으로 저렴한 시기. 날짜를 ±2일 열어 두면 가격 차이가 큽니다.</p>
+        </div>
+        <a class="mrt" href="https://myrealt.rip/18Jnb7a" data-mrt="japan-flights">최저가 보기 <span class="ar">↗</span></a>
+      </article>
+    </div>
+
+    <p class="partner-note"><b>안내</b> — 예약과 결제는 마이리얼트립에서 이루어집니다. 이 페이지의 링크를 통해 예약하면 사이트 운영에 일부 도움이 되며,
+    예약 가격과 조건은 마이리얼트립에 안내된 그대로입니다.</p>
+  </section>
+
+  <div class="foot">
+    <b>확인 기준</b> 2026-11-29. 아래 원본으로 확인했습니다.<br>
+    · 여행 기록·요금·시간: 미키 여행노트 블로그 2025년 12월 10–13일 실제 방문기(<a href="https://blog.naver.com/pkh830" target="_blank" rel="noopener">blog.naver.com/pkh830</a>) 4편<br>
+    · 12월 평년값: 일본 기상청 1991–2020 평년 기후자료<br>
+    · 지하철 운임: 삿포로시 교통국 운임표(1구간 210엔~) · 공항 리무진: 호쿠토 교통·홋카이도 주오 버스 운임표(1,300~1,500엔)<br>
+    · 호헤이쿄 온천·시로이 코이비토 파크·삿포로 맥주 박물관: 각 공식 안내 및 방문 당시 현장 확인<br>
+    요금과 운영시간은 바뀔 수 있습니다. 출발 전 날짜의 최신 정보를 한 번 더 확인하세요.<br>
+    · 예약 버튼: 마이리얼트립 파트너스 링크. 예약 시 사이트 운영에 일부 도움이 됩니다.
+    <p class="credits">
+      <b>사진</b> — 1일차 사진 11장은 2025년 12월 10일 직접 촬영(Google Drive ‘블로그/삿포로’ 원본, 웹용으로 축소).
+      호헤이쿄·오타루·시로이 코이비토·스스키노 사진은 같은 여행의 블로그 사진.
+      오도리공원 조명은 Wikimedia Commons(popsaurus, CC BY 3.0), 삿포로 TV타워는 Wikimedia Commons(Chiranthi W., CC BY-SA 4.0),
+      T38 야경은 Wikimedia Commons(掬茶, CC BY-SA 4.0)를 각각 표기 조건에 따라 사용했습니다.
+    </p>
+  </div>
+
+</div>
+<script src="../assets/partner-links.js"></script>
+</body>
+</html>

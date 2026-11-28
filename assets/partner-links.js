@@ -6,8 +6,13 @@
  * 주소가 한꺼번에 바뀝니다. 다른 파일은 건드릴 필요가 없습니다.
  *
  * ── 지금 상태 ─────────────────────────────────────────────────────────────
- *   partner.code 와 partner.trackingTemplate 이 비어 있습니다.
- *   그래서 지금은 각 버튼이 myrealtrip.com 의 공식 검색·홈 주소로 열립니다.
+ *   삿포로·eSIM·항공권은 블로그에 실제로 걸려 있는 파트너 링크를 그대로 씁니다.
+ *   (myrealt.rip 단축 URL 과 experiences.myrealtrip.com 의 mylink_id 주소 — raw:true)
+ *   히로시마 등 나머지 버튼은 partner.code 가 비어 있어 마이리얼트립 공식
+ *   검색·홈 주소로 열립니다.
+ *
+ *   raw:true 인 항목은 주소를 손대지 않고 그대로 씁니다. 단축 URL 자체에
+ *   파트너 추적이 걸려 있어 UTM 을 덧붙이면 오히려 추적이 흐려지기 때문입니다.
  *
  * ── 파트너스 링크를 받으면 (여기 두 곳만) ─────────────────────────────────
  *   ① partner.trackingTemplate — 파트너스 전용 링크 형식이 나온 경우
@@ -49,7 +54,7 @@
   var CONFIG = {
     site: SITE,
 
-    /* ① 파트너스 설정 — 지금은 비어 있음 */
+    /* ① 파트너스 설정 — 히로시마 검색 링크용. 지금은 비어 있음 */
     partner: {
       trackingTemplate: '',   // 예: 'https://link.myrealtrip.com/aff?u={url}&pid={code}'
       code: '',               // 예: 'mickey0612'
@@ -105,10 +110,38 @@
           + '&isDomestic=false&mrtKeyName=Hiroshima'
       },
 
-      /* 공통 */
+      /* 공통 — 실제 파트너 링크 (블로그에 걸린 단축 URL 그대로) */
       'japan-esim': {
         label: '일본 eSIM (마이심)',
-        url: SITE + '/mysim'
+        url: 'https://myrealt.rip/18Jmy0c',
+        raw: true
+      },
+      'japan-flights': {
+        label: '일본 항공권 최저가·할인',
+        url: 'https://myrealt.rip/18Jnb7a',
+        raw: true
+      },
+
+      /* 삿포로 — 블로그 원문에 걸린 실제 파트너 링크 */
+      'sapporo-hotel': {
+        label: '그랑벨 호텔 스스키노',
+        url: 'https://myrealt.rip/xMSF10',
+        raw: true
+      },
+      'sapporo-oshio-tour': {
+        label: '호헤이쿄 온천 + 오타루 + 시로이 코이비토 파크 (오시호 버스투어)',
+        url: 'https://experiences.myrealtrip.com/products/3412122?utm_source=mktpartner&t_scope=604800&mylink_id=6254279',
+        raw: true
+      },
+      'sapporo-nikka-tour': {
+        label: '니카 위스키 증류소 + 호헤이쿄 온천 소규모 투어',
+        url: 'https://myrealt.rip/xMTW39',
+        raw: true
+      },
+      'sapporo-city-tour': {
+        label: '삿포로 & 오타루 감성 일일투어 (모에레누마 + 맥주박물관)',
+        url: 'https://experiences.myrealtrip.com/products/5523182',
+        raw: true
       },
 
       /* 다음 여행 후보 */
@@ -158,6 +191,10 @@
   function finalUrl(key) {
     var target = CONFIG.targets[key] || CONFIG.targets['mrt-home'];
     var url = baseUrl(target);
+
+    /* ⓪ 실제 파트너 링크는 원문 그대로 — UTM·템플릿을 덧붙이지 않습니다. */
+    if (target.raw) return url;
+
     var partner = CONFIG.partner || {};
 
     /* ① 파트너스 링크 형식이 설정되어 있으면 그것으로 감쌉니다. */
