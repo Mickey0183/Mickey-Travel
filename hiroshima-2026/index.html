@@ -484,6 +484,40 @@
   .hstime{background:#f8efe8; color:#8e4a2c; border-radius:2px; font-size:11.5px; font-weight:600}
   .hsrow .hsbody{font-size:12.8px}
 
+  /* 담백한 인라인 링크 · 슬림 카드 */
+  .alink{
+    display:inline-block;font-size:11.8px;line-height:1.5;color:var(--coral-d);
+    border-bottom:1px solid rgba(180,81,58,.3);white-space:nowrap
+  }
+  .alink:hover{border-color:var(--coral-d);color:var(--coral)}
+  .links{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:14px}
+  .link-card{
+    display:flex;flex-direction:column;gap:5px;padding:15px 14px;border:1px solid var(--line);
+    border-radius:3px;background:var(--card)
+  }
+  .link-card .ic{font-size:14px;line-height:1}
+  .link-card h5{margin:2px 0 0;font-size:13.2px;font-weight:600;letter-spacing:-.01em}
+  .link-card p{margin:0 0 8px;font-size:11.6px;line-height:1.6;color:var(--muted)}
+  .link-card .alink{margin-top:auto;align-self:flex-start;font-size:11.4px}
+  @media (max-width:700px){ .links{grid-template-columns:1fr 1fr} }
+
+  /* 시즌 프로모션 배너 */
+  .promo{
+    margin-top:10px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+    padding:15px 18px;border:1px solid #e6dbc6;border-radius:3px;
+    background:linear-gradient(110deg,#fdf8ee,#f7efe1);transition:border-color .3s
+  }
+  .promo:hover{border-color:#d9c9ac}
+  .promo .ptag{
+    flex:0 0 auto;font-size:9.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--coral-d);border:1px solid rgba(180,81,58,.32);border-radius:2px;padding:3px 8px
+  }
+  .promo .pbody{flex:1 1 260px;min-width:0}
+  .promo h4{margin:0;font-family:'Noto Serif KR',Georgia,serif;font-size:15px;font-weight:400;letter-spacing:-.02em;color:var(--ink);line-height:1.45}
+  .promo p{margin:3px 0 0;font-size:11.8px;color:var(--ink2);line-height:1.6}
+  .promo .pgo{flex:0 0 auto;font-size:11.5px;color:var(--coral-d);border-bottom:1px solid rgba(180,81,58,.3);padding-bottom:1px;white-space:nowrap}
+  .promo:hover .pgo{border-color:var(--coral-d)}
+
   /* 마이리얼트립 예약 버튼 */
   .mrt{
     display:inline-flex; align-items:center; gap:7px; margin-top:10px;
@@ -654,7 +688,6 @@
         <span class="badge rope">ROPE</span> 왕복 2,000엔
         <span class="badge city">JOINT</span> 교통·입장료 1인 약 9,140엔
       </div>
-      <a class="mrt" href="https://www.myrealtrip.com/" data-mrt="hiroshima-transit">히로시마 타비 패스 · 교통패스 보기 <span class="ar">↗</span></a>
     </div>
   </section>
 
@@ -685,7 +718,6 @@
           <span class="board"><span class="lbl">타는 곳</span>도착 로비 1층 나와 바로 앞 <b>1번 홈</b> · ICOCA 태그 또는 자판기에서 승차권(1,500엔) · 큰 짐은 트렁크</span>
           <p class="desc"><span class="note">15:55를 놓쳤다면 <b>16:05 → 17:00</b>, <b>16:15 → 17:10</b>이 바로 뒤에 있습니다.</span></p>
           <a class="mapbtn ghost" href="https://maps.google.com/?cid=11446563014474813844">📍 히로시마 공항 지도</a>
-          <a class="mrt" href="https://www.myrealtrip.com/" data-mrt="hiroshima-transit">공항 리무진 · 교통패스 예약 <span class="ar">↗</span></a>
         </li>
         <li>
           <span class="t">16:50</span><span class="dot"></span>
@@ -789,7 +821,6 @@
   <section id="stay">
     <div class="sec-head"><span class="tag">Stay</span><h2>호텔 인터게이트 히로시마 200% 쓰기</h2></div>
     <p class="sec-desc">14층 라운지와 1층 대욕장은 투숙객이면 무료. 시간대만 맞추면 하루가 훨씬 편해집니다. (호텔 공식 사이트·FACT SHEETS 확인)</p>
-    <a class="mrt" href="https://www.myrealtrip.com/" data-mrt="hiroshima-hotel">호텔 인터게이트 날짜별 비교 <span class="ar">↗</span></a>
 
     <div class="panel">
       <h4><span class="ico">☕</span>인터게이트 라운지 — 14층 (투숙객 무료, 시간대별)</h4>
@@ -886,7 +917,6 @@
           <p class="desc">배에서 내려 오모테산도 상점가를 지나 도보 14분(1.0km). 12월 개문 06:30 / 폐문 17:00, 입장 300엔. <b>만조 11:10이라 회랑이 물 위에 뜬 모습</b>을 봅니다.</p>
           <div class="shot"><img src="images/itsukushima.jpg" alt="이쓰쿠시마 신사"></div>
           <a class="mapbtn" href="https://maps.google.com/?cid=3851185676178806160">📍 이쓰쿠시마 신사</a>
-          <a class="mrt" href="https://www.myrealtrip.com/" data-mrt="hiroshima-tours">이쓰쿠시마 · 미야지마 투어 예약 <span class="ar">↗</span></a>
         </li>
         <li>
           <span class="t">11:50</span><span class="dot food"></span>
@@ -980,7 +1010,6 @@
           <div class="ride"><span class="badge time">7:30–18:00</span> 입장 마감 17:30 · 성인 <span class="fare">200엔</span> · 12/30–31 휴관</div>
           <div class="shot"><img src="images/peace-museum.jpg" alt="히로시마 평화기념자료관"></div>
           <a class="mapbtn" href="https://maps.google.com/?cid=17379504698839695744">📍 평화기념자료관</a>
-          <a class="mrt" href="https://www.myrealtrip.com/" data-mrt="hiroshima-tickets">평화기념공원 오디오 투어 보기 <span class="ar">↗</span></a>
         </li>
         <li>
           <span class="t">11:00</span><span class="dot"></span>
@@ -1195,7 +1224,6 @@
         </table>
       </div>
       <p style="margin:9px 0 0;font-size:12.6px;color:var(--muted)">온천 타월 세트(+300엔)와 센조카쿠(100엔)는 별도. 식비는 1끼 1,200~2,500엔 선으로 잡으면 됩니다.</p>
-      <a class="mrt" href="https://www.myrealtrip.com/" data-mrt="hiroshima-transit">교통패스로 미리 잡기 <span class="ar">↗</span></a>
     </div>
   </section>
 
@@ -1450,79 +1478,48 @@
   <!-- ============ READY ============ -->
   <!-- ============ BOOK ============ -->
   <section id="book">
-    <div class="sec-head"><span class="tag">Book</span><h2>예약 · 입장권</h2></div>
-    <p class="sec-desc">미리 예약해 두면 현지에서 줄 서는 시간이 줄어듭니다. 아래 버튼은 모두 마이리얼트립의 해당 검색 결과로 연결됩니다.</p>
+    <div class="sec-head"><span class="tag">Links</span><h2>여행 전에 챙겨 본 링크</h2></div>
+    <p class="sec-desc">이 가이드에서 실제로 참고한 것들. 현장에서 살 수 있는 것은 굳이 미리 예약하지 않아도 됩니다.</p>
 
     <div class="book-intro">
       <b>현장에서 사는 편이 나은 것</b> — 이쓰쿠시마 신사 입장(300엔), 로프웨이(왕복 2,000엔), 리브맥스 당일 입욕(1,100엔), 리무진버스(1,500엔)는 예약 없이 그대로 가면 됩니다. 이 가이드의 시간표도 현장 발권 기준입니다.
     </div>
 
-    <div class="book-grid">
-      <article class="book">
-        <div>
-          <span class="k">교통 · 패스</span>
-          <h5>히로시마 타비 패스 — 전차·버스·미야지마 페리 하루 무제한</h5>
-          <p>2일차 이동(전차 240엔 · JR 420엔 · 페리 300엔)이 한 장으로 정리됩니다. 하루에 세 번 넘게 타면 이득.</p>
-        </div>
-        <a class="mrt" href="https://www.myrealtrip.com/" data-mrt="hiroshima-transit">예약하기 <span class="ar">↗</span></a>
-      </article>
-
-      <article class="book">
-        <div>
-          <span class="k">투어</span>
-          <h5>미야지마 · 이쓰쿠시마 + 원폭 돔 (가이드 동행)</h5>
-          <p>만조 시간에 맞춰 움직이는 당일·반나절 투어. 혼자 걷기 부담스러운 날의 대안입니다.</p>
-        </div>
-        <a class="mrt" href="https://www.myrealtrip.com/" data-mrt="hiroshima-tours">예약하기 <span class="ar">↗</span></a>
-      </article>
-
-      <article class="book">
-        <div>
-          <span class="k">항공</span>
-          <h5>일본 항공권 최저가 · 할인</h5>
-          <p>인천—히로시마 노선은 편수가 적어 날짜를 고정하면 가격이 급히 오릅니다. 하루이틀 열어 두고 비교하세요.</p>
-        </div>
-        <a class="mrt" href="https://myrealt.rip/18Jnb7a" data-mrt="japan-flights">최저가 보기 <span class="ar">↗</span></a>
-      </article>
-
-      <article class="book">
-        <div>
-          <span class="k">입장권 · 오디오 가이드</span>
-          <h5>히로시마 평화기념공원 오디오 투어</h5>
-          <p>자료관에 들어가기 전에 들으면 이해가 달라집니다. 한국인 원폭 희생자 위령비 코스가 포함된 상품도 있습니다.</p>
-        </div>
-        <a class="mrt" href="https://www.myrealtrip.com/" data-mrt="hiroshima-tickets">예약하기 <span class="ar">↗</span></a>
-      </article>
-
-      <article class="book">
-        <div>
-          <span class="k">체험 · 클래스</span>
-          <h5>이쓰쿠시마 오리지널 체험 — 모미지 만들기 · 굴 까기</h5>
-          <p>상점가에서 짧게 즐기는 공예·미식 체험. 비가 와서 일정을 바꿔야 하는 날의 대안으로도 좋습니다.</p>
-        </div>
-        <a class="mrt" href="https://www.myrealtrip.com/" data-mrt="hiroshima-experience">예약하기 <span class="ar">↗</span></a>
-      </article>
-
-      <article class="book">
-        <div>
-          <span class="k">숙소</span>
-          <h5>호텔 인터게이트 히로시마</h5>
-          <p>핫초보리 도보 2분, 대욕장과 14층 라운지 무료. 이 가이드의 모든 동선이 이 호텔에서 출발합니다.</p>
-        </div>
-        <a class="mrt" href="https://www.myrealtrip.com/" data-mrt="hiroshima-hotel">날짜별 비교 <span class="ar">↗</span></a>
-      </article>
-
-      <article class="book">
-        <div>
-          <span class="k">통신</span>
-          <h5>일본 eSIM</h5>
-          <p>도착해서 바로 쓰는 데이터. 공항에서 유심을 바꾸지 않아도 되고, 출국 전에 설치해 두면 도착 즉시 켜집니다.</p>
-        </div>
-        <a class="mrt" href="https://www.myrealtrip.com/" data-mrt="japan-esim">살펴보기 <span class="ar">↗</span></a>
-      </article>
+    <div class="links">
+      <div class="link-card">
+        <span class="ic">✈️</span>
+        <h5>항공권</h5>
+        <p>인천—히로시마 노선</p>
+        <a class="alink" href="https://myrealt.rip/18Jnb7a" data-mrt="japan-flights">최저가 보기 ↗</a>
+      </div>
+      <div class="link-card">
+        <span class="ic">📶</span>
+        <h5>일본 eSIM</h5>
+        <p>도착 즉시 쓰는 데이터</p>
+        <a class="alink" href="https://myrealt.rip/18Jmy0c" data-mrt="japan-esim">eSIM 확인 ↗</a>
+      </div>
+      <div class="link-card">
+        <span class="ic">⛩️</span>
+        <h5>미야지마 투어</h5>
+        <p>가이드 동행 반나절</p>
+        <a class="alink" href="https://www.myrealtrip.com/" data-mrt="hiroshima-tours">투어 상품 보기 ↗</a>
+      </div>
+      <div class="link-card">
+        <span class="ic">🏨</span>
+        <h5>숙소</h5>
+        <p>호텔 인터게이트 히로시마</p>
+        <a class="alink" href="https://www.myrealtrip.com/" data-mrt="hiroshima-hotel">숙소 보기 ↗</a>
+      </div>
     </div>
 
-    <p class="partner-note"><b>안내</b> — 예약과 결제는 마이리얼트립에서 이루어집니다. 이 페이지의 링크를 통해 예약하면 사이트 운영에 일부 도움이 되며, 예약 가격과 조건은 마이리얼트립에 안내된 그대로입니다.</p>
+    <a class="promo" href="https://www.myrealtrip.com/promotions/myrealspecial_2026_12_pre" data-mrt="mrt-promo-dec">
+      <span class="ptag">12월 특가</span>
+      <div class="pbody">
+        <h4>12월 일본 여행 특가 · 마리특 사전알림</h4>
+        <p>12월 1일(화) 공개 · 일본 투어·티켓 최저가보장 &amp; 라이브 50% 사전알림</p>
+      </div>
+      <span class="pgo">사전알림 보기 ↗</span>
+    </a>
   </section>
 
   <section id="ready">
@@ -1545,7 +1542,6 @@
           <li>구글 지도 <b>오프라인 저장</b>(히로시마·미야지마)</li>
           <li>보조배터리 + 케이블</li>
         </ul>
-        <a class="mrt" href="https://www.myrealtrip.com/" data-mrt="japan-esim">일본 eSIM 보기 <span class="ar">↗</span></a>
       </div>
       <div class="panel">
         <h4><span class="ico">💳</span>결제·현금</h4>
