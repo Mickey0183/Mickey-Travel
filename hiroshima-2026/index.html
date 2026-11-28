@@ -3,11 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf8f4">
 <title>히로시마 3박 4일 · 동선·이동·맛집 가이드</title>
 <meta name="description" content="2026.12.10~13 히로시마 3박 4일. 공항에서 호텔까지 이동, 미야지마 관광과 천연온천, 요일별 영업시간을 확인한 맛집까지 한 페이지.">
 <meta property="og:title" content="히로시마 3박 4일 · 동선·이동·맛집 가이드">
 <meta property="og:description" content="2026.12.10~13 · 미야지마 관광 + 천연온천. 시간대별 동선, 전차·페리 타는 법, 맛집 지도 링크.">
-<meta property="og:image" content="images/itsukushima.jpg">
+<meta property="og:image" content="https://mickey0183.github.io/Mickey-Travel/hiroshima-2026/images/itsukushima.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Serif+KR:wght@300;400;500;600&display=swap">
 <style>
   :root{
     --ink:#151c28; --ink2:#3d4a5c; --muted:#78879a;
@@ -291,6 +297,246 @@
   .hsrow .hsbody b{color:var(--ink)}
   .hsrow .hsbody small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
 
+  /* ============================================================
+     Premium editorial layer
+     Pretendard Variable(본문) + Noto Serif KR(제목) + Instrument Serif(숫자·라틴)
+     ※ 인쇄 규칙보다 앞에 두어 @media print 는 아래에서 그대로 적용됩니다.
+     ============================================================ */
+  :root{
+    --ink:#1a1613; --ink2:#4a423a; --muted:#8b8378;
+    --bg:#faf8f4; --card:#fffdf9; --line:#e7dfd3;
+    --coral:#b4513a; --coral-d:#8e3b28; --coral-t:#f9ece7;
+    --emerald:#2f7d63; --emerald-d:#24624d; --emerald-t:#eaf4ef;
+    --indigo:#46477e; --indigo-d:#34356a; --indigo-t:#eeedf5;
+    --amber:#a9762f; --amber-d:#8a5d20; --amber-t:#faf2e4;
+    --tram:#b4513a; --jr:#2f6098; --bus:#2f7d63; --ferry:#2a7d84; --rope:#6b5aa6;
+  }
+  body{
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+    background:var(--bg); color:var(--ink); font-size:15.5px; line-height:1.72;
+    letter-spacing:-.003em
+  }
+  h1,h2,h3,h4,h5,.sec-head h2,.day-head h3,.panel h4,.fcard h4{font-family:'Noto Serif KR',Georgia,serif}
+
+  /* hero */
+  .hero{padding:34px 20px 30px}
+  .hero .veil{
+    background:linear-gradient(125deg,rgba(24,19,16,.80) 0%,rgba(70,42,32,.66) 46%,rgba(22,32,30,.82) 100%);
+    mix-blend-mode:normal
+  }
+  .hero .shade{background:linear-gradient(180deg,rgba(16,12,10,.10),rgba(16,12,10,.42))}
+  .kicker{
+    font-size:10px; font-weight:600; letter-spacing:.26em; text-transform:uppercase;
+    padding:5px 11px; border:1px solid rgba(255,255,255,.38); background:rgba(255,255,255,.12);
+    border-radius:2px; backdrop-filter:blur(6px)
+  }
+  .hero h1{font-size:30px; font-weight:500; letter-spacing:-.035em; line-height:1.3; margin:14px 0 8px}
+  .hero h1 em{font-style:normal; color:#eccba3; letter-spacing:-.02em}
+  .hero .sub{font-size:13px; color:rgba(250,246,240,.88); margin-bottom:18px}
+  .chip{
+    background:rgba(250,247,241,.94); color:#2b241d; border-radius:2px;
+    padding:5px 10px; font-size:11.5px; font-weight:500; box-shadow:0 1px 3px rgba(0,0,0,.14)
+  }
+  .chip b{font-weight:700}
+
+  /* photo strip */
+  .strip{background:var(--card); padding:4px; gap:4px}
+  .strip figure{border-radius:3px}
+  .strip figcaption{font-size:8.5px; letter-spacing:.02em}
+
+  /* home bar + nav */
+  .homebar{
+    background:rgba(255,253,249,.96); border-bottom:1px solid var(--line);
+    padding:10px 16px
+  }
+  .homebar a{font-size:12px; font-weight:500; letter-spacing:.01em; color:var(--ink2)}
+  .homebar a.home{color:var(--ink); font-weight:600}
+  .homebar a.home .ar{color:var(--coral-d)}
+  .homebar a.pdf{
+    background:#f1ece2; color:var(--ink); padding:5px 11px; border-radius:2px;
+    font-weight:600; letter-spacing:.02em
+  }
+  .homebar a.pdf:hover{background:#e7e0d3}
+
+  .nav{
+    background:rgba(250,248,244,.94); border-bottom:1px solid var(--line);
+    padding:10px 12px; gap:7px
+  }
+  .nav a{
+    font-size:11.5px; font-weight:600; letter-spacing:.02em; padding:6px 12px;
+    border-radius:2px; border:1px solid transparent
+  }
+  .nav a.n1{background:var(--coral); color:#fff}
+  .nav a.n2{background:var(--emerald); color:#fff}
+  .nav a.n3{background:var(--indigo); color:#fff}
+  .nav a.n4{background:var(--amber); color:#fff}
+  .nav a.nb{background:#fff; color:var(--coral-d); border-color:rgba(180,81,58,.42)}
+  .nav a.nx{background:transparent; color:var(--ink2); border-color:var(--line)}
+  .nav a.nx:hover{background:#fff; color:var(--ink)}
+
+  /* section heads */
+  section{padding:30px 16px 4px}
+  .sec-head{gap:8px; margin-bottom:5px; padding-top:6px; border-top:1px solid var(--line)}
+  .sec-head h2{font-size:21px; font-weight:500; letter-spacing:-.03em; line-height:1.4}
+  .sec-head .tag{
+    background:transparent; color:var(--coral-d); border:1px solid rgba(180,81,58,.32);
+    padding:3px 9px; border-radius:2px; font-size:9px; font-weight:600; letter-spacing:.18em
+  }
+  .sec-desc{font-size:12.8px; line-height:1.8; color:var(--muted); margin:4px 0 16px}
+
+  /* day cards */
+  .day{
+    border:1px solid var(--line); border-radius:4px; background:var(--card);
+    box-shadow:0 1px 2px rgba(26,22,19,.03), 0 24px 48px -38px rgba(26,22,19,.55)
+  }
+  .day-head{padding:20px 20px 18px}
+  .d1 .day-head .veil{background:linear-gradient(120deg,rgba(28,22,18,.84),rgba(96,48,34,.7) 58%,rgba(58,32,26,.86))}
+  .d2 .day-head .veil{background:linear-gradient(120deg,rgba(22,30,26,.84),rgba(34,86,68,.7) 58%,rgba(24,44,40,.86))}
+  .d3 .day-head .veil{background:linear-gradient(120deg,rgba(24,24,34,.84),rgba(50,50,86,.7) 58%,rgba(28,26,42,.86))}
+  .d4 .day-head .veil{background:linear-gradient(120deg,rgba(30,26,20,.84),rgba(96,70,34,.7) 58%,rgba(44,34,24,.86))}
+  .day-head .no{
+    font-size:9.5px; font-weight:600; letter-spacing:.22em; padding:3px 8px;
+    border-radius:2px; border:1px solid rgba(255,255,255,.34); background:rgba(255,255,255,.14)
+  }
+  .day-head h3{font-size:20px; font-weight:500; letter-spacing:-.03em; margin:10px 0 6px}
+  .day-head .meta{font-size:11.8px; color:rgba(250,246,240,.84)}
+  .day-body{padding:6px 18px 18px}
+
+  /* point / callout */
+  .point{border-radius:3px; font-size:12.7px; line-height:1.78; padding:12px 13px}
+  .point b{text-decoration:none; font-weight:700}
+
+  /* timeline */
+  .tl>li{padding:14px 0 14px 68px}
+  .tl .t{
+    font-family:'Pretendard Variable',Pretendard,sans-serif; font-size:12px; font-weight:700;
+    letter-spacing:.01em; font-variant-numeric:tabular-nums; top:16px; color:var(--muted)
+  }
+  .d1 .tl .t,.d2 .tl .t,.d3 .tl .t,.d4 .tl .t{color:var(--muted)}
+  .tl .dot{width:11px; height:11px; border-width:2px; left:48.5px; top:21px}
+  .tl:before{left:53px; width:1px; background:var(--line)}
+  .d1 .tl:before,.d2 .tl:before,.d3 .tl:before,.d4 .tl:before{background:var(--line)}
+  .ttl{font-size:15px; font-weight:600; letter-spacing:-.015em}
+  .ttl small{font-size:11px; font-weight:400; color:var(--muted)}
+  .desc{font-size:13.2px; line-height:1.78; color:var(--ink2)}
+  .desc .note{font-size:12px; color:var(--muted)}
+  .why{
+    border-radius:0 3px 3px 0; background:#fbf4ef; border-left:2px solid var(--coral);
+    color:#7c4530; font-size:12.3px; line-height:1.75
+  }
+  .why b{color:#5f3121}
+  .shot{border-radius:3px; box-shadow:0 1px 2px rgba(26,22,19,.06); background:#eee8dd}
+  .shot img{transition:transform 1.4s cubic-bezier(.22,.61,.36,1)}
+  .shot:hover img{transform:scale(1.03)}
+  .ride{
+    border-radius:3px; background:#f8f5ef; border:1px solid var(--line);
+    font-size:11.8px; color:var(--ink2); padding:8px 10px
+  }
+  .badge{border-radius:2px; font-size:10px; font-weight:700; letter-spacing:.06em; padding:3px 7px}
+  .badge.time{background:#3f6b52} .badge.shut{background:#9b4a3c}
+  .badge.city{background:linear-gradient(135deg,#3c5d4f,#2f7d63)}
+  .board{border-radius:3px; background:#f6f4ee; border:1px solid var(--line); font-size:12px; color:var(--ink2)}
+  .board .lbl{color:var(--coral-d); letter-spacing:.12em; font-weight:700}
+  .board b{color:var(--ink)}
+
+  /* map buttons — 눈에 덜 튀게, 종이 위 잉크처럼 */
+  .mapbtn{
+    border-radius:3px; box-shadow:none; font-size:11.8px; font-weight:500; letter-spacing:.01em;
+    background:#f2eee5; color:#3a444d; border:1px solid #e2d9c9; padding:7px 12px
+  }
+  .mapbtn:hover{background:#eae4d8; color:var(--ink)}
+  .mapbtn.food{background:#faf1eb; color:#8a4a2c; border-color:#efdccf}
+  .mapbtn.food:hover{background:#f4e5da; color:#6d3620}
+  .mapbtn.ghost{background:transparent; color:var(--ink2); border-color:var(--line)}
+
+  /* steps, cards, panels */
+  .steps li{font-size:13px; color:var(--ink2)}
+  .steps li:before{background:var(--coral); border-radius:50%; box-shadow:none; font-weight:600}
+  .cards{gap:10px}
+  .fcard{
+    border-radius:4px; border:1px solid var(--line); padding:13px 14px;
+    transition:border-color .3s, box-shadow .3s
+  }
+  .fcard:hover{border-color:#d9cfbd; box-shadow:0 20px 36px -34px rgba(26,22,19,.65)}
+  .fcard .jp{font-size:11px; color:var(--muted); font-weight:400}
+  .kv span{border-radius:2px; background:#f6f3ed; border-color:var(--line); font-size:10.8px}
+  .kv span.open{background:#eef5f0; border-color:#cfe4d7; color:#2b6049; font-weight:600}
+  .kv span.shut{background:#faeeeb; border-color:#efd6d0; color:#8f4030; font-weight:600}
+  .fcard .why2{border-left:2px solid var(--coral); color:#7c4530; font-size:12.3px}
+  .tag2{border-radius:2px; font-weight:700; letter-spacing:.06em; font-size:9.5px; padding:3px 8px}
+  .panel{
+    border-radius:4px; border:1px solid var(--line); box-shadow:none; padding:18px 17px
+  }
+  .panel h4{font-size:14.5px; font-weight:500; letter-spacing:-.02em}
+  .panel h4 .ico{background:#f2ede4; border-radius:2px; font-size:12px}
+  table{font-size:12.5px}
+  th{
+    font-size:10px; font-weight:600; letter-spacing:.1em; text-transform:uppercase;
+    color:var(--muted); background:#f7f4ee; border-bottom:1px solid var(--line)
+  }
+  td{border-bottom:1px solid #f0ebe2}
+  tbody tr:nth-child(even) td{background:#fcfaf6}
+  tfoot td{background:#eef5f0; color:#2b6049}
+  ul.check li:before{border-radius:2px; border-color:#cbbfae; background:#fffdf9}
+  .callout{border-radius:3px; border-color:#ecdfc4; background:linear-gradient(135deg,#fdf8ee,#fbf3e2); color:#6d5327}
+  .hsrow{border-bottom:1px dashed #ece5d9}
+  .hstime{background:#f8efe8; color:#8e4a2c; border-radius:2px; font-size:11.5px; font-weight:600}
+  .hsrow .hsbody{font-size:12.8px}
+
+  /* 마이리얼트립 예약 버튼 */
+  .mrt{
+    display:inline-flex; align-items:center; gap:7px; margin-top:10px;
+    padding:7px 13px; border:1px solid rgba(180,81,58,.38); border-radius:2px;
+    background:#fffdf9; color:var(--coral-d);
+    font-size:11.8px; font-weight:600; letter-spacing:.01em; line-height:1.3;
+    transition:background .25s, color .25s, border-color .25s
+  }
+  .mrt::before{content:""; width:5px; height:5px; border-radius:50%; background:currentColor; opacity:.8; flex:0 0 auto}
+  .mrt .ar{font-family:'Instrument Serif',Georgia,serif; font-size:13px; line-height:1; opacity:.8}
+  .mrt:hover{background:var(--coral-d); border-color:var(--coral-d); color:#fff}
+  .mrt:active{transform:translateY(1px)}
+
+  /* 예약 섹션 */
+  .book-intro{
+    font-size:12.8px; line-height:1.8; color:var(--ink2);
+    background:#f7f4ee; border:1px solid var(--line); border-radius:4px;
+    padding:12px 14px; margin:0 0 14px
+  }
+  .book-intro b{color:var(--ink); font-weight:600}
+  .book-grid{display:grid; gap:9px}
+  .book{
+    display:grid; grid-template-columns:1fr auto; gap:16px; align-items:center;
+    background:var(--card); border:1px solid var(--line); border-radius:4px;
+    padding:15px 16px; transition:border-color .3s, box-shadow .3s
+  }
+  .book:hover{border-color:#d9cfbd; box-shadow:0 20px 36px -34px rgba(26,22,19,.6)}
+  .book .k{
+    display:block; font-size:9.5px; font-weight:600; letter-spacing:.18em;
+    text-transform:uppercase; color:var(--coral-d); margin-bottom:5px
+  }
+  .book h5{font-size:14.5px; font-weight:500; letter-spacing:-.02em; line-height:1.5; margin:0}
+  .book p{margin:6px 0 0; font-size:12.3px; line-height:1.7; color:var(--ink2)}
+  .book .mrt{margin-top:0; white-space:nowrap}
+  .partner-note{font-size:11.3px; line-height:1.8; color:var(--muted); margin:14px 0 0}
+  .partner-note b{color:var(--ink2); font-weight:600}
+  @media (max-width:560px){
+    .book{grid-template-columns:1fr; gap:10px; padding:14px}
+    .book .mrt{justify-self:start}
+  }
+
+  /* footer */
+  .foot{font-size:11.3px; line-height:1.85; color:var(--muted); padding:30px 18px 14px}
+  .foot b{color:var(--ink2)}
+  .foot a{color:var(--coral-d); border-bottom:1px solid rgba(180,81,58,.3)}
+  @media (max-width:520px){
+    .hero h1{font-size:26px} .hero{padding:28px 16px 24px}
+    .day{margin:20px 12px 0} section{padding:24px 12px 0}
+  }
+
+  @media print{
+    .mrt,.book,#book,.partner-note{display:none !important}
+  }
+
   /* ---------- print ---------- */
   @page{size:A4;margin:11mm 10mm}
   @media print{
@@ -377,6 +623,7 @@
     <a class="nx" href="#stay">숙소</a>
     <a class="nx" href="#move">이동</a>
     <a class="nx" href="#food">맛집</a>
+    <a class="nb" href="#book">예약</a>
     <a class="nx" href="#ready">준비물</a>
   </nav>
 
@@ -404,6 +651,7 @@
         <span class="badge rope">ROPE</span> 왕복 2,000엔
         <span class="badge city">JOINT</span> 교통·입장료 1인 약 9,140엔
       </div>
+      <a class="mrt" href="https://www.myrealtrip.com/" data-mrt="hiroshima-transit">히로시마 타비 패스 · 교통패스 보기 <span class="ar">↗</span></a>
     </div>
   </section>
 
@@ -434,6 +682,7 @@
           <span class="board"><span class="lbl">타는 곳</span>도착 로비 1층 나와 바로 앞 <b>1번 홈</b> · ICOCA 태그 또는 자판기에서 승차권(1,500엔) · 큰 짐은 트렁크</span>
           <p class="desc"><span class="note">15:55를 놓쳤다면 <b>16:05 → 17:00</b>, <b>16:15 → 17:10</b>이 바로 뒤에 있습니다.</span></p>
           <a class="mapbtn ghost" href="https://maps.google.com/?cid=11446563014474813844">📍 히로시마 공항 지도</a>
+          <a class="mrt" href="https://www.myrealtrip.com/" data-mrt="hiroshima-transit">공항 리무진 · 교통패스 예약 <span class="ar">↗</span></a>
         </li>
         <li>
           <span class="t">16:50</span><span class="dot"></span>
@@ -537,6 +786,7 @@
   <section id="stay">
     <div class="sec-head"><span class="tag">Stay</span><h2>호텔 인터게이트 히로시마 200% 쓰기</h2></div>
     <p class="sec-desc">14층 라운지와 1층 대욕장은 투숙객이면 무료. 시간대만 맞추면 하루가 훨씬 편해집니다. (호텔 공식 사이트·FACT SHEETS 확인)</p>
+    <a class="mrt" href="https://www.myrealtrip.com/" data-mrt="hiroshima-hotel">호텔 인터게이트 날짜별 비교 <span class="ar">↗</span></a>
 
     <div class="panel">
       <h4><span class="ico">☕</span>인터게이트 라운지 — 14층 (투숙객 무료, 시간대별)</h4>
@@ -633,6 +883,7 @@
           <p class="desc">배에서 내려 오모테산도 상점가를 지나 도보 14분(1.0km). 12월 개문 06:30 / 폐문 17:00, 입장 300엔. <b>만조 11:10이라 회랑이 물 위에 뜬 모습</b>을 봅니다.</p>
           <div class="shot"><img src="images/itsukushima.jpg" alt="이쓰쿠시마 신사"></div>
           <a class="mapbtn" href="https://maps.google.com/?cid=3851185676178806160">📍 이쓰쿠시마 신사</a>
+          <a class="mrt" href="https://www.myrealtrip.com/" data-mrt="hiroshima-tours">이쓰쿠시마 · 미야지마 투어 예약 <span class="ar">↗</span></a>
         </li>
         <li>
           <span class="t">11:50</span><span class="dot food"></span>
@@ -726,6 +977,7 @@
           <div class="ride"><span class="badge time">7:30–18:00</span> 입장 마감 17:30 · 성인 <span class="fare">200엔</span> · 12/30–31 휴관</div>
           <div class="shot"><img src="images/peace-museum.jpg" alt="히로시마 평화기념자료관"></div>
           <a class="mapbtn" href="https://maps.google.com/?cid=17379504698839695744">📍 평화기념자료관</a>
+          <a class="mrt" href="https://www.myrealtrip.com/" data-mrt="hiroshima-tickets">평화기념공원 오디오 투어 보기 <span class="ar">↗</span></a>
         </li>
         <li>
           <span class="t">11:00</span><span class="dot"></span>
@@ -940,6 +1192,7 @@
         </table>
       </div>
       <p style="margin:9px 0 0;font-size:12.6px;color:var(--muted)">온천 타월 세트(+300엔)와 센조카쿠(100엔)는 별도. 식비는 1끼 1,200~2,500엔 선으로 잡으면 됩니다.</p>
+      <a class="mrt" href="https://www.myrealtrip.com/" data-mrt="hiroshima-transit">교통패스로 미리 잡기 <span class="ar">↗</span></a>
     </div>
   </section>
 
@@ -1192,6 +1445,74 @@
   </section>
 
   <!-- ============ READY ============ -->
+  <!-- ============ BOOK ============ -->
+  <section id="book">
+    <div class="sec-head"><span class="tag">Book</span><h2>예약 · 입장권</h2></div>
+    <p class="sec-desc">미리 예약해 두면 현지에서 줄 서는 시간이 줄어듭니다. 아래 버튼은 모두 마이리얼트립의 해당 검색 결과로 연결됩니다.</p>
+
+    <div class="book-intro">
+      <b>현장에서 사는 편이 나은 것</b> — 이쓰쿠시마 신사 입장(300엔), 로프웨이(왕복 2,000엔), 리브맥스 당일 입욕(1,100엔), 리무진버스(1,500엔)는 예약 없이 그대로 가면 됩니다. 이 가이드의 시간표도 현장 발권 기준입니다.
+    </div>
+
+    <div class="book-grid">
+      <article class="book">
+        <div>
+          <span class="k">교통 · 패스</span>
+          <h5>히로시마 타비 패스 — 전차·버스·미야지마 페리 하루 무제한</h5>
+          <p>2일차 이동(전차 240엔 · JR 420엔 · 페리 300엔)이 한 장으로 정리됩니다. 하루에 세 번 넘게 타면 이득.</p>
+        </div>
+        <a class="mrt" href="https://www.myrealtrip.com/" data-mrt="hiroshima-transit">예약하기 <span class="ar">↗</span></a>
+      </article>
+
+      <article class="book">
+        <div>
+          <span class="k">투어</span>
+          <h5>미야지마 · 이쓰쿠시마 + 원폭 돔 (가이드 동행)</h5>
+          <p>만조 시간에 맞춰 움직이는 당일·반나절 투어. 혼자 걷기 부담스러운 날의 대안입니다.</p>
+        </div>
+        <a class="mrt" href="https://www.myrealtrip.com/" data-mrt="hiroshima-tours">예약하기 <span class="ar">↗</span></a>
+      </article>
+
+      <article class="book">
+        <div>
+          <span class="k">입장권 · 오디오 가이드</span>
+          <h5>히로시마 평화기념공원 오디오 투어</h5>
+          <p>자료관에 들어가기 전에 들으면 이해가 달라집니다. 한국인 원폭 희생자 위령비 코스가 포함된 상품도 있습니다.</p>
+        </div>
+        <a class="mrt" href="https://www.myrealtrip.com/" data-mrt="hiroshima-tickets">예약하기 <span class="ar">↗</span></a>
+      </article>
+
+      <article class="book">
+        <div>
+          <span class="k">체험 · 클래스</span>
+          <h5>이쓰쿠시마 오리지널 체험 — 모미지 만들기 · 굴 까기</h5>
+          <p>상점가에서 짧게 즐기는 공예·미식 체험. 비가 와서 일정을 바꿔야 하는 날의 대안으로도 좋습니다.</p>
+        </div>
+        <a class="mrt" href="https://www.myrealtrip.com/" data-mrt="hiroshima-experience">예약하기 <span class="ar">↗</span></a>
+      </article>
+
+      <article class="book">
+        <div>
+          <span class="k">숙소</span>
+          <h5>호텔 인터게이트 히로시마</h5>
+          <p>핫초보리 도보 2분, 대욕장과 14층 라운지 무료. 이 가이드의 모든 동선이 이 호텔에서 출발합니다.</p>
+        </div>
+        <a class="mrt" href="https://www.myrealtrip.com/" data-mrt="hiroshima-hotel">날짜별 비교 <span class="ar">↗</span></a>
+      </article>
+
+      <article class="book">
+        <div>
+          <span class="k">통신</span>
+          <h5>일본 eSIM</h5>
+          <p>도착해서 바로 쓰는 데이터. 공항에서 유심을 바꾸지 않아도 되고, 출국 전에 설치해 두면 도착 즉시 켜집니다.</p>
+        </div>
+        <a class="mrt" href="https://www.myrealtrip.com/" data-mrt="japan-esim">살펴보기 <span class="ar">↗</span></a>
+      </article>
+    </div>
+
+    <p class="partner-note"><b>안내</b> — 예약과 결제는 마이리얼트립에서 이루어집니다. 이 페이지의 링크를 통해 예약하면 사이트 운영에 일부 도움이 되며, 예약 가격과 조건은 마이리얼트립에 안내된 그대로입니다.</p>
+  </section>
+
   <section id="ready">
     <div class="sec-head"><span class="tag">Ready</span><h2>준비물 · 체크리스트</h2></div>
     <p class="sec-desc">12월 히로시마는 낮 11~13℃, 아침·밤 3~5℃ 수준. 한국보다 온화하지만 미야지마 바닷바람은 다릅니다.</p>
@@ -1212,6 +1533,7 @@
           <li>구글 지도 <b>오프라인 저장</b>(히로시마·미야지마)</li>
           <li>보조배터리 + 케이블</li>
         </ul>
+        <a class="mrt" href="https://www.myrealtrip.com/" data-mrt="japan-esim">일본 eSIM 보기 <span class="ar">↗</span></a>
       </div>
       <div class="panel">
         <h4><span class="ico">💳</span>결제·현금</h4>
@@ -1279,9 +1601,11 @@
     · 이쓰쿠시마 신사: 공식(12월 6:30–17:00, 300엔), 조위는 미야지마 관광협회 2026년 12월 조석표<br>
     · 평화기념자료관·히로시마성: 각 공식 사이트 / 맛집 영업시간: Google Maps 2026-11-29 조회<br>
     · 면세 한도: 일본 세관(관세청) ‘해외여행자의 면세범위’ — 술 3본(1본 760ml 기준)<br>
-    사진: Google Maps 장소 사진(2026-11-29). 영업시간·운행은 현장 사정으로 바뀔 수 있습니다. 출발 전 날짜의 최신 정보를 한 번 더 확인하세요.
+    사진: Google Maps 장소 사진(2026-11-29). 영업시간·운행은 현장 사정으로 바뀔 수 있습니다. 출발 전 날짜의 최신 정보를 한 번 더 확인하세요.<br>
+    · 예약 버튼: <a href="#book">예약 · 입장권</a> — 마이리얼트립 파트너스 링크. 예약 시 사이트 운영에 일부 도움이 됩니다.
   </div>
 
 </div>
+<script src="../assets/partner-links.js"></script>
 </body>
 </html>
