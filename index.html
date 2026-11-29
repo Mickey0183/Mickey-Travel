@@ -18,7 +18,23 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Serif+KR:wght@300;400;500;600&display=swap">
-<noscript><style>[data-reveal]{opacity:1 !important;transform:none !important}</style></noscript>
+<noscript><style>[data-reveal]{opacity:1 !important;transform:none !important}
+/* Trip.com partner banners */
+.trip-partner{margin:24px 0 0;padding:22px 0 8px;border-top:1px solid rgba(126,104,82,.24)}
+.trip-partner .trip-kicker{font-size:11px;letter-spacing:.18em;color:var(--accent,#946447);font-weight:600;margin:0 0 8px;text-transform:uppercase}
+.trip-partner .trip-title{font-family:var(--serif-ko,serif);font-size:22px;font-weight:500;margin:0 0 16px;color:inherit}
+.trip-partner .trip-grid{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:20px}
+.trip-partner .trip-frame{width:300px;max-width:100%;height:250px;overflow:hidden;flex:0 1 300px}
+.trip-partner iframe{display:block;width:300px;height:250px;border:0}
+.trip-partner .trip-deal{display:block;flex:1 1 300px;min-width:0;max-width:400px;color:inherit;text-decoration:none}
+.trip-partner .trip-deal img{display:block;width:100%;height:auto;border-radius:4px}
+.trip-partner .trip-deal:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.trip-partner .trip-link{display:block;margin:9px 0 0;font-size:13px;font-weight:600;text-align:right}
+.trip-partner .trip-notice{font-size:11px;line-height:1.65;opacity:.8;margin:14px 0 0;text-align:center}
+@media(max-width:360px){.trip-partner .trip-frame{width:255px;flex-basis:255px;height:213px}.trip-partner iframe{transform:scale(.85);transform-origin:top left}}
+@media print{.trip-partner{display:none!important}}
+
+</style></noscript>
 
 <style>
   /* ============================================================
@@ -792,6 +808,22 @@
         </div>
         <span class="pgo">사전알림 보기 ↗</span>
       </a>
+
+    <aside class="trip-partner" aria-label="Trip.com 제휴 광고">
+      <p class="trip-kicker">Travel Partner · 제휴 광고</p>
+      <h3 class="trip-title">다음 여행을 준비하세요</h3>
+      <div class="trip-grid">
+        <div class="trip-frame">
+          <iframe id="SB21675796" title="Trip.com 공식 제휴 광고" src="https://kr.trip.com/partners/ad/SB21675796?Allianceid=11055675&amp;SID=337270900&amp;trip_sub1=" width="300" height="250" loading="lazy" scrolling="no" style="border:0"></iframe>
+        </div>
+        <a class="trip-deal" href="https://sg.trip.com/sale/w/27435/holidaydeals2025.html?locale=en-SG&amp;Allianceid=11055675&amp;SID=337270900&amp;trip_sub1=&amp;trip_sub3=P21675957" target="_blank" rel="sponsored noopener noreferrer">
+          <img src="assets/trip-hotel-deals.webp" width="400" height="187" loading="lazy" decoding="async" alt="Trip.com 호텔 할인 프로모션 및 여행 가이드">
+          <span class="trip-link">Trip.com 호텔 특가 확인 ↗</span>
+        </a>
+      </div>
+      <p class="trip-notice">제휴 광고 · 링크를 통해 예약하면 일정 수수료를 제공받을 수 있습니다. 할인 및 예약 조건은 Trip.com에서 확인해 주세요.</p>
+    </aside>
+
     </div>
   </section>
 
