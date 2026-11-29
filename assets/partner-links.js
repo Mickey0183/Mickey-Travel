@@ -16,18 +16,20 @@
  * ===========================================================================
  * ① 트립닷컴 — 지금 상태
  * ---------------------------------------------------------------------------
- *   사용자의 어필리에이트 ID 가 들어가 있습니다.
- *      Alliance ID 11055675 · SID 337270900
- *   (사이트에 붙어 있는 Trip.com 공식 제휴 광고 iframe 과 같은 계정 값입니다.)
+ *   Mickey-Travel 전용으로 새로 발급받은 트립닷컴 어필리에이트 단축 링크
+ *   (https://www.trip.com/t/…)를 목적지별로 넣었고 모두 raw:true 입니다.
+ *   단축 링크 안에 이미 파트너 추적(Allianceid 11055675 · SID 337270900)이
+ *   걸려 있으므로 allianceid·sid·utm 을 뒤에 덧붙이지 않습니다.
+ *   (덧붙이면 추적이 흐려집니다.)
  *
- *   그래서 아래 trip.targets 의 모든 주소에
- *      ?allianceid=11055675&sid=337270900
- *   이 자동으로 붙어 파트너 링크로 열립니다. (이미 같은 값이 붙은 주소는 그대로 둡니다.)
- *   히로시마 숙소는 사용자가 발급받은 단축 링크(https://www.trip.com/t/…)를
- *   raw:true 로 그대로 씁니다.
+ *   항공권·호텔·지역별 주소는 아래 trip.targets 참고. 단축 링크를 다시
+ *   발급받으면 해당 항목의 url 만 새 링크로 바꾸고 raw:true 는 그대로 두세요.
+ *   히로시마 호텔은 이전 링크 t/Wxr4w7IgMX2 대신 새로 받은 t/midL4083NX2 를
+ *   씁니다(둘 다 302 로 정상 응답하고 도착지는 같은 히로시마 호텔 목록).
  *
- * ② 계정을 바꾸거나 새 SID 를 받으면 — trip.affiliate 두 칸만 고치세요
+ * ② 단축 링크를 쓰지 않는 항목이 생기면 — trip.affiliate 에 AID·SID
  * ---------------------------------------------------------------------------
+ *   raw:true 가 아닌 항목에만 아래 값이 자동으로 붙습니다.
  *      allianceid: '11055675',     // Alliance ID (AID)
  *      sid:        '337270900',    // Site ID (SID)
  *
@@ -235,79 +237,99 @@
       },
 
       targets: {
-        /* 공통 */
+        /* 공통 — Mickey-Travel 전용 단축 링크 */
         'tripcom-flights': {
           label: '트립닷컴 항공권 검색',
-          url: TRIP + '/flights/'
+          url: 'https://www.trip.com/t/5RAP2z63NX2',
+          raw: true
+        },
+        'tripcom-home': {
+          label: '트립닷컴 홈',
+          url: 'https://www.trip.com/t/5RAP2z63NX2',
+          raw: true
         },
         'tripcom-hotels': {
-          label: '트립닷컴 호텔 검색',
-          url: TRIP + '/hotels/'
+          label: '트립닷컴 호텔 검색 (대한민국 호텔)',
+          url: 'https://www.trip.com/t/ZzUxGTB3NX2',
+          raw: true
         },
 
         /* 히로시마 (인천 ICN ↔ 히로시마 HIJ) */
         'tripcom-affiliate-hiroshima-hotel': {
           label: '히로시마 숙소 (Trip.com 제휴 단축 링크)',
-          url: 'https://www.trip.com/t/Wxr4w7IgMX2',
+          url: 'https://www.trip.com/t/midL4083NX2',
           raw: true
         },
         'tripcom-flights-icn-hij': {
           label: '인천 → 히로시마 항공권',
-          url: TRIP + '/flights/airport-icn-hij/'
+          url: 'https://www.trip.com/t/aT7CTl43NX2',
+          raw: true
         },
         'tripcom-flights-hij-icn': {
           label: '히로시마 → 인천 항공권',
-          url: TRIP + '/flights/airport-hij-icn/'
+          url: 'https://www.trip.com/t/aT7CTl43NX2',
+          raw: true
         },
         'tripcom-hiroshima-hotel': {
           label: '히로시마 호텔 목록',
-          url: TRIP + '/hotels/hiroshima-hotels-list-262/'
+          url: 'https://www.trip.com/t/midL4083NX2',
+          raw: true
         },
         'tripcom-hotel-intergate-hiroshima': {
-          label: '호텔 인터게이트 히로시마 (Trip.com 상세)',
-          url: TRIP + '/hotels/hiroshima-hotel-detail-23479000/hotel-intergate-hiroshima/'
+          label: '호텔 인터게이트 히로시마 (Trip.com 제휴 단축 링크)',
+          url: 'https://www.trip.com/t/midL4083NX2',
+          raw: true
         },
 
         /* 도쿄 (인천 ICN ↔ 나리타 NRT) */
         'tripcom-flights-icn-nrt': {
           label: '인천 → 도쿄/나리타 항공권',
-          url: TRIP + '/flights/airport-icn-nrt/'
+          url: 'https://www.trip.com/t/TtYC0U53NX2',
+          raw: true
         },
         'tripcom-flights-nrt-icn': {
           label: '도쿄/나리타 → 인천 항공권',
-          url: TRIP + '/flights/airport-nrt-icn/'
+          url: 'https://www.trip.com/t/TtYC0U53NX2',
+          raw: true
         },
         'tripcom-tokyo-hotel': {
           label: '도쿄 호텔 목록',
-          url: TRIP + '/hotels/tokyo-hotels-list-228/'
+          url: 'https://www.trip.com/t/HHIBmS93NX2',
+          raw: true
         },
         'tripcom-hotel-tokyo-dome': {
-          label: '도쿄 돔 호텔 (Trip.com 상세)',
-          url: TRIP + '/hotels/tokyo-hotel-detail-704030/tokyo-dome-hotel/'
+          label: '도쿄 돔 호텔 (Trip.com 제휴 단축 링크)',
+          url: 'https://www.trip.com/t/HHIBmS93NX2',
+          raw: true
         },
 
         /* 삿포로 (인천 ICN ↔ 신치토세 CTS) */
         'tripcom-flights-icn-cts': {
           label: '인천 → 삿포로/신치토세 항공권',
-          url: TRIP + '/flights/airport-icn-cts/'
+          url: 'https://www.trip.com/t/e6gGUJ63NX2',
+          raw: true
         },
         'tripcom-flights-cts-icn': {
           label: '삿포로/신치토세 → 인천 항공권',
-          url: TRIP + '/flights/airport-cts-icn/'
+          url: 'https://www.trip.com/t/e6gGUJ63NX2',
+          raw: true
         },
         'tripcom-sapporo-hotel': {
           label: '삿포로 호텔 목록',
-          url: TRIP + '/hotels/sapporo-hotels-list-641/'
+          url: 'https://www.trip.com/t/AObVkk83NX2',
+          raw: true
         },
         'tripcom-hotel-granbell-susukino': {
-          label: '그랑벨 호텔 스스키노 (Trip.com 상세)',
-          url: TRIP + '/hotels/sapporo-hotel-detail-77274627/granbell-hotel-susukino/'
+          label: '그랑벨 호텔 스스키노 (Trip.com 제휴 단축 링크)',
+          url: 'https://www.trip.com/t/AObVkk83NX2',
+          raw: true
         },
 
         /* 서울 (레스케이프 명동) */
         'tripcom-lescape-hotel': {
-          label: "레스케이프 서울 명동 (Trip.com 상세)",
-          url: TRIP + '/hotels/seoul-hotel-detail-19631550/lescape-a-luxury-collection-hotel-seoul-myeongdong/'
+          label: '레스케이프 서울 명동 (대한민국 호텔 단축 링크)',
+          url: 'https://www.trip.com/t/ZzUxGTB3NX2',
+          raw: true
         }
       }
     }
