@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>미키 여행노트 · Mickey Travel Notes</title>
-<meta name="description" content="직접 다녀오고 확인한 여행만 정리하는 여행 아카이브. 히로시마·도쿄·삿포로 3박 4일 가이드와 투어·항공·eSIM 예약까지 한곳에.">
+<meta name="description" content="직접 다녀오고 확인한 여행만 정리하는 여행 아카이브. 해외는 히로시마·도쿄·삿포로 3박 4일, 국내는 서울 레스케이프 명동 호캉스 가이드와 1박 2일 코스.">
 <meta name="theme-color" content="#f6f2ea">
 <meta property="og:title" content="미키 여행노트 · Mickey Travel Notes">
-<meta property="og:description" content="동선·이동·맛집까지 확인한 여행 가이드 아카이브. 2025 삿포로, 2026 도쿄, 2026 히로시마 — 세 편의 3박 4일.">
+<meta property="og:description" content="해외여행 세 편과 국내 호캉스 한 편 — 동선·이동·맛집까지 확인한 여행 가이드 아카이브.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mickey0183.github.io/Mickey-Travel/">
 <meta property="og:image" content="https://mickey0183.github.io/Mickey-Travel/sapporo-2026/photos/shiroi-inside.jpg">
@@ -266,6 +266,29 @@
   @media (max-width:1040px){ .guides{grid-template-columns:repeat(2,1fr)} }
   @media (max-width:680px){ .guides{grid-template-columns:1fr;gap:14px} .gbody{padding:18px 16px} }
 
+  /* ---------- archive blocks (해외 / 국내) ---------- */
+  .archive-block{scroll-margin-top:96px}
+  .archive-block + .archive-block{margin-top:clamp(52px,7vw,86px)}
+  .block-head{
+    display:flex;align-items:center;gap:15px;
+    padding-bottom:16px;margin-bottom:clamp(20px,2.4vw,28px);
+    border-bottom:1px solid var(--line)
+  }
+  .block-head .bicon{font-size:19px;line-height:1;flex:0 0 auto}
+  .block-head .btext{flex:1 1 auto;min-width:0}
+  .block-head h3{font-family:var(--serif-ko);font-size:clamp(19px,2.2vw,23px);font-weight:500;letter-spacing:-.03em;line-height:1.3}
+  .block-head p{margin:3px 0 0;font-size:12.6px;line-height:1.6;color:var(--muted)}
+  .block-head .bcount{
+    flex:0 0 auto;font-family:var(--serif);font-size:11.5px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--muted);white-space:nowrap
+  }
+  .block-note{margin:18px 0 0;font-size:12.5px;color:var(--muted);line-height:1.7}
+  @media (max-width:600px){
+    .block-head{gap:11px}
+    .block-head .bcount{display:none}
+    .block-head p{font-size:12px}
+  }
+
   /* ---------- featured ---------- */
   .featured{
     display:grid;grid-template-columns:1.04fr 1fr;gap:0;
@@ -478,7 +501,8 @@
       </span>
     </a>
     <nav class="head-nav" aria-label="주요 메뉴">
-      <a class="navlink" href="#guides">가이드</a>
+      <a class="navlink" href="#overseas">해외여행</a>
+      <a class="navlink" href="#domestic">국내 · 호캉스</a>
       <a class="navlink" href="#plan">예약</a>
       <a class="blog" href="https://blog.naver.com/pkh830" target="_blank" rel="noopener">네이버 블로그 ↗</a>
     </nav>
@@ -490,14 +514,15 @@
     <div class="hero-text">
       <span class="eyebrow">Travel Archive · 2025—26</span>
       <h1>가본 곳만,<br><span class="accent">정확하게</span></h1>
-      <p class="lede">히로시마, 도쿄, 삿포로. 확인한 것만 담았습니다.</p>
+      <p class="lede">히로시마, 도쿄, 삿포로. 그리고 서울 명동에서의 하룻밤. 확인한 것만 담았습니다.</p>
       <div class="hero-actions">
-        <a class="btn solid" href="#guides">가이드 둘러보기 <span class="ar">→</span></a>
+        <a class="btn solid" href="#overseas">해외여행 가이드 <span class="ar">→</span></a>
+        <a class="btn line" href="#domestic">국내 · 호캉스 <span class="ar">→</span></a>
       </div>
       <div class="hero-meta">
-        <div><b>03</b><small>Guides</small></div>
-        <div><b>93</b><small>Photos</small></div>
-        <div><b>12</b><small>Days</small></div>
+        <div><b>04</b><small>Guides</small></div>
+        <div><b>105</b><small>Photos</small></div>
+        <div><b>14</b><small>Days</small></div>
         <div><b>2025—26</b><small>Season</small></div>
       </div>
     </div>
@@ -522,6 +547,7 @@
     <span><strong>도쿄</strong> 2026.10.10 — 10.13 · 3박 4일</span>
     <span>아사쿠사 · 스카이트리 · 시부야 스카이</span>
     <span><strong>삿포로</strong> 2025 겨울 · 3박 4일</span>
+    <span><strong>서울</strong> 레스케이프 명동 · 1박 2일 호캉스</span>
     <span>오사카 · 후쿠오카 추가 예정</span>
     <span>PDF 저장 가능</span>
   </div>
@@ -533,123 +559,187 @@
       <div class="sec-head" data-reveal>
         <div>
           <span class="sec-label">01 — Archive</span>
-          <h2>일본 여행 아카이브</h2>
-          <p class="sub">세 편이 열려 있습니다. 2025년 12월 삿포로, 2026년 10월 도쿄, 그리고 2026년 12월 히로시마. 최근 여행부터 시간 순서대로 놓았습니다.</p>
+          <h2>여행 아카이브</h2>
+          <p class="sub">해외는 일본 세 편, 국내는 서울 호캉스 한 편. 직접 다녀오고 확인한 것만 정리해, 해외여행과 국내여행 · 호캉스로 나눠 두었습니다.</p>
         </div>
-        <span class="aside">Japan · 2025—2026</span>
+        <span class="aside">Japan &amp; Seoul · 2025—26</span>
       </div>
 
-      <div class="guides">
-        <article class="gcard" data-reveal>
-          <a class="gmedia" href="./hiroshima-2026/" aria-label="히로시마 가이드 열기">
-            <span class="gdate">2026.12.10 — 12.13 · 3박 4일</span>
-            <img src="hiroshima-2026/images/castle.jpg" alt="히로시마성 천守각" width="760" height="1013" loading="lazy">
-          </a>
-          <div class="gbody">
-            <span class="badge">2026년 12월 · 예정</span>
+      <div class="archive-block" id="overseas">
+        <div class="block-head" data-reveal>
+          <span class="bicon" aria-hidden="true">✈️</span>
+          <div class="btext">
+            <h3>해외여행</h3>
+            <p>히로시마 · 도쿄 · 삿포로 — 3박 4일 가이드 세 편</p>
+          </div>
+          <span class="bcount">03 Notes</span>
+        </div>
+
+        <div class="guides">
+          <article class="gcard" data-reveal>
+            <a class="gmedia" href="./hiroshima-2026/" aria-label="히로시마 가이드 열기">
+              <span class="gdate">2026.12.10 — 12.13 · 3박 4일</span>
+              <img src="hiroshima-2026/images/castle.jpg" alt="히로시마성 천守각" width="760" height="1013" loading="lazy">
+            </a>
+            <div class="gbody">
+              <span class="badge">2026년 12월 · 예정</span>
+              <h3>
+                히로시마 · 미야지마 3박 4일
+                <span class="en">Hiroshima &amp; Miyajima</span>
+              </h3>
+              <p class="gmeta">만조 11:10에 맞춘 이쓰쿠시마 · 로프웨이 · 오코노미야키</p>
+              <p class="desc">원폭 돔과 평화기념관, 물 위의 대도리이. 전차·페리·리무진 타는 법을 시간표로 정리했습니다.</p>
+              <div class="tags">
+                <span>원폭 돔</span><span>이쓰쿠시마</span><span>미야지마 로프웨이</span><span>천연온천</span>
+              </div>
+              <div class="facts">
+                <div><b>24장</b><small>Photos</small></div>
+                <div><b>4일</b><small>Itinerary</small></div>
+                <div><b>PDF</b><small>Offline</small></div>
+              </div>
+              <div class="gacts">
+                <a class="btn solid" href="./hiroshima-2026/">가이드 열기 <span class="ar">→</span></a>
+                <a class="btn line" href="./hiroshima-2026/hiroshima-3n4d-guide.pdf" download>PDF</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="gcard" data-reveal>
+            <a class="gmedia" href="./tokyo-2026/" aria-label="도쿄 가이드 열기">
+              <span class="gdate">2026.10.10 — 10.13 · 3박 4일</span>
+              <img src="tokyo-2026/photos/shibuya-sky-night.jpg" alt="시부야 스카이에서 내려다본 도쿄 야경" width="900" height="807" loading="lazy">
+            </a>
+            <div class="gbody">
+              <span class="badge">2026년 10월 · 실제 여행</span>
+              <h3>
+                도쿄 3박 4일
+                <span class="en">Tokyo, five of us</span>
+              </h3>
+              <p class="gmeta">도쿄돔호텔 파크뷰 · 아사쿠사 · 스카이트리 · 시부야 스카이</p>
+              <p class="desc">낮에는 반팔, 밤에는 얇은 겉옷. 센소지에서 스카이트리, 쓰키지 초밥과 몬자거리까지 5인 가족이 실제로 걸은 동선.</p>
+              <div class="tags">
+                <span>도쿄돔호텔</span><span>스카이트리</span><span>시부야 스카이</span><span>쓰키지</span>
+              </div>
+              <div class="facts">
+                <div><b>44장</b><small>Photos</small></div>
+                <div><b>4일</b><small>Itinerary</small></div>
+                <div><b>2026.10</b><small>Trip</small></div>
+              </div>
+              <div class="gacts">
+                <a class="btn solid" href="./tokyo-2026/">가이드 열기 <span class="ar">→</span></a>
+                <a class="btn line" href="./tokyo-2026/#book">예약 링크</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="gcard" data-reveal>
+            <a class="gmedia" href="./sapporo-2026/" aria-label="삿포로 가이드 열기">
+              <span class="gdate">2025.12.10 — 12.13 · 3박 4일</span>
+              <img src="sapporo-2026/photos/susukino-night.jpg" alt="눈 내리는 스스키노 밤거리" width="800" height="1067" loading="lazy">
+            </a>
+            <div class="gbody">
+              <span class="badge">2025년 12월 · 실제 여행</span>
+              <h3>
+                삿포로 · 오타루 3박 4일
+                <span class="en">Sapporo &amp; Otaru</span>
+              </h3>
+              <p class="gmeta">호헤이쿄 온천 · 오타루 운하 · 시로이 코이비토 파크</p>
+              <p class="desc">눈 내리는 노천탕과 오타루 골목, 맥주 박물관. 눈길 동선과 12월 방한 준비를 담았습니다.</p>
+              <div class="tags">
+                <span>호헤이쿄 온천</span><span>오타루 운하</span><span>시로이 코이비토</span><span>맥주 박물관</span>
+              </div>
+              <div class="facts">
+                <div><b>25장</b><small>Photos</small></div>
+                <div><b>4일</b><small>Itinerary</small></div>
+                <div><b>2025.12</b><small>Trip</small></div>
+              </div>
+              <div class="gacts">
+                <a class="btn solid" href="./sapporo-2026/">가이드 열기 <span class="ar">→</span></a>
+                <a class="btn line" href="./sapporo-2026/#book">예약 링크</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="next-head" data-reveal>
+          <h3>다음 여행 노트</h3>
+          <span>오사카 · 후쿠오카</span>
+        </div>
+        <div class="up-grid two">
+          <article class="ucard" data-reveal>
+            <span class="idx">05</span>
+            <span class="season">2027 · 예정</span>
+            <h4>오사카 · 교토</h4>
+            <p>도톤보리 야경과 교토 사찰 산책. 하루에 한 곳만 제대로 걷는 코스로 준비하고 있습니다.</p>
+            <div class="status">
+              <span class="dotline">추가 예정</span>
+              <a class="peek" href="https://www.myrealtrip.com/" data-mrt="osaka-tours">오사카 투어 ↗</a>
+            </div>
+          </article>
+          <article class="ucard" data-reveal>
+            <span class="idx">06</span>
+            <span class="season">2027 · 예정</span>
+            <h4>후쿠오카 · 유후인</h4>
+            <p>하카타 라멘과 온천 마을 2박 3일. 기차로 잇는 규슈 소도시 여행.</p>
+            <div class="status">
+              <span class="dotline">추가 예정</span>
+              <a class="peek" href="https://www.myrealtrip.com/" data-mrt="fukuoka-tours">후쿠오카 투어 ↗</a>
+            </div>
+          </article>
+        </div>
+        </div>
+
+      <div class="archive-block" id="domestic">
+        <div class="block-head" data-reveal>
+          <span class="bicon" aria-hidden="true">🏨</span>
+          <div class="btext">
+            <h3>국내여행 · 호캉스</h3>
+            <p>서울 안에서 하룻밤 — 호텔 가이드와 걸어서 잇는 동선</p>
+          </div>
+          <span class="bcount">01 Note</span>
+        </div>
+
+        <article class="featured" data-reveal>
+          <div class="fmedia">
+            <a href="./lescape-hocance/" aria-label="레스케이프 서울 명동 호텔 가이드 열기">
+              <img src="lescape-hocance/photos/hotel-1.jpg" alt="레스케이프 서울 명동 정문 야경" width="678" height="452" loading="lazy">
+              <span class="dates">서울 명동 · 1박 2일</span>
+            </a>
+            <a href="./lescape-hocance/#s07" aria-label="호텔 다이닝 안내 보기">
+              <img src="lescape-hocance/photos/palais-2.jpg" alt="레스케이프 6층 팔레드신 다이닝룸" width="900" height="675" loading="lazy">
+            </a>
+            <a href="./lescape-hocance/#s08" aria-label="명동·남대문 동선 보기">
+              <img src="lescape-hocance/photos/tower-1.jpg" alt="남산 N서울타워" width="800" height="800" loading="lazy">
+            </a>
+          </div>
+          <div class="fbody">
+            <span class="badge">국내여행 · 서울 호캉스</span>
             <h3>
-              히로시마 · 미야지마 3박 4일
-              <span class="en">Hiroshima &amp; Miyajima</span>
+              레스케이프 서울 명동 &amp; 명동·남대문 1박 2일
+              <span class="en">L'Escape Hotel &amp; Myeongdong Staycation</span>
             </h3>
-            <p class="gmeta">만조 11:10에 맞춘 이쓰쿠시마 · 로프웨이 · 오코노미야키</p>
-            <p class="desc">원폭 돔과 평화기념관, 물 위의 대도리이. 전차·페리·리무진 타는 법을 시간표로 정리했습니다.</p>
+            <p class="fmeta">
+              <span>서울 중구 · 회현역</span>
+              <span class="rule"></span>
+              <span>호텔 가이드 + 도보 동선</span>
+            </p>
+            <p class="desc">신세계 본점 바로 앞 부티크 호텔의 층별 시설과 주차·발렛을 정리하고, 남대문시장에서 명동 미디어파사드, 덕수궁·정동길까지 걸어서 잇는 1박 2일 코스. 비가 와도 실내로만 도는 대안까지 담았습니다.</p>
             <div class="tags">
-              <span>원폭 돔</span><span>이쓰쿠시마</span><span>미야지마 로프웨이</span><span>천연온천</span>
+              <span>레스케이프</span><span>명동 미디어파사드</span><span>남대문 한양사</span><span>하이디라오</span><span>덕수궁</span>
             </div>
             <div class="facts">
-              <div><b>24장</b><small>Photos</small></div>
-              <div><b>4일</b><small>Itinerary</small></div>
-              <div><b>PDF</b><small>Offline</small></div>
+              <div><b>12장</b><small>Photos</small></div>
+              <div><b>15</b><small>Sections</small></div>
+              <div><b>2일</b><small>Course</small></div>
             </div>
-            <div class="gacts">
-              <a class="btn solid" href="./hiroshima-2026/">가이드 열기 <span class="ar">→</span></a>
-              <a class="btn line" href="./hiroshima-2026/hiroshima-3n4d-guide.pdf" download>PDF</a>
+            <div class="factions">
+              <a class="btn solid" href="./lescape-hocance/">가이드 열기 <span class="ar">→</span></a>
+              <a class="btn line" href="./lescape-hocance/#s13">지도 링크</a>
             </div>
           </div>
         </article>
 
-        <article class="gcard" data-reveal>
-          <a class="gmedia" href="./tokyo-2026/" aria-label="도쿄 가이드 열기">
-            <span class="gdate">2026.10.10 — 10.13 · 3박 4일</span>
-            <img src="tokyo-2026/photos/shibuya-sky-night.jpg" alt="시부야 스카이에서 내려다본 도쿄 야경" width="900" height="807" loading="lazy">
-          </a>
-          <div class="gbody">
-            <span class="badge">2026년 10월 · 실제 여행</span>
-            <h3>
-              도쿄 3박 4일
-              <span class="en">Tokyo, five of us</span>
-            </h3>
-            <p class="gmeta">도쿄돔호텔 파크뷰 · 아사쿠사 · 스카이트리 · 시부야 스카이</p>
-            <p class="desc">낮에는 반팔, 밤에는 얇은 겉옷. 센소지에서 스카이트리, 쓰키지 초밥과 몬자거리까지 5인 가족이 실제로 걸은 동선.</p>
-            <div class="tags">
-              <span>도쿄돔호텔</span><span>스카이트리</span><span>시부야 스카이</span><span>쓰키지</span>
-            </div>
-            <div class="facts">
-              <div><b>44장</b><small>Photos</small></div>
-              <div><b>4일</b><small>Itinerary</small></div>
-              <div><b>2026.10</b><small>Trip</small></div>
-            </div>
-            <div class="gacts">
-              <a class="btn solid" href="./tokyo-2026/">가이드 열기 <span class="ar">→</span></a>
-              <a class="btn line" href="./tokyo-2026/#book">예약 링크</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="gcard" data-reveal>
-          <a class="gmedia" href="./sapporo-2026/" aria-label="삿포로 가이드 열기">
-            <span class="gdate">2025.12.10 — 12.13 · 3박 4일</span>
-            <img src="sapporo-2026/photos/susukino-night.jpg" alt="눈 내리는 스스키노 밤거리" width="800" height="1067" loading="lazy">
-          </a>
-          <div class="gbody">
-            <span class="badge">2025년 12월 · 실제 여행</span>
-            <h3>
-              삿포로 · 오타루 3박 4일
-              <span class="en">Sapporo &amp; Otaru</span>
-            </h3>
-            <p class="gmeta">호헤이쿄 온천 · 오타루 운하 · 시로이 코이비토 파크</p>
-            <p class="desc">눈 내리는 노천탕과 오타루 골목, 맥주 박물관. 눈길 동선과 12월 방한 준비를 담았습니다.</p>
-            <div class="tags">
-              <span>호헤이쿄 온천</span><span>오타루 운하</span><span>시로이 코이비토</span><span>맥주 박물관</span>
-            </div>
-            <div class="facts">
-              <div><b>25장</b><small>Photos</small></div>
-              <div><b>4일</b><small>Itinerary</small></div>
-              <div><b>2025.12</b><small>Trip</small></div>
-            </div>
-            <div class="gacts">
-              <a class="btn solid" href="./sapporo-2026/">가이드 열기 <span class="ar">→</span></a>
-              <a class="btn line" href="./sapporo-2026/#book">예약 링크</a>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <div class="next-head" data-reveal>
-        <h3>다음 여행 노트</h3>
-        <span>오사카 · 후쿠오카</span>
-      </div>
-      <div class="up-grid two">
-        <article class="ucard" data-reveal>
-          <span class="idx">04</span>
-          <span class="season">2027 · 예정</span>
-          <h4>오사카 · 교토</h4>
-          <p>도톤보리 야경과 교토 사찰 산책. 하루에 한 곳만 제대로 걷는 코스로 준비하고 있습니다.</p>
-          <div class="status">
-            <span class="dotline">추가 예정</span>
-            <a class="peek" href="https://www.myrealtrip.com/" data-mrt="osaka-tours">오사카 투어 ↗</a>
-          </div>
-        </article>
-        <article class="ucard" data-reveal>
-          <span class="idx">05</span>
-          <span class="season">2027 · 예정</span>
-          <h4>후쿠오카 · 유후인</h4>
-          <p>하카타 라멘과 온천 마을 2박 3일. 기차로 잇는 규슈 소도시 여행.</p>
-          <div class="status">
-            <span class="dotline">추가 예정</span>
-            <a class="peek" href="https://www.myrealtrip.com/" data-mrt="fukuoka-tours">후쿠오카 투어 ↗</a>
-          </div>
-        </article>
+        <p class="block-note">국내 여행지와 호텔 노트는 이 자리에 하나씩 쌓습니다.</p>
       </div>
     </div>
   </section>
@@ -739,6 +829,7 @@
         <a href="./hiroshima-2026/">히로시마 3박 4일</a>
         <a href="./tokyo-2026/">도쿄 3박 4일</a>
         <a href="./sapporo-2026/">삿포로 · 오타루 3박 4일</a>
+        <a href="./lescape-hocance/">서울 · 레스케이프 명동 1박 2일</a>
         <a href="#plan">여행 준비 · 예약</a>
         <a href="./hiroshima-2026/hiroshima-3n4d-guide.pdf" download>가이드 PDF</a>
       </div>
