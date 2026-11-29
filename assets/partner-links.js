@@ -124,7 +124,8 @@
       /* 시즌 프로모션 — 파트너 단축 링크가 나오면 url만 바꾸면 됩니다. */
       'mrt-promo-dec': {
         label: '12월 마이리얼특가(마리특) 사전 오픈',
-        url: 'https://www.myrealtrip.com/promotions/myrealspecial_2026_12_pre'
+        url: 'https://www.myrealtrip.com/promotions/myrealspecial_2026_12_pre',
+        raw: true
       },
 
       /* 삿포로 — 블로그 원문에 걸린 실제 파트너 링크 */
