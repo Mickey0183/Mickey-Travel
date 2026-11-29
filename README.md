@@ -2,9 +2,11 @@
 
 직접 다녀와서 확인한 여행 가이드를 모아 두는 개인 여행 아카이브입니다.
 
-- 대문: `index.html` — 일본 여행 아카이브(히로시마 · 삿포로 · 도쿄 · 오사카 · 후쿠오카)와 예약 허브
+- 대문: `index.html` — 일본 여행 아카이브(히로시마 · 도쿄 · 삿포로)와 예약 허브
 - 히로시마 · 미야지마 3박 4일 가이드 (2026.12.10~12.13): `hiroshima-2026/`
 - PDF: `hiroshima-2026/hiroshima-3n4d-guide.pdf`
+- 도쿄 3박 4일 가이드 (2026.10.10~10.13 실제 여행): `tokyo-2026/`
+  - 사진: `tokyo-2026/photos/` (본인 촬영 44장, 웹용 900~966px)
 - 삿포로 · 오타루 3박 4일 가이드 (2025.12.10~12.13 실제 여행): `sapporo-2026/`
   - 사진: `sapporo-2026/photos/` (본인 촬영 11장 + 블로그 사진 + CC 라이선스 3장, 웹용 1200~1800px)
 
@@ -38,16 +40,22 @@ GitHub Pages로 서비스되며, `.nojekyll`로 Jekyll 처리를 끄고 정적 �
   - `sapporo-nikka-tour` — https://myrealt.rip/xMTW39
   - `sapporo-oshio-tour` — experiences.myrealtrip.com/products/3412122?utm_source=mktpartner&t_scope=604800&mylink_id=6254279
   - `sapporo-city-tour` — experiences.myrealtrip.com/products/5523182
+  - `tokyo-skytree-ticket` — https://myrealt.rip/wo6Hb5 (도쿄 스카이트리 E티켓)
+  - `tokyo-tower-ticket` — https://myrealt.rip/wo6Td3 (도쿄 타워 전망대 150m)
+  - `shibuya-sky-ticket` — affiliate.klook.com/sl/647QHdg (시부야 스카이, 클룩 제휴)
+  - `tokyo-hotel` — accommodation.myrealtrip.com/union/products?keyword=도쿄돔호텔
 - 파트너스 링크를 발급받으면 `partner-links.js` 상단 `partner` 두 곳만 채우면 검색 링크 전체에 반영됩니다.
   1. `partner.trackingTemplate` — 파트너스 전용 링크 형식. `{url}`(인코딩), `{url_raw}`, `{code}` 치환
   2. `partner.code` — 코드만 받은 경우. 모든 링크에 `utm_source/medium/campaign/utm_content` 자동 부착
 - 현재 등록된 목적지: `hiroshima-tours`, `hiroshima-transit`, `hiroshima-tickets`,
   `hiroshima-experience`, `hiroshima-nearby`, `hiroshima-food`, `hiroshima-hotel`,
   `japan-esim`, `japan-flights`, `sapporo-hotel`, `sapporo-oshio-tour`, `sapporo-nikka-tour`,
-  `sapporo-city-tour`, `sapporo-tours`, `osaka-tours`, `tokyo-tours`, `fukuoka-tours`, `mrt-home`
+  `sapporo-city-tour`, `sapporo-tours`, `osaka-tours`, `tokyo-tours`, `fukuoka-tours`, `mrt-home`,
+  `tokyo-skytree-ticket`, `tokyo-tower-ticket`, `shibuya-sky-ticket`, `tokyo-hotel`, `mrt-promo-dec`
 
 ## 다음 작업 메모
 
-- 삿포로 가이드는 2026-11-29에 `sapporo-2026/`로 연결했습니다. 대문 카드와 푸터 Archive,
-  예약 허브(항공권·eSIM)까지 함께 반영되어 있습니다.
+- 대문 아카이브는 2026-11-29에 **히로시마(2026.12) → 도쿄(2026.10) → 삿포로(2025.12)** 시간순 3개 동등 카드로 재구성했습니다.
+  히어로 지표는 `03 GUIDES / 93 PHOTOS / 12 DAYS`, 오사카·후쿠오카는 ‘다음 여행 노트’에 있습니다.
+- 도쿄 가이드는 2026-11-29에 `tokyo-2026/`로 추가했습니다. 블로그 9편(2026.10.10–13)의 실제 일정·요금을 근거로 썼습니다.
 - 새 여행 가이드는 `{지역}-{연도}/index.html` 로 만들고 `index.html` 카드·푸터·히어로 `Guides` 숫자를 같이 고칩니다.

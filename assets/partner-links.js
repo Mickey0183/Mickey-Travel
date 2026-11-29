@@ -150,6 +150,30 @@
         raw: true
       },
 
+      /* 도쿄 — 블로그 원문에 걸린 실제 파트너 링크 */
+      'tokyo-skytree-ticket': {
+        label: '도쿄 스카이트리 E티켓 (당일권·날짜지정)',
+        url: 'https://myrealt.rip/wo6Hb5',
+        raw: true
+      },
+      'tokyo-tower-ticket': {
+        label: '도쿄 타워 전망대 입장권 (150m)',
+        url: 'https://myrealt.rip/wo6Td3',
+        raw: true
+      },
+      'shibuya-sky-ticket': {
+        label: '시부야 스카이 입장권 (클룩 제휴)',
+        url: 'https://affiliate.klook.com/sl/647QHdg',
+        raw: true
+      },
+      'tokyo-hotel': {
+        label: '도쿄 숙소 (도쿄돔호텔·스이도바시)',
+        url: 'https://accommodation.myrealtrip.com/union/products'
+          + '?keyword=' + encodeURIComponent('도쿄돔호텔')
+          + '&isDomestic=false&mrtKeyName=Tokyo-Dome-Hotel',
+        raw: true
+      },
+
       /* 다음 여행 후보 */
       'sapporo-tours': {
         label: '삿포로 투어·티켓',

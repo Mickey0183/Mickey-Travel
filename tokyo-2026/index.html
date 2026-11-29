@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f2ea">
+<title>도쿄 3박 4일 · 2026년 10월 실제 여행 기록</title>
+<meta name="description" content="2026.10.10~13 도쿄 3박 4일. 도쿄돔호텔 파크뷰, 센소지·스카이트리·소라마치, 시부야 스카이 야경, 쓰키지 초밥과 몬자거리까지. 10월 날씨와 옷차림, 현장에서 확인한 요금 그대로.">
+<meta property="og:title" content="도쿄 3박 4일 · 2026년 10월 실제 여행 기록">
+<meta property="og:description" content="낮에는 반팔, 밤에는 얇은 겉옷. 도쿄돔호텔을 기점으로 동쪽 아사쿠사·스카이트리, 서쪽 시부야·쓰키지. 5인 가족이 실제로 걸은 동선과 요금.">
+<meta property="og:image" content="https://mickey0183.github.io/Mickey-Travel/tokyo-2026/photos/shibuya-sky-night.jpg">
+<meta property="og:type" content="article">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="preload" as="image" href="photos/shibuya-sky-night.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Serif+KR:wght@300;400;500;600&display=swap">
+<style>
+  :root{
+    --ink:#1a1613; --ink2:#4a423a; --muted:#8b8378;
+    --paper:#f6f2ea; --card:#fffdf9; --line:#e5dccd;
+    --coral:#b4513a; --coral-d:#8e3b28; --coral-t:#f9ece7;
+    --frost:#3d6b7d; --frost-d:#2c5261; --frost-t:#eaf1f3;
+    --gold:#a9762f; --gold-d:#8a5d20;
+    --plum:#6b4a5e; --plum-d:#523445; --plum-t:#f5eef2;
+  }
+  *{box-sizing:border-box;-webkit-text-size-adjust:100%}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+    background:var(--paper); color:var(--ink); font-size:15.5px; line-height:1.72;
+    letter-spacing:-.003em; word-break:keep-all; overflow-wrap:break-word;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact
+  }
+  h1,h2,h3,h4,h5{font-family:'Noto Serif KR',Georgia,serif}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%}
+  .num{font-family:'Instrument Serif',Georgia,serif;font-variant-numeric:tabular-nums}
+  .wrap{max-width:880px;margin:0 auto;padding-bottom:30px}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;color:#fff;padding:38px 22px 34px;overflow:hidden}
+  .hero .bg{position:absolute;inset:0;background:url("photos/shibuya-sky-night.jpg") center 45%/cover no-repeat}
+  .hero .veil{position:absolute;inset:0;background:linear-gradient(122deg,rgba(12,14,22,.84) 0%,rgba(36,34,54,.46) 46%,rgba(20,16,14,.88) 100%)}
+  .hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,12,.06),rgba(8,8,12,.44))}
+  .hero>*:not(.bg):not(.veil):not(.shade){position:relative;z-index:2}
+  .kicker{
+    display:inline-block;font-size:10px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;
+    padding:5px 11px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);
+    border-radius:2px;backdrop-filter:blur(6px)
+  }
+  .hero h1{margin:15px 0 8px;font-size:34px;font-weight:500;line-height:1.28;letter-spacing:-.038em;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+  .hero h1 em{font-style:normal;color:#eddcb9}
+  .hero .sub{font-size:13px;line-height:1.8;color:rgba(250,246,240,.88);margin:0 0 18px;max-width:34em}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{background:rgba(250,247,241,.94);color:#2b241d;border-radius:2px;padding:5px 10px;font-size:11.5px;font-weight:500;box-shadow:0 1px 3px rgba(0,0,0,.14)}
+  .chip b{font-weight:700}
+
+  /* ---------- photo strip ---------- */
+  .strip{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:4px;background:var(--card)}
+  .strip figure{margin:0;position:relative;aspect-ratio:1/1;overflow:hidden;border-radius:3px}
+  .strip img{width:100%;height:100%;object-fit:cover;display:block}
+  .strip figcaption{
+    position:absolute;left:0;right:0;bottom:0;padding:12px 4px 4px;font-size:8.5px;line-height:1.25;
+    color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.78));text-align:center;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+  }
+  @media (max-width:620px){
+    .strip{grid-template-columns:repeat(3,1fr)}
+    .strip figure:nth-child(n+4){display:none}
+  }
+
+  /* ---------- home bar + nav ---------- */
+  .homebar{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:10px 16px;background:rgba(255,253,249,.96);border-bottom:1px solid var(--line)
+  }
+  .homebar a{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:500;color:var(--ink2)}
+  .homebar a.home{color:var(--ink);font-weight:600}
+  .homebar a.home .ar{color:var(--coral-d);font-size:14px;line-height:1}
+  .homebar a.blog{background:#f1ece2;color:var(--ink);padding:5px 11px;border-radius:2px;font-weight:600}
+  .homebar a.blog:hover{background:#e7e0d3}
+
+  .nav{
+    position:sticky;top:0;z-index:20;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;
+    padding:10px 12px;background:rgba(246,242,234,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)
+  }
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{
+    flex:0 0 auto;font-size:11.5px;font-weight:600;letter-spacing:.02em;padding:6px 12px;
+    border-radius:2px;border:1px solid transparent;white-space:nowrap
+  }
+  .nav a.n1{background:var(--coral);color:#fff}
+  .nav a.n2{background:var(--frost);color:#fff}
+  .nav a.n3{background:var(--plum);color:#fff}
+  .nav a.n4{background:var(--gold);color:#fff}
+  .nav a.nx{background:transparent;color:var(--ink2);border-color:var(--line)}
+  .nav a.nx:hover{background:#fff;color:var(--ink)}
+
+  /* ---------- sections ---------- */
+  section{padding:30px 18px 4px}
+  section[id],.day[id]{scroll-margin-top:60px}
+  .sec-head{display:flex;align-items:center;gap:8px;margin-bottom:5px;padding-top:6px;border-top:1px solid var(--line);flex-wrap:wrap}
+  .sec-head h2{font-size:21px;font-weight:500;letter-spacing:-.03em;line-height:1.4;margin:0}
+  .sec-head .tag{
+    font-size:9px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--coral-d);border:1px solid rgba(180,81,58,.32);padding:3px 9px;border-radius:2px
+  }
+  .sec-desc{font-size:12.8px;line-height:1.8;color:var(--muted);margin:4px 0 16px}
+
+  /* ---------- day card ---------- */
+  .day{
+    margin:26px 18px 0;border:1px solid var(--line);border-radius:4px;background:var(--card);overflow:hidden;
+    box-shadow:0 1px 2px rgba(26,22,19,.03),0 24px 48px -38px rgba(26,22,19,.55)
+  }
+  .day-head{position:relative;padding:22px 20px 20px;color:#fff;background-size:cover;background-position:center 55%}
+  .day-head .veil{position:absolute;inset:0}
+  .day-head>*:not(.veil){position:relative;z-index:1}
+  .d1 .day-head .veil{background:linear-gradient(120deg,rgba(26,22,18,.86),rgba(96,52,34,.58) 58%,rgba(44,30,24,.88))}
+  .d2 .day-head .veil{background:linear-gradient(120deg,rgba(14,28,34,.88),rgba(30,74,88,.7) 58%,rgba(20,36,42,.9))}
+  .d3 .day-head .veil{background:linear-gradient(120deg,rgba(22,18,30,.88),rgba(74,50,74,.68) 58%,rgba(28,22,34,.9))}
+  .d4 .day-head .veil{background:linear-gradient(120deg,rgba(26,24,18,.88),rgba(88,64,30,.7) 58%,rgba(38,30,20,.9))}
+  .day-head .no{
+    display:inline-block;font-size:9.5px;font-weight:600;letter-spacing:.22em;
+    padding:3px 8px;border-radius:2px;border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.14)
+  }
+  .day-head h3{margin:10px 0 6px;font-size:21px;font-weight:500;line-height:1.34;letter-spacing:-.03em;text-shadow:0 2px 12px rgba(0,0,0,.32)}
+  .day-head .meta{font-size:11.8px;color:rgba(250,246,240,.86)}
+  .day-body{padding:6px 18px 20px}
+
+  .point{
+    margin:16px 0 6px;padding:12px 14px;border-radius:3px;font-size:12.8px;line-height:1.8;
+    background:var(--coral-t);border:1px solid #eed6cd;color:#7c3a28
+  }
+  .d2 .point{background:var(--frost-t);border-color:#d4e2e7;color:#2b5261}
+  .d3 .point{background:var(--plum-t);border-color:#e3d5de;color:#523445}
+  .d4 .point{background:#faf2e4;border-color:#ecdcc0;color:#7a5a24}
+  .point b{font-weight:700;color:inherit}
+
+  /* ---------- numbered steps ---------- */
+  .steps{list-style:none;margin:16px 0 0;padding:0}
+  .steps>li{position:relative;padding:2px 0 24px 42px}
+  .steps>li:before{content:"";position:absolute;left:12px;top:8px;bottom:0;width:1px;background:var(--line)}
+  .steps>li:last-child{padding-bottom:6px}
+  .steps>li:last-child:before{display:none}
+  .steps .n{
+    position:absolute;left:0;top:0;width:25px;height:25px;border-radius:50%;
+    border:1px solid #d8cdbd;background:#fffdf9;display:grid;place-items:center;
+    font-size:11px;font-weight:700;color:var(--coral-d);font-variant-numeric:tabular-nums
+  }
+  .d2 .steps .n{color:var(--frost-d);border-color:#cfdde2}
+  .d3 .steps .n{color:var(--plum-d);border-color:#ddd0d9}
+  .d4 .steps .n{color:var(--gold-d);border-color:#e5d8be}
+  .ttl{font-size:15px;font-weight:600;letter-spacing:-.015em;line-height:1.5}
+  .ttl small{font-size:11px;font-weight:400;color:var(--muted);margin-left:4px}
+  .desc{font-size:13.2px;line-height:1.8;color:var(--ink2);margin:5px 0 0}
+  .desc .note{font-size:12px;color:var(--muted)}
+  .desc b{color:var(--ink)}
+
+  .ride{
+    display:block;margin:8px 0 0;border-radius:3px;background:#f8f5ef;border:1px solid var(--line);
+    font-size:11.8px;line-height:1.7;color:var(--ink2);padding:8px 10px
+  }
+  .badge{display:inline-block;border-radius:2px;color:#fff;font-size:10px;font-weight:700;letter-spacing:.06em;padding:2px 7px;margin-right:4px}
+  .badge.sub{background:#4a6a8a} .badge.jr{background:#2f6098} .badge.walk{background:#7b7a6e}
+  .badge.time{background:#3f6b52} .badge.shut{background:#9b4a3c} .badge.cash{background:#8a6d2f}
+  .badge.tram{background:#4a7a52} .badge.tick{background:#7a4a6a}
+  .board{
+    display:block;margin:8px 0 0;border-radius:3px;background:#f6f4ee;border:1px solid var(--line);
+    font-size:12px;line-height:1.75;color:var(--ink2);padding:8px 10px
+  }
+  .board .lbl{color:var(--coral-d);letter-spacing:.12em;font-weight:700;margin-right:5px}
+  .board b{color:var(--ink)}
+  .why{
+    display:block;margin:8px 0 0;padding:8px 10px;border-left:2px solid var(--coral);
+    background:#fbf4ef;color:#7c4530;font-size:12.2px;line-height:1.75
+  }
+  .why b{color:#5f3121}
+
+  .shot{margin:10px 0 0;border-radius:3px;overflow:hidden;background:#eee8dd}
+  .shot img{display:block;width:100%;height:auto}
+  .shot figcaption{font-size:11px;color:var(--muted);padding:6px 2px 0}
+  .shots{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;align-items:start}
+  .shots figure{margin:0;border-radius:3px;overflow:hidden;background:#eee8dd;aspect-ratio:4/3}
+  .shots img{display:block;width:100%;height:100%;object-fit:cover}
+  .shots.tall figure{aspect-ratio:3/4}
+  .shots figcaption{font-size:10.5px;color:var(--muted);padding:5px 2px 0;line-height:1.5}
+
+  /* ---------- panel / table ---------- */
+  .panel{
+    margin:16px 0 0;padding:16px 15px;border:1px solid var(--line);border-radius:4px;background:var(--card)
+  }
+  .panel h4{margin:0 0 8px;font-size:14.5px;font-weight:500;letter-spacing:-.02em}
+  .panel h4 .ico{display:inline-block;margin-right:6px;background:#f2ede4;border-radius:2px;padding:1px 6px;font-size:12px}
+  .panel p{margin:8px 0 0;font-size:13px;line-height:1.8;color:var(--ink2)}
+  .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -2px}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.6}
+  th{
+    text-align:left;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--muted);background:#f7f4ee;border-bottom:1px solid var(--line);padding:7px 8px;white-space:nowrap
+  }
+  td{padding:8px;border-bottom:1px solid #f0ebe2;color:var(--ink2);vertical-align:top}
+  td b{color:var(--ink)}
+  tbody tr:nth-child(even) td{background:#fcfaf6}
+
+  ul.check{list-style:none;margin:8px 0 0;padding:0}
+  ul.check li{position:relative;padding:5px 0 5px 22px;font-size:12.8px;line-height:1.7;color:var(--ink2)}
+  ul.check li:before{
+    content:"";position:absolute;left:0;top:10px;width:11px;height:11px;border:1px solid #cbbfae;border-radius:2px;background:#fffdf9
+  }
+
+  .callout{
+    margin:16px 0 0;padding:12px 14px;border-radius:3px;border:1px solid #ecdfc4;
+    background:linear-gradient(135deg,#fdf8ee,#fbf3e2);color:#6d5327;font-size:12.6px;line-height:1.8
+  }
+  .callout b{color:#5a441e}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media (max-width:620px){ .grid2{grid-template-columns:1fr} }
+
+  /* 시즌 프로모션 배너 */
+  .promo{
+    margin-top:10px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+    padding:15px 18px;border:1px solid #e6dbc6;border-radius:3px;
+    background:linear-gradient(110deg,#fdf8ee,#f7efe1);transition:border-color .3s
+  }
+  .promo:hover{border-color:#d9c9ac}
+  .promo .ptag{
+    flex:0 0 auto;font-size:9.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--coral-d);border:1px solid rgba(180,81,58,.32);border-radius:2px;padding:3px 8px
+  }
+  .promo .pbody{flex:1 1 260px;min-width:0}
+  .promo h4{margin:0;font-family:'Noto Serif KR',Georgia,serif;font-size:15px;font-weight:400;letter-spacing:-.02em;color:var(--ink);line-height:1.45}
+  .promo p{margin:3px 0 0;font-size:11.8px;color:var(--ink2);line-height:1.6}
+  .promo .pgo{flex:0 0 auto;font-size:11.5px;color:var(--coral-d);border-bottom:1px solid rgba(180,81,58,.3);padding-bottom:1px;white-space:nowrap}
+  .promo:hover .pgo{border-color:var(--coral-d)}
+
+  /* 링크 카드 */
+  .alink{
+    display:inline-block;font-size:11.8px;line-height:1.5;color:var(--coral-d);
+    border-bottom:1px solid rgba(180,81,58,.3);white-space:nowrap
+  }
+  .alink:hover{border-color:var(--coral-d);color:var(--coral)}
+  .links{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:14px}
+  .link-card{
+    display:flex;flex-direction:column;gap:5px;padding:15px 14px;border:1px solid var(--line);
+    border-radius:3px;background:var(--card)
+  }
+  .link-card .ic{font-size:14px;line-height:1}
+  .link-card h5{margin:2px 0 0;font-size:13.2px;font-weight:600;letter-spacing:-.01em}
+  .link-card p{margin:0 0 8px;font-size:11.6px;line-height:1.6;color:var(--muted)}
+  .link-card .alink{margin-top:auto;align-self:flex-start;font-size:11.4px}
+  @media (max-width:700px){ .links{grid-template-columns:1fr 1fr} }
+
+  /* 예약 버튼 */
+  .mrt{
+    display:inline-flex;align-items:center;gap:7px;margin-top:10px;
+    padding:7px 13px;border:1px solid rgba(180,81,58,.38);border-radius:2px;
+    background:#fffdf9;color:var(--coral-d);
+    font-size:11.8px;font-weight:600;letter-spacing:.01em;line-height:1.3;
+    transition:background .25s,color .25s,border-color .25s
+  }
+  .mrt:before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.8;flex:0 0 auto}
+  .mrt .ar{font-family:'Instrument Serif',Georgia,serif;font-size:13px;line-height:1;opacity:.8}
+  .mrt:hover{background:var(--coral-d);border-color:var(--coral-d);color:#fff}
+
+  .book-intro{
+    font-size:12.8px;line-height:1.8;color:var(--ink2);
+    background:#f7f4ee;border:1px solid var(--line);border-radius:4px;
+    padding:12px 14px;margin:0 0 14px
+  }
+  .book-intro b{color:var(--ink);font-weight:600}
+  .partner-note{font-size:11.3px;line-height:1.8;color:var(--muted);margin:14px 0 0}
+  .partner-note b{color:var(--ink2);font-weight:600}
+
+  /* 비교 카드 */
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  @media (max-width:620px){ .vs{grid-template-columns:1fr} }
+  .vs .col{border:1px solid var(--line);border-radius:3px;padding:13px 14px;background:#fdfbf6}
+  .vs .col.pick{border-color:#c8dbe1;background:#f4f9fa}
+  .vs h5{margin:0 0 4px;font-size:13.8px;font-weight:600;letter-spacing:-.02em}
+  .vs .who{font-size:10px;font-weight:700;letter-spacing:.12em;color:var(--coral-d);text-transform:uppercase}
+  .vs .col.pick .who{color:var(--frost-d)}
+  .vs ul{margin:8px 0 0;padding-left:16px;font-size:12.4px;line-height:1.75;color:var(--ink2)}
+  .vs .price{font-size:11.6px;color:var(--muted);margin-top:8px}
+
+  /* footer */
+  .foot{font-size:11.3px;line-height:1.9;color:var(--muted);padding:32px 20px 16px}
+  .foot b{color:var(--ink2)}
+  .foot a{color:var(--coral-d);border-bottom:1px solid rgba(180,81,58,.3)}
+  .foot .credits{margin-top:10px;font-size:10.8px;line-height:1.85}
+
+  @media (max-width:520px){
+    .hero h1{font-size:27px} .hero{padding:30px 16px 26px}
+    .day{margin:22px 12px 0} section{padding:26px 13px 0}
+    .panel table{min-width:430px}
+    .day-body{padding:2px 14px 18px}
+    .steps>li{padding-left:38px}
+  }
+
+  @media print{
+    .nav,.homebar,.mrt,.promo,#book,.partner-note{display:none !important}
+    body{background:#fff;font-size:9.6pt}
+    .wrap{max-width:none}
+    .day{break-inside:avoid;box-shadow:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <div class="bg"></div>
+    <div class="veil"></div>
+    <div class="shade"></div>
+    <span class="kicker">Tokyo · Autumn 2026</span>
+    <h1>도쿄 3박 4일<br><em>낮엔 반팔</em>, 밤엔 겉옷</h1>
+    <p class="sub">2026년 10월 10일—13일, 다섯 식구. 도쿄돔호텔 파크뷰에 묵고 동쪽으로 아사쿠사·스카이트리, 서쪽으로 시부야·쓰키지까지. 현장에서 확인한 요금과 대기 시간 그대로 적었습니다.</p>
+    <div class="chips">
+      <span class="chip"><b>3박 4일</b> 10.10—10.13</span>
+      <span class="chip">도쿄돔호텔 · 파크뷰</span>
+      <span class="chip">5인 가족</span>
+      <span class="chip">최고 26~27℃ · 반팔</span>
+    </div>
+  </header>
+
+  <div class="strip">
+    <figure><img src="photos/street-asakusa.jpg" width="899" height="1016" alt="아사쿠사 거리를 걷는 사람들, 반팔 차림" loading="eager"><figcaption>10월의 아사쿠사</figcaption></figure>
+    <figure><img src="photos/hero-dome-parkview.jpg" width="966" height="867" alt="도쿄돔호텔 창밖 도쿄돔시티 파크뷰" loading="lazy"><figcaption>호텔 창밖 파크뷰</figcaption></figure>
+    <figure><img src="photos/skytree-deck-view.jpg" width="966" height="1077" alt="도쿄 스카이트리 덴보데크에서 본 도시" loading="lazy"><figcaption>스카이트리 350m</figcaption></figure>
+    <figure><img src="photos/shibuya-sky-night.jpg" width="900" height="807" alt="시부야 스카이에서 본 야경" loading="lazy"><figcaption>시부야 스카이</figcaption></figure>
+    <figure><img src="photos/hitsumabushi-bowl.jpg" width="966" height="1077" alt="나고야 빈초 히츠마부시 장어덮밥" loading="lazy"><figcaption>소라마치 히츠마부시</figcaption></figure>
+  </div>
+
+  <div class="homebar">
+    <a class="home" href="../"><span class="ar">←</span> 미키 여행노트</a>
+    <a class="blog" href="https://blog.naver.com/pkh830" target="_blank" rel="noopener">블로그 원문 ↗</a>
+  </div>
+
+  <nav class="nav" aria-label="페이지 목차">
+    <a class="nx" href="#plan">일정 한눈에</a>
+    <a class="n1" href="#day1">1일차</a>
+    <a class="n2" href="#day2">2일차</a>
+    <a class="n3" href="#day3">3일차</a>
+    <a class="n4" href="#day4">마지막 날</a>
+    <a class="nx" href="#views">전망대</a>
+    <a class="nx" href="#food">맛집</a>
+    <a class="nx" href="#weather">날씨</a>
+    <a class="nx" href="#book">예약</a>
+  </nav>
+
+  <!-- ================= OVERVIEW ================= -->
+  <section id="plan">
+    <div class="sec-head"><span class="tag">Overview</span><h2>3박 4일, 이렇게 움직였습니다</h2></div>
+    <p class="sec-desc">숙소는 분쿄구 고라쿠, 도쿄돔시티 바로 옆. 지하철 두 노선이면 서쪽 신주쿠와 동쪽 아사쿠사가 모두 닿아서, 하루에 한 방향씩만 움직였습니다.</p>
+
+    <div class="point">
+      <b>이 여행의 기준점은 도쿄돔호텔.</b> 스이도바시역에서 도보 3분, 창밖으로 대관람차 Big O와 롤러코스터가 보이는 파크뷰.
+      아침에는 호텔 둘레를 2.67km 달렸고, 저녁에는 도쿄돔시티로 걸어 나가 저녁을 먹었습니다.
+    </div>
+
+    <div class="panel">
+      <h4><span class="ico">🗓</span>4일 요약</h4>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>날짜</th><th>방향</th><th>하루의 핵심</th><th>먹은 것</th></tr></thead>
+          <tbody>
+            <tr><td><b>10.10 토</b></td><td>도착</td><td>숙소 체크인 → 도쿄돔시티 산책 → 아키하바라</td><td>스시로 회전초밥</td></tr>
+            <tr><td><b>10.11 일</b></td><td>동쪽</td><td>센소지 · 나카미세 → 이요시 콜라 → 스카이트리 → 소라마치</td><td>히츠마부시 · 스시잔마이</td></tr>
+            <tr><td><b>10.12 월</b></td><td>서쪽</td><td>시부야 스카이 → 쓰키지 몬자거리 → 나카메구로</td><td>몬자야키 · 콜드브루</td></tr>
+            <tr><td><b>10.13 화</b></td><td>북쪽</td><td>사쿠라 트램 미노와바시 → 와세다대학 → 귀국</td><td>공항 가는 길에</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="font-size:12px;color:var(--muted)">10.10·10.11·10.13은 블로그에 날짜가 남은 기록입니다. 10.12는 그 사이 하루로, 아래 3일차에 묶은 방문들은 날짜가 따로 적히지 않은 것들입니다.</p>
+    </div>
+
+    <div class="panel">
+      <h4><span class="ico">💴</span>현장에서 낸 돈 (1인 기준)</h4>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>항목</th><th>요금</th><th>비고</th></tr></thead>
+          <tbody>
+            <tr><td>도쿄 스카이트리 덴보데크</td><td class="num">1,800엔~</td><td>데크+회랑 세트 3,000엔~</td></tr>
+            <tr><td>시부야 스카이</td><td class="num">2,700 / 3,400엔</td><td>웹 예약 · 15시 이전 / 이후</td></tr>
+            <tr><td>도쿄 타워 메인데크(150m)</td><td class="num">1,500엔</td><td>탑 데크(250m)는 웹 3,300엔</td></tr>
+            <tr><td>도쿄도청 전망실</td><td class="num">무료</td><td>202m · 신주쿠 쪽</td></tr>
+            <tr><td>사쿠라 트램 1일권</td><td class="num">400엔</td><td>한 번 170엔 · IC 168엔</td></tr>
+            <tr><td>아식스 런 도쿄 러닝스테이션</td><td class="num">1,100 / 1,500엔</td><td>회원 / 비회원 · 3시간</td></tr>
+            <tr><td>스시잔마이 본점 (5인)</td><td class="num">12,087엔</td><td>1인 평균 약 2,417엔</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="font-size:12px;color:var(--muted)">항공·숙소·티켓은 예약 시점 가격이 달라 아래 <a href="#book" style="border-bottom:1px solid rgba(180,81,58,.3);color:var(--coral-d)">링크</a>에 모아 두었습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= DAY 1 ================= -->
+  <div class="day d1" id="day1">
+    <div class="day-head" style="background-image:url('photos/dome-city-plaza.jpg')">
+      <div class="veil"></div>
+      <div class="no">DAY 1 · 10.10 토</div>
+      <h3>도쿄돔호텔에 짐 풀고, 첫 끼는 회전초밥</h3>
+      <div class="meta">체크인 14:00 · 스이도바시역 도보 3분 · 저녁은 도쿄돔시티</div>
+    </div>
+    <div class="day-body">
+      <div class="point">
+        <b>첫날은 숙소 적응에 씁니다.</b> 5인 가족이라 방 두 개(부모님 트윈룸 + 우리 가족 트리플룸)로 나눠 묵었습니다.
+        짐을 풀고 도쿄돔시티를 한 바퀴, 저녁은 아키하바라까지 나가서 스시로.
+      </div>
+
+      <ul class="steps">
+        <li>
+          <span class="n">1</span>
+          <div class="ttl">도쿄돔호텔 체크인 <small>분쿄구 고라쿠 1-3-61</small></div>
+          <p class="desc">43층짜리 호텔이 도쿄돔시티 바로 옆에 붙어 있습니다. 로비는 원형 천장 조명이 이어진 클래식한 분위기, 체크인 카운터도 넓습니다.
+          저희는 6시가 넘어 도착했는데 그때는 직원이 직접 체크인을 도와줬습니다.</p>
+          <span class="ride"><span class="badge walk">STAY</span>JR 스이도바시역 동쪽 출구 <b>도보 3분</b> · 도에이 미타선 A2 출구도 같은 거리 · 2층 로손</span>
+          <figure class="shot"><img src="photos/hotel-lobby.jpg" width="966" height="867" alt="도쿄돔호텔 로비의 원형 조명" loading="lazy"><figcaption>로비. 체크인 카운터가 왼쪽에 길게 이어집니다.</figcaption></figure>
+        </li>
+        <li>
+          <span class="n">2</span>
+          <div class="ttl">파크뷰 객실 <small>Big O + Thunder Dolphin이 한 창에</small></div>
+          <p class="desc">이 호텔을 고른 이유가 이 창입니다. 베이지·우드톤 트윈룸, 창가 의자 두 개와 작은 테이블.
+          낮에는 롤러코스터가 지나가는 게 보이고, 밤에는 대관람차 <b>Big O</b>에 불이 들어옵니다.
+          파크뷰를 원하면 예약 단계에서 <b>‘파크 사이드’ 또는 Tokyo Dome City view</b>를 확인하고, 객실 요청란에도 전망 선호를 남기세요.</p>
+          <figure class="shot"><img src="photos/hero-dome-parkview.jpg" width="966" height="867" alt="도쿄돔호텔 객실 창밖으로 보이는 대관람차와 도쿄돔" loading="lazy"><figcaption>부모님 트윈룸 창밖. 오른쪽이 도쿄돔.</figcaption></figure>
+          <div class="shots">
+            <figure><img src="photos/hotel-twin-room.jpg" width="966" height="725" alt="도쿄돔호텔 트윈베드 객실" loading="lazy"><figcaption>트윈베드 객실</figcaption></figure>
+            <figure><img src="photos/dome-park-view.jpg" width="900" height="807" alt="도쿄돔시티 놀이공원 전경" loading="lazy"><figcaption>창밖 도쿄돔시티</figcaption></figure>
+          </div>
+        </li>
+        <li>
+          <span class="n">3</span>
+          <div class="ttl">도쿄돔시티 한 바퀴 <small>입장 무료 · 기구별 결제</small></div>
+          <p class="desc">도쿄돔은 요미우리 자이언츠 홈구장이자 콘서트 장소, 옆에는 놀이공원 Tokyo Dome City Attractions가 붙어 있습니다.
+          입장은 무료이고 기구별로 결제하거나 원데이 패스포트를 삽니다. 이번엔 기구를 타진 못했지만, 식당과 상점은 거의 매일 지나다녔습니다.</p>
+          <div class="shots">
+            <figure><img src="photos/dome-city-plaza.jpg" width="900" height="807" alt="도쿄돔시티 광장" loading="lazy"><figcaption>도쿄돔시티 광장</figcaption></figure>
+            <figure><img src="photos/thunder-dolphin.jpg" width="900" height="807" alt="도쿄돔시티 롤러코스터 썬더돌핀" loading="lazy"><figcaption>Thunder Dolphin</figcaption></figure>
+          </div>
+        </li>
+        <li>
+          <span class="n">4</span>
+          <div class="ttl">첫 끼 — 스시로 아키하바라역앞점 <small>터치패널 주문 · 셀프 계산</small></div>
+          <p class="desc">일본 회전초밥은 접시가 돌아오는 방식이 아니라, 테이블 패널에서 고르면 <b>전용 레일을 타고 자리로</b> 옵니다.
+          밥(사리)이 크지 않고 신선도는 좋았습니다. 면·국물 메뉴도 있어 아이와 함께 앉기 편했고, 계산은 현금도 셀프 계산대에서 됩니다.
+          다 먹고 나면 접시가 탑처럼 쌓여 있는 걸 보게 됩니다.</p>
+          <span class="ride"><span class="badge time">TIP</span>한국어 지원 · 첫 끼로 부담 없는 가격 · 아키하바라역 앞 BiTO AKIBA B1F</span>
+          <div class="shots">
+            <figure><img src="photos/sushi-order-panel.jpg" width="900" height="688" alt="스시로 터치패널 주문 화면" loading="lazy"><figcaption>테이블 터치패널</figcaption></figure>
+            <figure><img src="photos/sushi-plate-tower.jpg" width="900" height="1099" alt="스시로 접시가 쌓인 모습" loading="lazy"><figcaption>다 먹고 난 접시</figcaption></figure>
+          </div>
+        </li>
+      </ul>
+
+      <div class="panel">
+        <h4><span class="ico">🏨</span>도쿄돔호텔 기본 정보</h4>
+        <div class="scroll">
+          <table>
+            <tbody>
+              <tr><td><b>주소</b></td><td>도쿄도 분쿄구 고라쿠 1-3-61 (2000년 개관 · 43층)</td></tr>
+              <tr><td><b>체크인 / 아웃</b></td><td>14:00 / 11:00 · 체크아웃은 로비 셀프 기계(한국어·영어 지원)</td></tr>
+              <tr><td><b>조식</b></td><td>3층 리라사 06:30–10:00 (마지막 입장 09:00) · 3층 뷔페 또는 4층 일식정식 중 선택</td></tr>
+              <tr><td><b>피트니스</b></td><td><b>유료</b> 1인 1,650엔 · 2시간 · 만 18세 이상 · 07:00–22:00</td></tr>
+              <tr><td><b>주변 러닝</b></td><td>호텔–도쿄돔시티 외곽–고이시카와 고라쿠엔 2~3km 코스</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note" style="font-size:12px;color:var(--muted)">가장 아쉬웠던 건 피트니스가 무료가 아니라는 점. 프리미엄·이그제큐티브 플로어나 일부 플랜은 무료 혜택이 있다고 합니다.</p>
+      </div>
+
+      <div class="panel">
+        <h4><span class="ico">🏃</span>아침 러닝 2.67km, 17분 26초</h4>
+        <p>여행 중에도 1~2번은 달리는 편이라, 이번엔 호텔 둘레로 나갔습니다. 고라쿠엔 외곽은 녹지와 산책로가 이어지고 놀이터·가족들이 많아 아침에 달리기 좋았습니다.
+        기록은 <b>2.67km · 17분 26초 · 평균 6분 32초/km</b>. 빠르지 않아도 여행지에서의 20분은 하루를 다르게 만듭니다.</p>
+        <figure class="shot"><img src="photos/run-nike-267.jpg" width="900" height="1148" alt="Nike Run Club 러닝 기록 2.67km" loading="lazy"><figcaption>고라쿠엔 외곽 코스. 2.67km.</figcaption></figure>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= DAY 2 ================= -->
+  <div class="day d2" id="day2">
+    <div class="day-head" style="background-image:url('photos/skytree-deck-view.jpg')">
+      <div class="veil"></div>
+      <div class="no">DAY 2 · 10.11 일</div>
+      <h3>동쪽으로 — 센소지, 스카이트리, 그리고 장어덮밥</h3>
+      <div class="meta">센소지 60~90분 · 스카이트리 60~90분 · 소라마치 저녁</div>
+    </div>
+    <div class="day-body">
+      <div class="point">
+        <b>가까운 세 곳을 한 줄로.</b> 센소지·나카미세 → 이요시 콜라 → 스카이트리 → 소라마치 순서로, 이동과 휴식까지 5~7시간.
+        일요일이라 스카이트리 입장에만 30분쯤 줄을 섰습니다.
+      </div>
+
+      <ul class="steps">
+        <li>
+          <span class="n">1</span>
+          <div class="ttl">센소지 <small>628년 전승에서 시작된 사찰 · 참배 무료</small></div>
+          <p class="desc">가미나리몬을 지나면 간식·기념품 가게가 이어지는 <b>나카미세</b>, 다시 호조몬, 본당으로 이어집니다. 가미나리몬과 호조몬은 서로 다른 문입니다.
+          손 씻는 곳에서는 국자 한 번 분량으로 왼손·오른손을 씻고, 왼손에 물을 받아 입을 헹굽니다. 국자에 입을 대지 않고 마지막에 손잡이를 씻어 돌려놓습니다.
+          사찰이라 신사처럼 박수 대신 조용히 합장합니다.</p>
+          <p class="desc">이날 뽑은 운세는 <b>제98번 대길</b>. ‘흠 없는 옥도 갈고닦으면 귀한 가치를 인정받는다’는 문구가 가족여행의 기념이 됐습니다.
+          시바견 두 마리와 기모노 차림 사람들도 만났습니다.</p>
+          <span class="ride"><span class="badge time">06:00–17:00</span>10~3월은 06:30부터 · 나카미세까지 60~90분 · 인파 속 집결 장소를 미리 정해 두세요</span>
+          <div class="shots">
+            <figure><img src="photos/sensoji-hondo.jpg" width="900" height="843" alt="센소지 본당으로 오르는 계단" loading="lazy"><figcaption>본당 가는 계단</figcaption></figure>
+            <figure><img src="photos/omikuji-98.jpg" width="966" height="1288" alt="센소지 제98번 대길 운세" loading="lazy"><figcaption>제98번 대길</figcaption></figure>
+          </div>
+          <div class="shots">
+            <figure><img src="photos/sensoji-crowd.jpg" width="900" height="807" alt="센소지 경내 인파" loading="lazy"><figcaption>일요일 오전의 경내</figcaption></figure>
+            <figure><img src="photos/shiba-inu.jpg" width="966" height="1077" alt="아사쿠사에서 만난 시바견 두 마리" loading="lazy"><figcaption>구경꾼이 몰린 시바견</figcaption></figure>
+          </div>
+        </li>
+        <li>
+          <span class="n">2</span>
+          <div class="ttl">이요시 콜라 아사쿠사 관음앞점 <small>750엔 · 캐시리스만</small></div>
+          <p class="desc">센소지 담장 바로 옆, 2026년 8월 1일 문을 연 매장입니다. 100년 넘은 콜라 레시피에 감귤·카다멈·넛맥을 배합한 일본 크래프트 콜라.
+          마시면 시나몬 → 생강 → 레몬이 차례로 지나갑니다. 투명 파우치에 빨대를 꽂아 손에 들고 간판 앞에서 한 장.</p>
+          <span class="ride"><span class="badge cash">현금 카드 불가</span>11:00–17:00 · 월요일 휴무 · 오리지널 콜라 750엔 · 台東区浅草2-2-1</span>
+          <figure class="shot"><img src="photos/iyoshi-cola.jpg" width="966" height="1077" alt="이요시 콜라 파우치를 든 손" loading="lazy"><figcaption>파우치째로. 사진 찍기 좋은 각도입니다.</figcaption></figure>
+        </li>
+        <li>
+          <span class="n">3</span>
+          <div class="ttl">도쿄 스카이트리 <small>634m · 덴보데크 350m</small></div>
+          <p class="desc">입장은 4층에서 시작합니다. 온라인 예매자는 날짜·시간·인원별 QR을 준비해 게이트로 가면 됩니다.
+          350m 덴보데크에 서면 스미다강과 도쿄의 건물들이 사방으로 펼쳐집니다. 조금 전까지 걷던 골목을 위에서 보는 건 또 다른 여행입니다.
+          340m층에는 발밑이 유리인 구간이 있어, 높이가 부담스러우면 옆에서 보기만 해도 됩니다.</p>
+          <span class="ride"><span class="badge tick">성인 1,800엔~</span>데크+회랑 세트 3,000엔~ · 어린이 900 / 1,500엔~ · 관람 60~90분 · 휴일 대기 30분</span>
+          <div class="shots">
+            <figure><img src="photos/skytree-deck-view.jpg" width="966" height="1077" alt="도쿄 스카이트리 덴보데크에서 본 도쿄" loading="lazy"><figcaption>350m 덴보데크</figcaption></figure>
+            <figure><img src="photos/skytree-glass-floor.jpg" width="966" height="1077" alt="스카이트리 340m 유리 바닥" loading="lazy"><figcaption>340m 유리 바닥</figcaption></figure>
+          </div>
+        </li>
+        <li>
+          <span class="n">4</span>
+          <div class="ttl">소라마치 <small>상점 10:00–21:00 · 식당가 11:00–23:00</small></div>
+          <p class="desc">스카이트리와 바로 연결된 쇼핑몰. 4층 포켓몬센터와 도쿄바나나를 파는 ‘소라노코마치’가 대표 후보입니다.
+          식당가는 6·7층과 30·31층에 모여 있어, 전망대에서 내려오면 층만 확인하고 바로 먹으면 됩니다.</p>
+          <span class="ride"><span class="badge walk">TIP</span>전망대 티켓 시간보다 <b>식사 시간을 먼저</b> 정해 두면 대기와 겹치지 않습니다</span>
+        </li>
+        <li>
+          <span class="n">5</span>
+          <div class="ttl">나고야 빈초 소라마치점 <small>히츠마부시 · 한국어 메뉴</small></div>
+          <p class="desc">이날의 하이라이트. 장어를 <b>찌지 않고 숯불로만 굽는 지야키</b> 방식이라 겉은 바삭하고 속은 촉촉합니다.
+          예약 없이 가서 30분쯤 기다렸고, 현장 메뉴판에 <b>1인당 세트 1개 이상 주문</b>이라고 적혀 있었습니다.
+          밥은 기본 280g, 200g으로 줄일 수 있고 430g은 200엔 추가입니다.</p>
+          <div class="scroll" style="margin-top:8px">
+            <table>
+              <thead><tr><th>메뉴</th><th>가격(세금 포함)</th></tr></thead>
+              <tbody>
+                <tr><td>히츠마부시 3/4마리 · 1마리</td><td class="num">3,980 · 5,250엔</td></tr>
+                <tr><td>히츠마부시 1.5 · 2 · 2.5마리</td><td class="num">7,250 · 9,350 · 11,350엔</td></tr>
+                <tr><td>우나동 4토막 · 5토막</td><td class="num">3,100 · 3,900엔</td></tr>
+                <tr><td>우나주 6토막 · 8토막</td><td class="num">4,250 · 5,250엔</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="desc"><b>히츠마부시는 네 번에 나눠 먹습니다.</b> ① 고명·육수 없이 그대로 ② 파와 와사비를 조금 ③ 파·와사비·김에 다시 육수를 부어 오차즈케 ④ 가장 좋았던 방식으로 마무리.
+          큰 그릇에 육수를 한꺼번에 붓지 않는 게 핵심입니다.</p>
+          <div class="shots">
+            <figure><img src="photos/hitsumabushi-set.jpg" width="966" height="867" alt="나고야 빈초 히츠마부시 정식" loading="lazy"><figcaption>정식 한 상</figcaption></figure>
+            <figure><img src="photos/hitsumabushi-bowl.jpg" width="966" height="1077" alt="히츠마부시 장어덮밥 클로즈업" loading="lazy"><figcaption>윤기 나는 장어와 밥</figcaption></figure>
+          </div>
+        </li>
+        <li>
+          <span class="n">6</span>
+          <div class="ttl">저녁 — 스시잔마이 본점 <small>쓰키지 · 24시간 영업</small></div>
+          <p class="desc">지하철 광고에서 쓰키지 일대 8개 매장 안내를 보고 본점으로 갔습니다. 매장 앞엔 두 팔을 벌린 창업자 기무라 기요시 조형물이 있어 멀리서도 알아볼 수 있습니다.
+          2001년 4월 쓰키지에서 시작해 올해로 25주년, 초밥집으로는 이례적인 24시간 영업으로 자리 잡았습니다.</p>
+          <p class="desc">2026년 1월 5일 도요스 첫 경매에서 이 회사가 <b>243kg 참다랑어를 5억 1,030만 엔</b>에 낙찰받았고, 4월에 기네스 기록으로 인증됐습니다.
+          그 참치가 일반 초밥 가격으로 나왔다는 게 이 브랜드의 이야기입니다.</p>
+          <span class="ride"><span class="badge time">5인 12,087엔</span>마구로잔마이 4,158 · 코코로이키 3,828 · 아부리 5종 1,188 · 기타 2,913엔 · 1인 약 2,417엔</span>
+          <div class="shots">
+            <figure><img src="photos/tsukiji-alley-night.jpg" width="900" height="1003" alt="밤의 쓰키지 장외시장 골목" loading="lazy"><figcaption>저녁의 쓰키지 골목</figcaption></figure>
+            <figure><img src="photos/tuna-auction-sign.jpg" width="900" height="688" alt="243kg 참치 5억 1,030만 엔 현수막" loading="lazy"><figcaption>243kg · 5억 1,030만 엔</figcaption></figure>
+          </div>
+          <figure class="shot"><img src="photos/sushi-platter.jpg" width="900" height="569" alt="스시잔마이 초밥 모둠" loading="lazy"><figcaption>세트와 단품을 나눠 먹은 상.</figcaption></figure>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ================= DAY 3 ================= -->
+  <div class="day d3" id="day3">
+    <div class="day-head" style="background-image:url('photos/crossing-light.jpg')">
+      <div class="veil"></div>
+      <div class="no">DAY 3 · 서쪽의 도쿄</div>
+      <h3>시부야 스카이, 몬자거리, 나카메구로</h3>
+      <div class="meta">낮에는 도시를 걷고, 해가 지면 229m 옥상으로</div>
+    </div>
+    <div class="day-body">
+      <div class="point">
+        <b>이 페이지에서 날짜가 따로 적히지 않은 방문들입니다.</b> 시부야 스카이·몬자거리·스타벅스 로스터리·아식스 런 도쿄는
+        여행 중 하루에 몰아 넣은 코스라, 아래 순서대로 읽으시면 됩니다. 이날 걸음 수는 <b>31,999보(25.9km)</b>였습니다.
+      </div>
+
+      <ul class="steps">
+        <li>
+          <span class="n">1</span>
+          <div class="ttl">시부야 스카이 <small>229m 야외 루프톱 · 2019년 개관</small></div>
+          <p class="desc">시부야 스크램블 스퀘어 동쪽 타워. 14층 SKY GATE에서 45층까지 이어지는 진입로부터가 체험입니다.
+          검은 벽과 절제된 조명, 엘리베이터 안의 영상까지 — 전망대에 오르기 전 과정을 하나의 미디어아트처럼 설계했습니다.
+          46층 SKY GALLERY는 유리창 너머로, 그 위 SKY STAGE는 <b>야외 루프톱</b>이라 바람과 소리가 그대로 옵니다.</p>
+          <p class="desc">해가 진 뒤에는 하늘로 뻗는 푸른 빛 <b>CROSSING LIGHT</b>가 켜집니다. 10월 중순 일몰은 17시 10분 전후라, 낮과 노을, 야경을 모두 보려면 <b>16시 전후 입장</b>이 좋습니다.</p>
+          <span class="ride"><span class="badge tick">성인 2,700 / 3,400엔</span>웹 예약 15시 이전 / 이후 · 현장 3,000 / 3,700엔 · 초등학생 현장 1,200엔 · 10:00–22:30(최종 21:20)</span>
+          <span class="board"><span class="lbl">주의</span>옥상은 <b>가방·모자·셀카봉·삼각대 반입 금지</b>. 46층 락커에 맡기고 올라갑니다. 229m 바람은 생각보다 차갑습니다.</span>
+          <figure class="shot"><img src="photos/shibuya-sky-night.jpg" width="900" height="807" alt="시부야 스카이에서 내려다본 시부야 야경" loading="lazy"><figcaption>SKY GALLERY 유리창 너머 시부야.</figcaption></figure>
+          <div class="shots">
+            <figure><img src="photos/crossing-light.jpg" width="900" height="1003" alt="시부야 스카이 CROSSING LIGHT 빛줄기" loading="lazy"><figcaption>CROSSING LIGHT</figcaption></figure>
+            <figure><img src="photos/sky-gate.jpg" width="900" height="1003" alt="시부야 스카이 SKY GATE 입구" loading="lazy"><figcaption>SKY GATE 입구</figcaption></figure>
+          </div>
+          <figure class="shot"><img src="photos/tokyo-night-panorama.jpg" width="900" height="662" alt="시부야 스카이에서 본 도쿄 야경 파노라마" loading="lazy"><figcaption>옥상에서 본 도쿄. 시야 끝까지 불빛이 이어집니다.</figcaption></figure>
+          <a class="mrt" href="https://www.myrealtrip.com/" data-mrt="shibuya-sky-ticket">시부야 스카이 입장권 보기 <span class="ar">↗</span></a>
+        </li>
+        <li>
+          <span class="n">2</span>
+          <div class="ttl">도쿄타워는 밖에서 <small>333m · 1958년</small></div>
+          <p class="desc">이번엔 전망대에 오르지 않고 야경 사진만 담았습니다. 붉은 철골과 흰색이 겹치는 구조는 올라가지 않아도 볼거리입니다.
+          이전 방문에서는 도쿄도청 앞 호텔에 묵었는데, 저녁에 도청을 배경으로 한 미디어아트도 볼 만했습니다.</p>
+          <div class="shots tall">
+            <figure><img src="photos/tokyo-tower-day.jpg" width="900" height="1080" alt="낮의 도쿄타워" loading="lazy"><figcaption>낮의 도쿄타워</figcaption></figure>
+            <figure><img src="photos/tokyo-tower-night.jpg" width="900" height="1003" alt="밤의 도쿄타워" loading="lazy"><figcaption>해가 진 뒤</figcaption></figure>
+          </div>
+        </li>
+        <li>
+          <span class="n">3</span>
+          <div class="ttl">쓰키시마 몬자거리 <small>80곳 이상의 몬자야키집</small></div>
+          <p class="desc">정식 이름은 니시나카도리 상점가. 1950년대 동네 아이들의 간식이던 몬자야키가 어른 음식으로 발전하고, 전문점이 하나둘 모여 지금의 거리가 됐습니다.
+          쓰키시마역에서 나와 골목으로 들어서면 간판과 철판 소리가 이어집니다. 하이볼이나 생맥주 한 잔과 잘 맞습니다.</p>
+          <span class="ride"><span class="badge walk">저녁 추천</span>유라쿠초선·오에도선 쓰키시마역 · 10번 출구 도보 4분</span>
+          <div class="shots">
+            <figure><img src="photos/okame-sign.jpg" width="900" height="953" alt="몬자 오카메 본점 간판" loading="lazy"><figcaption>오카메 본점</figcaption></figure>
+            <figure><img src="photos/monja-street-night.jpg" width="900" height="807" alt="밤의 쓰키시마 몬자거리" loading="lazy"><figcaption>몬자거리의 밤</figcaption></figure>
+          </div>
+        </li>
+        <li>
+          <span class="n">4</span>
+          <div class="ttl">몬자 오카메 본점 <small>5인은 주문부터 계산하세요</small></div>
+          <p class="desc">유명한 집들은 대기가 길어서, 처음 가는 집도 마다하지 않고 들어갔습니다. 한국어 메뉴판이 있어 고르기 편했고,
+          직원이 철판에서 직접 만들어 줍니다. 양배추를 산처럼 쌓아 두고 가운데를 비워 반죽을 붓는 ‘도테’ 만들기부터가 구경거리입니다.
+          먹을 때는 작은 주걱(하가시)으로 눌러 가며 바삭한 바닥(오코게)까지 긁어 먹습니다.</p>
+          <span class="board"><span class="lbl">주의 1</span><b>1인당 구이 메뉴 1개 이상 주문</b> — 5명이면 5개입니다. 양이 상당합니다.</span>
+          <span class="board"><span class="lbl">주의 2</span><b>현금만</b> 받습니다. 공식 홈페이지에도 카드 불가로 안내됩니다. 실내 연기가 있어 눈이 매울 수 있습니다.</span>
+          <span class="ride"><span class="badge time">화–금 17:00–24:00</span>토·일·공휴일 11:00–24:00 · LO 23:00 · 월요일 휴무 · 쓰키시마 3-17-3</span>
+          <div class="scroll" style="margin-top:8px">
+            <table>
+              <thead><tr><th>메뉴</th><th>가격</th></tr></thead>
+              <tbody>
+                <tr><td>기본 몬자야키</td><td class="num">950엔</td></tr>
+                <tr><td>치즈 · 명란젓 몬자야키</td><td class="num">1,250 · 1,400엔</td></tr>
+                <tr><td>믹스 몬자야키</td><td class="num">1,500엔</td></tr>
+                <tr><td>오카메 몬자야키</td><td class="num">1,800엔</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="shots">
+            <figure><img src="photos/monja-ingredients.jpg" width="900" height="1003" alt="몬자야키 재료가 담긴 그릇" loading="lazy"><figcaption>재료 한 그릇</figcaption></figure>
+            <figure><img src="photos/monja-teppan.jpg" width="900" height="703" alt="철판 위에서 익는 몬자야키" loading="lazy"><figcaption>도테를 만들고 반죽을 붓는 중</figcaption></figure>
+          </div>
+        </li>
+        <li>
+          <span class="n">5</span>
+          <div class="ttl">스타벅스 리저브 로스터리 도쿄 <small>나카메구로 · 구마 겐고 설계</small></div>
+          <p class="desc">메구로강변, 목재 처마와 유리 외벽이 겹겹이 이어지는 건물. 중앙의 거대한 코퍼 캐스크에는 벚꽃이 흩날리듯 장식돼 있고,
+          천장을 따라 원두 파이프가 지나갑니다. 1층 메인 바와 프린치 베이커리, 2층 티바나, 3층 커피 칵테일, 4층 라운지·테라스.
+          층마다 그 층에서만 파는 음료가 있습니다.</p>
+          <p class="desc">주문은 <b>배럴 에이지드 콜드브루 + 티라미수</b>. 묵직한 향의 콜드브루에 부드러운 티라미수가 잘 맞았습니다.
+          전 세계 리저브 로스터리는 도쿄·상하이·밀라노·뉴욕·시카고 다섯 곳(시애틀은 2025년 9월 종료)이고, 이번에 세 번째 도시를 채웠습니다.</p>
+          <span class="ride"><span class="badge walk">도보 14분</span>도큐도요코선·도쿄메트로 나카메구로역 · 메구로강 산책과 다이칸야마를 함께 묶기 좋습니다</span>
+          <div class="shots">
+            <figure><img src="photos/starbucks-exterior.jpg" width="966" height="867" alt="스타벅스 리저브 로스터리 도쿄 외관" loading="lazy"><figcaption>해질 무렵 외관</figcaption></figure>
+            <figure><img src="photos/starbucks-interior.jpg" width="966" height="867" alt="스타벅스 리저브 로스터리 도쿄 내부" loading="lazy"><figcaption>1층 메인 바</figcaption></figure>
+          </div>
+          <div class="shots tall">
+            <figure><img src="photos/starbucks-coldbrew.jpg" width="966" height="1077" alt="배럴 에이지드 콜드브루" loading="lazy"><figcaption>배럴 에이지드 콜드브루</figcaption></figure>
+            <figure><img src="photos/starbucks-tiramisu.jpg" width="966" height="1077" alt="티라미수" loading="lazy"><figcaption>티라미수</figcaption></figure>
+          </div>
+        </li>
+        <li>
+          <span class="n">6</span>
+          <div class="ttl">아식스 런 도쿄 마루노우치 <small>러닝화를 빌릴 수 있는 곳</small></div>
+          <p class="desc">도쿄역 마루노우치 남쪽 출구에서 도보 3분, 미쓰비시빌딩 지하. 러닝 매장과 러닝 스테이션이 붙어 있어
+          <b>러닝복만 챙겨 가면</b> 신발 대여·라커·샤워가 한 번에 해결됩니다. 렌털화는 품목당 330엔, 남성 25.0–28.5cm / 여성 23.0–26.0cm,
+          모델·사이즈 예약은 받지 않습니다. 여권과 갈아입을 옷, 양말을 챙기세요.</p>
+          <span class="ride"><span class="badge time">1,100 / 1,500엔</span>OneASICS 회원 / 비회원 · 최대 3시간 · 대형 라커 +1,100엔 · 평일 06:30–21:30</span>
+          <span class="board"><span class="lbl">코스</span>황궁 외곽 <b>약 5km, 신호등 없음</b>. 사쿠라다몬에서 반시계 방향으로 니주바시·오테마치·다케바시·지도리가후치·한조몬을 돌아 사쿠라다몬으로. 보행자 배려가 먼저입니다.</span>
+          <div class="shots">
+            <figure><img src="photos/asics-yogiri-speed.jpg" width="900" height="1003" alt="아식스 런 도쿄 매장의 요기리 스피드 러닝화" loading="lazy"><figcaption>매장에서 눈에 들어온 YOGIRI SPEED</figcaption></figure>
+            <figure><img src="photos/koko-course-map.jpg" width="900" height="563" alt="고쿄 러닝 코스 안내도" loading="lazy"><figcaption>황궁 5km 코스 안내</figcaption></figure>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ================= DAY 4 ================= -->
+  <div class="day d4" id="day4">
+    <div class="day-head" style="background-image:url('photos/sakura-tram-7702.jpg')">
+      <div class="veil"></div>
+      <div class="no">LAST DAY · 10.13 화</div>
+      <h3>사쿠라 트램 타고 와세다까지</h3>
+      <div class="meta">미노와바시 → 와세다 · 12.2km · 30개 정류장</div>
+    </div>
+    <div class="day-body">
+      <div class="point">
+        <b>마지막 날은 노면전차.</b> 히비야선 미노와역에서 내려 미노와바시 정류장으로, 거기서 와세다까지 약 56분.
+        이날은 비가 내려서 우산을 하나 샀습니다. 공항으로 가기 전 마지막 코스로 이만한 게 없습니다.
+      </div>
+
+      <ul class="steps">
+        <li>
+          <span class="n">1</span>
+          <div class="ttl">미노와바시 정류장 <small>도덴 아라카와선의 북쪽 종점</small></div>
+          <p class="desc">지하철역을 나오면 큰 터미널과는 전혀 다른 풍경이 나옵니다. 작은 상점과 주택, 오래된 세로형 표지판.
+          정류장 간판과 건널목의 삐삐 소리가 이 여행의 시작이 됩니다.</p>
+          <div class="shots">
+            <figure><img src="photos/minowabashi-sign.jpg" width="900" height="958" alt="미노와바시 정류장 표지판" loading="lazy"><figcaption>미노와바시 표지판</figcaption></figure>
+            <figure><img src="photos/sakura-tram-pink.jpg" width="900" height="1003" alt="핑크색 사쿠라 트램 8803호" loading="lazy"><figcaption>8800형 핑크 트램</figcaption></figure>
+          </div>
+        </li>
+        <li>
+          <span class="n">2</span>
+          <div class="ttl">녹색 레트로 트램 7702호 <small>7000형을 개조해 2016년부터</small></div>
+          <p class="desc">정류장에서 먼저 눈에 들어온 건 핑크색 8800형이었는데, 실제로 탄 차는 <b>녹색 7702호</b>였습니다.
+          7700형은 옛 7000형 차체를 개조해 구동 장치·좌석·조명을 현대화한 차량. 오래된 디자인과 새 기술이 한 차 안에 있습니다.
+          창가에 붙으면 도쿄의 주택가와 골목이 손 닿을 거리로 지나갑니다.</p>
+          <span class="ride"><span class="badge tram">전 구간 56분</span>12.2km · 30개 정류장 · 1.7km는 자동차와 선로를 함께 쓰는 병용궤도</span>
+          <div class="shots">
+            <figure><img src="photos/sakura-tram-7702.jpg" width="900" height="1061" alt="녹색 레트로 트램 7702호" loading="lazy"><figcaption>7702호</figcaption></figure>
+            <figure><img src="photos/tram-interior.jpg" width="900" height="807" alt="사쿠라 트램 차량 내부" loading="lazy"><figcaption>차량 안. 노선도는 디지털.</figcaption></figure>
+          </div>
+          <figure class="shot"><img src="photos/tram-driver-view.jpg" width="900" height="807" alt="운전석 앞유리 너머 도로와 선로" loading="lazy"><figcaption>운전석 앞. 도로와 레일이 나란히 이어집니다.</figcaption></figure>
+        </li>
+        <li>
+          <span class="n">3</span>
+          <div class="ttl">요금과 타는 법 <small>거리와 상관없이 정액</small></div>
+          <p class="desc">앞문으로 타서 현금 또는 Suica·PASMO로 내고, 내릴 때 하차 버튼을 누른 뒤 뒷문으로 내립니다.
+          한 정거장만 타도, 미노와바시에서 와세다까지 가도 같은 요금입니다. 세 번 이상 타면 1일권이 이득입니다.</p>
+          <div class="scroll" style="margin-top:8px">
+            <table>
+              <thead><tr><th>구분</th><th>현금</th><th>IC카드</th><th>1일권</th></tr></thead>
+              <tbody>
+                <tr><td>성인</td><td class="num">170엔</td><td class="num">168엔</td><td class="num">400엔</td></tr>
+                <tr><td>어린이</td><td class="num">90엔</td><td class="num">84엔</td><td class="num">200엔</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </li>
+        <li>
+          <span class="n">4</span>
+          <div class="ttl">와세다대학 <small>1882년 도쿄전문학교로 시작</small></div>
+          <p class="desc">종점 와세다 정류장에서 대학가로 걸어 올라갑니다. 1902년 지금의 이름이 된 일본의 대표 사립대학.
+          사쿠라 트램의 와세다 정류장과 지하철 도자이선 와세다역은 서로 다른 위치라, 길을 찾을 때 구분해야 합니다.</p>
+          <span class="ride"><span class="badge walk">TIP</span>비 오는 날엔 정류장과 역 사이가 헷갈립니다. 지도에서 정류장 이름을 먼저 확인하세요</span>
+        </li>
+      </ul>
+
+      <div class="callout">
+        <b>마지막 날 동선을 이렇게 잡은 이유.</b> 짐은 호텔에 맡기고, 오전에 트램을 타고 와세다까지 다녀온 뒤 돌아와 공항으로 갔습니다.
+        노면전차는 목적지보다 <b>가는 과정</b>이 여행이라, 비행기 시간이 있는 날에도 부담 없습니다.
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= VIEWS ================= -->
+  <section id="views">
+    <div class="sec-head"><span class="tag">Four Views</span><h2>전망대 네 곳, 어디에 올라갈까</h2></div>
+    <p class="sec-desc">이번 여행에서 스카이트리와 시부야 스카이는 올라갔고, 도쿄타워는 밖에서, 도쿄도청은 이전 여행에서 봤습니다. 같은 도쿄인데 보는 방식이 다릅니다.</p>
+
+    <div class="panel">
+      <div class="scroll">
+        <table>
+          <thead><tr><th>전망대</th><th>높이</th><th>성인 요금</th><th>공간</th><th>이런 분께</th></tr></thead>
+          <tbody>
+            <tr><td><b>도쿄 스카이트리</b></td><td class="num">350 / 450m</td><td class="num">1,800엔~<br>세트 3,000엔~</td><td>실내</td><td>도시 전체를 압도적인 높이에서. 센소지·소라마치와 한 코스</td></tr>
+            <tr><td><b>시부야 스카이</b></td><td class="num">약 229m</td><td class="num">웹 2,700엔<br>15시부터 3,400엔</td><td>실내 + <b>야외 옥상</b></td><td>야경 사진, 바람과 소리까지. 20~30대·커플에게 특히</td></tr>
+            <tr><td><b>도쿄타워</b></td><td class="num">150 / 250m</td><td class="num">1,500엔<br>탑 데크 웹 3,300엔</td><td>실내</td><td>도쿄의 역사와 낭만. 타워 자체를 밖에서 찍는 재미</td></tr>
+            <tr><td><b>도쿄도청</b></td><td class="num">약 202m</td><td class="num">무료</td><td>실내</td><td>예산을 아끼고 싶을 때. 신주쿠 고층 풍경</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="font-size:12px;color:var(--muted)">2026년 10월 12일 확인한 성인 일반권 기준. 높이는 탑 전체가 아니라 전망 공간의 높이입니다.</p>
+    </div>
+
+    <div class="vs">
+      <div class="col pick">
+        <span class="who">내 취향</span>
+        <h5>시부야 스카이</h5>
+        <p style="font-size:12.4px;margin:4px 0 0;color:var(--ink2)">열린 하늘 아래에서 도쿄의 야경을 통째로</p>
+        <ul>
+          <li>옥상이라 유리 반사가 없음</li>
+          <li>SKY GATE부터 이어지는 진입 연출</li>
+          <li>CROSSING LIGHT 야간 연출</li>
+          <li>바람이 강해 겉옷 필수</li>
+        </ul>
+        <p class="price">사진과 분위기를 함께 원한다면</p>
+        <p class="price" style="margin-top:10px"><a class="alink" href="https://www.myrealtrip.com/" data-mrt="shibuya-sky-ticket">입장권 보기 ↗</a></p>
+      </div>
+      <div class="col">
+        <span class="who">가장 높은 곳</span>
+        <h5>도쿄 스카이트리</h5>
+        <p style="font-size:12.4px;margin:4px 0 0;color:var(--ink2)">350m에서 도시와 강을 한 장에</p>
+        <ul>
+          <li>덴보데크 350m · 회랑 450m</li>
+          <li>340m 유리 바닥</li>
+          <li>소라마치와 바로 연결</li>
+          <li>휴일엔 입장 30분 대기</li>
+        </ul>
+        <p class="price">처음 도쿄라면 높이부터</p>
+        <p class="price" style="margin-top:10px"><a class="alink" href="https://www.myrealtrip.com/" data-mrt="tokyo-skytree-ticket">E티켓 보기 ↗</a></p>
+      </div>
+    </div>
+    <p class="note" style="font-size:12px;color:var(--muted)">도쿄타워 전망대는 이번에 오르지 않았습니다. <a class="alink" href="https://www.myrealtrip.com/" data-mrt="tokyo-tower-ticket">도쿄타워 입장권</a></p>
+  </section>
+
+  <!-- ================= FOOD ================= -->
+  <section id="food">
+    <div class="sec-head"><span class="tag">Eat</span><h2>먹은 곳 다섯</h2></div>
+    <p class="sec-desc">5인 가족이라 주문 단위와 결제 수단이 중요했습니다. 아래는 실제로 계산한 금액과 대기 시간입니다.</p>
+
+    <div class="panel">
+      <div class="scroll">
+        <table>
+          <thead><tr><th>가게</th><th>무엇을</th><th>가격</th><th>메모</th></tr></thead>
+          <tbody>
+            <tr><td><b>스시로</b><br>아키하바라역앞</td><td>회전초밥 · 면·국물</td><td class="num">접시별</td><td>터치패널→레일 · 셀프 계산 · 한국어</td></tr>
+            <tr><td><b>스시잔마이</b><br>쓰키지 본점</td><td>참치 세트 · 아부리</td><td class="num">5인 12,087엔</td><td>24시간 · 1인 약 2,417엔 · 웨이팅 있음</td></tr>
+            <tr><td><b>나고야 빈초</b><br>소라마치 6F</td><td>히츠마부시</td><td class="num">3,980엔~</td><td>1인 1세트 이상 · 30분 대기 · 한국어 메뉴</td></tr>
+            <tr><td><b>몬자 오카메</b><br>쓰키시마 본점</td><td>몬자야키 · 오코노미야키</td><td class="num">950엔~</td><td><b>현금만</b> · 1인 1메뉴 · 연기 있음</td></tr>
+            <tr><td><b>이요시 콜라</b><br>아사쿠사 관음앞</td><td>크래프트 콜라</td><td class="num">750엔</td><td>캐시리스만 · 월요일 휴무</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <b>가족 여행에서 기억할 두 가지.</b> 몬자야키집은 5명이면 5개를 시켜야 해서 양이 많고, 현금만 받습니다.
+        히츠마부시집은 밥 양을 200g으로 줄일 수 있으니 아이와 나눠 먹을 계획이면 먼저 말하세요.
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WEATHER ================= -->
+  <section id="weather">
+    <div class="sec-head"><span class="tag">Weather &amp; Wear</span><h2>10월 도쿄, 반팔이 기본입니다</h2></div>
+    <p class="sec-desc">가을이라 긴팔을 챙겨야 하나 고민했는데, 실제로는 긴바지에 반팔이 가장 실용적이었습니다. 한낮에는 반팔·반바지도 충분했습니다.</p>
+
+    <div class="panel">
+      <h4><span class="ico">🌡</span>여행한 4일의 실제 기온</h4>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>날짜</th><th>최저</th><th>최고</th><th>그날</th></tr></thead>
+          <tbody>
+            <tr><td><b>10.10 토</b></td><td class="num">15.8℃</td><td class="num">26.5℃</td><td>맑음 · 도착</td></tr>
+            <tr><td><b>10.11 일</b></td><td class="num">16.7℃</td><td class="num">27.5℃</td><td>맑음 · 가장 더웠던 날</td></tr>
+            <tr><td><b>10.12 월</b></td><td class="num">17.3℃</td><td class="num">26.2℃</td><td>맑음 · 31,999보</td></tr>
+            <tr><td><b>10.13 화</b></td><td class="num">18.2℃</td><td class="num">25.1℃</td><td>비 · 사쿠라 트램</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="font-size:12px;color:var(--muted)">일본 기상청 기록 기준. 여행 전 8월 27일부터 계속 비가 내렸다는데, 여행 중에는 하늘이 구름 한 점 없이 맑았습니다.</p>
+    </div>
+
+    <div class="panel">
+      <h4><span class="ico">👕</span>추천 옷차림</h4>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>때</th><th>구성</th></tr></thead>
+          <tbody>
+            <tr><td><b>낮 관광</b></td><td>반팔 + 긴바지 (햇볕 강하면 반바지)</td></tr>
+            <tr><td><b>아침 산책</b></td><td>반팔 + 얇은 겉옷</td></tr>
+            <tr><td><b>저녁·야경</b></td><td>긴바지 + 가벼운 셔츠나 가디건</td></tr>
+            <tr><td><b>신발</b></td><td>오래 걸어도 편한 운동화</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>아침저녁은 16~18℃까지 내려가 일교차가 큽니다. 두꺼운 옷보다 <b>가볍게 걸칠 것</b> 하나가 낫습니다.
+      시부야 스카이 옥상과 밤거리는 생각보다 서늘합니다.</p>
+      <div class="shots">
+        <figure><img src="photos/street-asakusa.jpg" width="899" height="1016" alt="반팔 차림의 아사쿠사 거리" loading="lazy"><figcaption>10월 10일 아사쿠사. 반팔과 치마가 대부분.</figcaption></figure>
+        <figure><img src="photos/steps-app.jpg" width="900" height="465" alt="만보계 앱 31,999걸음" loading="lazy"><figcaption>10월 12일 31,999보 · 25.9km</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h4><span class="ico">🎒</span>준비물 체크리스트</h4>
+      <div class="grid2">
+        <div>
+          <p style="margin-top:0"><b>반드시</b></p>
+          <ul class="check">
+            <li>반팔 3~4장</li>
+            <li>긴바지 1~2벌 · 반바지 1벌</li>
+            <li>얇은 가디건이나 셔츠 1벌</li>
+            <li>편한 운동화</li>
+            <li>자외선 차단제 · 선글라스</li>
+            <li>접이식 우산</li>
+          </ul>
+        </div>
+        <div>
+          <p style="margin-top:0"><b>있으면 편한 것</b></p>
+          <ul class="check">
+            <li>러닝복 (아식스 런 도쿄 이용 시)</li>
+            <li>여권 (러닝스테이션 신분 확인)</li>
+            <li>현금 (몬자 오카메 등 현금만 받는 집)</li>
+            <li>보조배터리</li>
+            <li>얇은 목도리 (옥상·야경)</li>
+            <li>물티슈 (몬자야키 연기)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= BOOK ================= -->
+  <section id="book">
+    <div class="sec-head"><span class="tag">Links</span><h2>여행 전에 챙겨 본 링크</h2></div>
+    <p class="sec-desc">이번 여행에서 실제로 쓴 것들. 전망대 티켓은 시간 지정이 있어 미리 잡는 편이 좋습니다.</p>
+
+    <div class="book-intro">
+      <b>현장에서 사도 되는 것</b> — 스카이트리·도쿄타워 입장권은 현장 발권 가능(대신 대기), 사쿠라 트램 1일권과 도쿄도청 전망실은 예약 자체가 없습니다.
+      <b>미리 잡아야 하는 것</b> — 시부야 스카이는 일몰 전후 시간이 먼저 매진됩니다. 저희도 2주 전에 예약했습니다.
+    </div>
+
+    <div class="links">
+      <div class="link-card">
+        <span class="ic">✈️</span>
+        <h5>항공권</h5>
+        <p>도쿄 · 일본 노선</p>
+        <a class="alink" href="https://myrealt.rip/18Jnb7a" data-mrt="japan-flights">최저가 보기 ↗</a>
+      </div>
+      <div class="link-card">
+        <span class="ic">📶</span>
+        <h5>일본 eSIM</h5>
+        <p>도착 즉시 쓰는 데이터</p>
+        <a class="alink" href="https://myrealt.rip/18Jmy0c" data-mrt="japan-esim">eSIM 확인 ↗</a>
+      </div>
+      <div class="link-card">
+        <span class="ic">🗼</span>
+        <h5>전망대 티켓</h5>
+        <p>스카이트리 · 시부야 스카이</p>
+        <a class="alink" href="https://myrealt.rip/wo6Hb5" data-mrt="tokyo-skytree-ticket">E티켓 보기 ↗</a>
+      </div>
+      <div class="link-card">
+        <span class="ic">🏨</span>
+        <h5>숙소</h5>
+        <p>도쿄돔호텔 · 스이도바시</p>
+        <a class="alink" href="https://www.myrealtrip.com/" data-mrt="tokyo-hotel">숙소 보기 ↗</a>
+      </div>
+    </div>
+
+    <a class="promo" href="https://www.myrealtrip.com/promotions/myrealspecial_2026_12_pre" data-mrt="mrt-promo-dec">
+      <span class="ptag">12월 특가</span>
+      <div class="pbody">
+        <h4>12월 일본 여행 특가 · 마리특 사전알림</h4>
+        <p>12월 1일(화) 공개 · 일본 투어·티켓 최저가보장 &amp; 라이브 50% 사전알림</p>
+      </div>
+      <span class="pgo">사전알림 보기 ↗</span>
+    </a>
+
+    <p class="partner-note">
+      <b>파트너스 고지</b> — 이 페이지의 마이리얼트립·클룩 링크는 파트너스 링크로, 예약 시 사이트 운영에 일부 도움이 됩니다. 가격과 조건은 예약처 안내 그대로입니다.
+    </p>
+  </section>
+
+  <div class="foot">
+    <b>확인 기준</b> 2026-11-29. 아래 원본으로 확인했습니다.<br>
+    · 여행 기록·요금·대기 시간: 미키 여행노트 블로그 2026년 10월 10–13일 실제 방문기 9편(<a href="https://blog.naver.com/pkh830" target="_blank" rel="noopener">blog.naver.com/pkh830</a>)<br>
+    · 기온: 일본 기상청 기록(10.10–10.13 최저·최고) · 스카이트리·시부야 스카이·도쿄타워·도쿄도청 요금: 각 공식 안내 및 10월 12일 현장 확인<br>
+    · 사쿠라 트램 요금: 도쿄도 교통국(성인 170엔·IC 168엔·1일권 400엔) · 아식스 런 도쿄: 공식 안내 및 방문 당시 확인<br>
+    요금과 운영시간은 바뀔 수 있습니다. 출발 전 날짜의 최신 정보를 한 번 더 확인하세요.
+    <p class="credits">
+      <b>사진</b> — 2026년 10월 10–13일 직접 촬영한 블로그 사진을 웹용으로 줄여 썼습니다(가로 900~966px).
+      시부야 스카이·스카이트리·아사쿠사·쓰키지·몬자거리·도쿄돔호텔·스타벅스 로스터리·사쿠라 트램 모두 같은 여행의 기록입니다.
+    </p>
+  </div>
+
+</div>
+<script src="../assets/partner-links.js"></script>
+</body>
+</html>
