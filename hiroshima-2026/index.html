@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Serif+KR:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/booking-cta.css">
 <style>
   :root{
     --ink:#151c28; --ink2:#3d4a5c; --muted:#78879a;
@@ -303,7 +304,7 @@
      ※ 인쇄 규칙보다 앞에 두어 @media print 는 아래에서 그대로 적용됩니다.
      ============================================================ */
   :root{
-    --ink:#1a1613; --ink2:#4a423a; --muted:#8b8378;
+    --ink:#1a1613; --ink2:#4a423a; --muted:#7d756a;
     --bg:#faf8f4; --card:#fffdf9; --line:#e7dfd3;
     --coral:#b4513a; --coral-d:#8e3b28; --coral-t:#f9ece7;
     --emerald:#2f7d63; --emerald-d:#24624d; --emerald-t:#eaf4ef;
@@ -364,7 +365,7 @@
     padding:10px 12px; gap:7px
   }
   .nav a{
-    font-size:11.5px; font-weight:600; letter-spacing:.02em; padding:6px 12px;
+    font-size:11.5px; font-weight:600; letter-spacing:.02em; padding:7px 13px;
     border-radius:2px; border:1px solid transparent
   }
   .nav a.n1{background:var(--coral); color:#fff}
@@ -443,7 +444,7 @@
   /* map buttons — 눈에 덜 튀게, 종이 위 잉크처럼 */
   .mapbtn{
     border-radius:3px; box-shadow:none; font-size:11.8px; font-weight:500; letter-spacing:.01em;
-    background:#f2eee5; color:#3a444d; border:1px solid #e2d9c9; padding:7px 12px
+    background:#f2eee5; color:#3a444d; border:1px solid #e2d9c9; padding:7px 12px; min-height:34px
   }
   .mapbtn:hover{background:#eae4d8; color:var(--ink)}
   .mapbtn.food{background:#faf1eb; color:#8a4a2c; border-color:#efdccf}
@@ -486,11 +487,11 @@
 
   /* 담백한 인라인 링크 · 슬림 카드 */
   .alink{
-    display:inline-block;font-size:11.8px;line-height:1.5;color:var(--coral-d);
+    display:inline-block;font-size:11.8px;line-height:1.5;color:var(--coral-d);padding:3px 0;
     border-bottom:1px solid rgba(180,81,58,.3);white-space:nowrap
   }
   .alink:hover{border-color:var(--coral-d);color:var(--coral)}
-  .links{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:14px}
+  .links{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}
   .link-card{
     display:flex;flex-direction:column;gap:5px;padding:15px 14px;border:1px solid var(--line);
     border-radius:3px;background:var(--card)
@@ -521,7 +522,7 @@
   /* 마이리얼트립 예약 버튼 */
   .mrt{
     display:inline-flex; align-items:center; gap:7px; margin-top:10px;
-    padding:7px 13px; border:1px solid rgba(180,81,58,.38); border-radius:2px;
+    padding:7px 13px; min-height:36px; border:1px solid rgba(180,81,58,.38); border-radius:2px;
     background:#fffdf9; color:var(--coral-d);
     font-size:11.8px; font-weight:600; letter-spacing:.01em; line-height:1.3;
     transition:background .25s, color .25s, border-color .25s
@@ -621,14 +622,20 @@
   }
 
 /* Trip.com partner banners */
-.trip-partner{margin:24px 0 0;padding:22px 0 8px;border-top:1px solid rgba(126,104,82,.24)}
+.trip-partner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:clamp(18px,4vw,44px);margin:26px 0 0;padding:22px 0 4px;border-top:1px solid rgba(126,104,82,.24)}
+.trip-partner .trip-copy{flex:1 1 300px;min-width:0}
 .trip-partner .trip-kicker{font-size:11px;letter-spacing:.18em;color:var(--accent,#946447);font-weight:600;margin:0 0 8px;text-transform:uppercase}
-.trip-partner .trip-title{font-family:var(--serif-ko,serif);font-size:22px;font-weight:500;margin:0 0 16px;color:inherit}
-.trip-partner .trip-grid{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:20px}
-.trip-partner .trip-frame{width:300px;max-width:100%;height:250px;overflow:hidden;flex:0 1 300px}
+.trip-partner .trip-title{font-family:var(--serif-ko,var(--serif),serif);font-size:21px;font-weight:500;line-height:1.45;margin:0 0 10px;color:inherit}
+.trip-partner .trip-notice{font-size:11px;line-height:1.7;opacity:.8;margin:0;max-width:32em;text-align:left}
+.trip-partner .trip-frame{flex:0 0 auto;width:300px;max-width:100%;height:250px;overflow:hidden}
 .trip-partner iframe{display:block;width:300px;height:250px;border:0}
-.trip-partner .trip-notice{font-size:11px;line-height:1.65;opacity:.8;margin:14px 0 0;text-align:center}
-@media(max-width:360px){.trip-partner .trip-frame{width:255px;flex-basis:255px;height:213px}.trip-partner iframe{transform:scale(.85);transform-origin:top left}}
+@media(max-width:560px){
+  .trip-partner{justify-content:center;text-align:center;gap:14px}
+  .trip-partner .trip-copy{flex:1 1 100%}
+  .trip-partner .trip-notice{margin:0 auto;text-align:center;max-width:30em}
+}
+@media(max-width:360px){.trip-partner .trip-frame{width:255px;height:213px}.trip-partner iframe{transform:scale(.85);transform-origin:top left}}
 @media print{.trip-partner{display:none!important}}
 
 </style>
@@ -721,6 +728,9 @@
           <span class="t">13:40</span><span class="dot"></span>
           <div class="ttl">인천 출발 <small>제주항공 7C1617</small></div>
           <p class="desc">히로시마 공항 15:15 도착. 입국심사·수하물까지 보통 20~30분.<span class="note">기내에서 입국 카드·세관 신고서를 미리 받아 두면 빠릅니다. Visit Japan Web QR을 준비했다면 더 빠릅니다.</span></p>
+          <div class="bk">
+            <a href="https://kr.trip.com/flights/" data-trip="tripcom-flights-icn-hij"><span class="ic" aria-hidden="true">✈</span>트립닷컴 항공권 예약<span class="ar" aria-hidden="true">↗</span></a>
+          </div>
         </li>
         <li>
           <span class="t">15:55</span><span class="dot"></span>
@@ -744,6 +754,9 @@
           <span class="t">17:10</span><span class="dot"></span>
           <div class="ttl">체크인 <small>체크인 15:00부터</small></div>
           <p class="desc">짐을 풀고 30분 휴식. 호텔 라운지에서 커피·음료가 무료입니다.</p>
+          <div class="bk">
+            <a href="https://www.trip.com/t/Wxr4w7IgMX2" data-trip="tripcom-affiliate-hiroshima-hotel"><span class="ic" aria-hidden="true">⌂</span>트립닷컴 호텔 보기<span class="ar" aria-hidden="true">↗</span></a>
+          </div>
         </li>
         <li>
           <span class="t">18:00</span><span class="dot"></span>
@@ -833,6 +846,10 @@
   <section id="stay">
     <div class="sec-head"><span class="tag">Stay</span><h2>호텔 인터게이트 히로시마 200% 쓰기</h2></div>
     <p class="sec-desc">14층 라운지와 1층 대욕장은 투숙객이면 무료. 시간대만 맞추면 하루가 훨씬 편해집니다. (호텔 공식 사이트·FACT SHEETS 확인)</p>
+    <div class="bk">
+      <a href="https://kr.trip.com/hotels/" data-trip="tripcom-hotel-intergate-hiroshima"><span class="ic" aria-hidden="true">⌂</span>트립닷컴 호텔 인터게이트 보기<span class="ar" aria-hidden="true">↗</span></a>
+      <a href="https://kr.trip.com/hotels/" data-trip="tripcom-hiroshima-hotel"><span class="ic" aria-hidden="true">⌕</span>히로시마 다른 숙소<span class="ar" aria-hidden="true">↗</span></a>
+    </div>
 
     <div class="panel">
       <h4><span class="ico">☕</span>인터게이트 라운지 — 14층 (투숙객 무료, 시간대별)</h4>
@@ -1125,6 +1142,9 @@
         <li>
           <span class="t">10:30</span><span class="dot"></span>
           <div class="ttl">히로시마 출발 → 인천 12:20 도착 <small>7C1616</small></div>
+          <div class="bk">
+            <a href="https://kr.trip.com/flights/" data-trip="tripcom-flights-hij-icn"><span class="ic" aria-hidden="true">✈</span>트립닷컴 항공권 보기<span class="ar" aria-hidden="true">↗</span></a>
+          </div>
         </li>
       </ul>
     </div>
@@ -1506,22 +1526,34 @@
         <a class="alink" href="https://myrealt.rip/18Jnb7a" data-mrt="japan-flights">최저가 보기 ↗</a>
       </div>
       <div class="link-card">
+        <span class="ic">🛫</span>
+        <h5>항공권 · 트립닷컴</h5>
+        <p>ICN → HIJ 직항 시간표·최저가</p>
+        <a class="alink" href="https://kr.trip.com/flights/" data-trip="tripcom-flights-icn-hij">항공권 보기 ↗</a>
+      </div>
+      <div class="link-card">
         <span class="ic">📶</span>
         <h5>일본 eSIM</h5>
         <p>도착 즉시 쓰는 데이터</p>
         <a class="alink" href="https://myrealt.rip/18Jmy0c" data-mrt="japan-esim">eSIM 확인 ↗</a>
       </div>
       <div class="link-card">
+        <span class="ic">🏨</span>
+        <h5>숙소</h5>
+        <p>호텔 인터게이트 히로시마</p>
+        <a class="alink" href="https://www.trip.com/t/Wxr4w7IgMX2" data-trip="tripcom-affiliate-hiroshima-hotel">Trip.com 숙소 보기 ↗</a>
+      </div>
+      <div class="link-card">
+        <span class="ic">🛎️</span>
+        <h5>히로시마 숙소 둘러보기</h5>
+        <p>미야지마·시내 다른 호텔</p>
+        <a class="alink" href="https://kr.trip.com/hotels/" data-trip="tripcom-hiroshima-hotel">호텔 목록 보기 ↗</a>
+      </div>
+      <div class="link-card">
         <span class="ic">⛩️</span>
         <h5>미야지마 투어</h5>
         <p>가이드 동행 반나절</p>
         <a class="alink" href="https://www.myrealtrip.com/" data-mrt="hiroshima-tours">투어 상품 보기 ↗</a>
-      </div>
-      <div class="link-card">
-        <span class="ic">🏨</span>
-        <h5>숙소</h5>
-        <p>호텔 인터게이트 히로시마</p>
-        <a class="alink" href="https://www.trip.com/t/Wxr4w7IgMX2" target="_blank" rel="sponsored noopener noreferrer">Trip.com 숙소 보기 ↗</a>
       </div>
     </div>
 
@@ -1535,14 +1567,14 @@
     </a>
 
     <aside class="trip-partner" aria-label="Trip.com 제휴 광고">
-      <p class="trip-kicker">Travel Partner · 제휴 광고</p>
-      <h3 class="trip-title">다음 여행을 준비하세요</h3>
-      <div class="trip-grid">
-        <div class="trip-frame">
-          <iframe id="SB21675796" title="Trip.com 공식 제휴 광고" src="https://kr.trip.com/partners/ad/SB21675796?Allianceid=11055675&amp;SID=337270900&amp;trip_sub1=" width="300" height="250" loading="lazy" scrolling="no" style="border:0"></iframe>
-        </div>
+      <div class="trip-copy">
+        <p class="trip-kicker">Travel Partner · 제휴 광고</p>
+        <h3 class="trip-title">다음 여행을 준비하세요</h3>
+        <p class="trip-notice">제휴 광고 · 링크를 통해 예약하면 일정 수수료를 제공받을 수 있습니다. 할인 및 예약 조건은 Trip.com에서 확인해 주세요.</p>
       </div>
-      <p class="trip-notice">제휴 광고 · 링크를 통해 예약하면 일정 수수료를 제공받을 수 있습니다. 할인 및 예약 조건은 Trip.com에서 확인해 주세요.</p>
+      <div class="trip-frame">
+        <iframe id="SB21675796" title="Trip.com 공식 제휴 광고" src="https://kr.trip.com/partners/ad/SB21675796?Allianceid=11055675&amp;SID=337270900&amp;trip_sub1=" width="300" height="250" loading="lazy" scrolling="no" style="border:0"></iframe>
+      </div>
     </aside>
 
   </section>

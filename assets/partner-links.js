@@ -1,60 +1,84 @@
 /*!
- * Mickey Travel · 마이리얼트립 파트너 링크 설정
+ * Mickey Travel · 예약 링크 설정 (트립닷컴 + 마이리얼트립)
  * ---------------------------------------------------------------------------
- * 이 파일 하나만 고치면 대문(index.html)과 히로시마 가이드
- * (hiroshima-2026/index.html)의 모든 '마이리얼트립에서 예약하기' 버튼
- * 주소가 한꺼번에 바뀝니다. 다른 파일은 건드릴 필요가 없습니다.
+ * 이 파일 하나만 고치면 대문(index.html)과 여행 가이드 네 편
+ * (hiroshima-2026 · tokyo-2026 · sapporo-2026 · lescape-hocance)의
+ * 예약 버튼 주소가 한꺼번에 바뀝니다. HTML 은 건드릴 필요가 없습니다.
  *
- * ── 지금 상태 ─────────────────────────────────────────────────────────────
+ * ── 두 가지 버튼 ───────────────────────────────────────────────────────────
+ *   [data-trip="키"]  → 트립닷컴 (항공권·호텔)      아래 ①·②·③
+ *   [data-mrt="키"]   → 마이리얼트립 (투어·티켓)    아래 ④
+ *
+ *   스크립트가 href 를 채우고 target="_blank" rel="noopener sponsored" 를 붙입니다.
+ *   자바스크립트가 막혀 있어도 HTML 에 적어 둔 기본 href 로 열리므로 버튼은
+ *   그대로 동작합니다(기본 href 는 각 사이트 공식 홈).
+ *
+ * ===========================================================================
+ * ① 트립닷컴 — 지금 상태
+ * ---------------------------------------------------------------------------
+ *   사용자의 어필리에이트 ID 가 들어가 있습니다.
+ *      Alliance ID 11055675 · SID 337270900
+ *   (사이트에 붙어 있는 Trip.com 공식 제휴 광고 iframe 과 같은 계정 값입니다.)
+ *
+ *   그래서 아래 trip.targets 의 모든 주소에
+ *      ?allianceid=11055675&sid=337270900
+ *   이 자동으로 붙어 파트너 링크로 열립니다. (이미 같은 값이 붙은 주소는 그대로 둡니다.)
+ *   히로시마 숙소는 사용자가 발급받은 단축 링크(https://www.trip.com/t/…)를
+ *   raw:true 로 그대로 씁니다.
+ *
+ * ② 계정을 바꾸거나 새 SID 를 받으면 — trip.affiliate 두 칸만 고치세요
+ * ---------------------------------------------------------------------------
+ *      allianceid: '11055675',     // Alliance ID (AID)
+ *      sid:        '337270900',    // Site ID (SID)
+ *
+ * ③ 대시보드에서 '딥링크'를 통째로 받았다면 — trackingTemplate
+ * ---------------------------------------------------------------------------
+ *   트립닷컴 파트너 도구는 AID·SID 가 붙은 완성 URL 을 만들어 줍니다.
+ *   그 형식이 고정 템플릿이면 여기에 한 줄만 넣으면 됩니다.
+ *      예) 'https://kr.trip.com/hotels/list?city={city}&allianceid={allianceid}&sid={sid}'
+ *   {url}·{url_raw} 로 각 버튼의 기본 주소를 감쌀 수도 있습니다.
+ *      예) 'https://link.example/aff?u={url}&a={allianceid}&s={sid}'
+ *   특정 버튼만 완성된 딥링크로 바꾸고 싶으면 그 항목에
+ *      url: 'https://kr.trip.com/…&allianceid=…&sid=…',
+ *      raw: true
+ *   를 넣으세요. raw:true 는 주소를 손대지 않고 그대로 씁니다.
+ *
+ * ===========================================================================
+ * ④ 마이리얼트립 — 지금 상태
+ * ---------------------------------------------------------------------------
  *   삿포로·eSIM·항공권은 블로그에 실제로 걸려 있는 파트너 링크를 그대로 씁니다.
  *   (myrealt.rip 단축 URL 과 experiences.myrealtrip.com 의 mylink_id 주소 — raw:true)
- *   히로시마 등 나머지 버튼은 partner.code 가 비어 있어 마이리얼트립 공식
- *   검색·홈 주소로 열립니다.
- *
+ *   나머지 버튼은 partner.code 가 비어 있어 마이리얼트립 공식 검색·홈으로 열립니다.
  *   raw:true 인 항목은 주소를 손대지 않고 그대로 씁니다. 단축 URL 자체에
  *   파트너 추적이 걸려 있어 UTM 을 덧붙이면 오히려 추적이 흐려지기 때문입니다.
  *
- * ── 파트너스 링크를 받으면 (여기 두 곳만) ─────────────────────────────────
- *   ① partner.trackingTemplate — 파트너스 전용 링크 형식이 나온 경우
- *        예) 'https://link.myrealtrip.com/aff?u={url}&pid={code}'
- *        {url}  → 각 버튼의 기본 주소 (URL 인코딩됨)
- *        {url_raw} → 인코딩하지 않은 기본 주소
- *        {code} → partner.code 값
- *      파트너스 콘솔이 이런 형식을 안내하면 이 방식이 가장 정확합니다.
+ *   파트너스 링크를 받으면 ① partner.trackingTemplate 또는 ② partner.code
+ *   를 채우면 됩니다. (자세한 형식은 아래 partner 주석 참고)
  *
- *   ② partner.code — 파트너 코드(추적 ID)만 받은 경우
- *      trackingTemplate 이 비어 있으면, 기본 주소 뒤에
- *        utm_source=mickey-travel & utm_medium=partner
- *        utm_campaign=travel-notes & utm_content=<code>
- *      가 자동으로 붙습니다. (이미 같은 값이 있으면 덮어쓰지 않음)
- *
- * ── 개별 주소 바꾸기 ─────────────────────────────────────────────────────
- *   아래 targets 안의 항목을 고치면 그 버튼에만 적용됩니다.
+ * ===========================================================================
+ * ⑤ 새 버튼 추가하기
+ * ---------------------------------------------------------------------------
+ *   trip.targets / targets 안에 항목을 추가하고 HTML 에서
+ *     <a href="https://kr.trip.com/" data-trip="새키">…</a>
+ *     <a href="https://www.myrealtrip.com/" data-mrt="새키">…</a>
+ *   로 쓰면 됩니다.
  *     url    : 완성된 주소 (있으면 가장 우선)
  *     path   : site 뒤에 붙는 경로
- *     params : 쿼리 파라미터 (q, tab, selected …)
+ *     params : 쿼리 파라미터
  *     label  : 문서·화면용 이름
- *   새 항목을 추가하면 HTML 에서 data-mrt="새키" 로 바로 쓸 수 있습니다.
- *
- * ── HTML 에서 쓰는 법 ───────────────────────────────────────────────────
- *   <a href="https://www.myrealtrip.com/" data-mrt="hiroshima-tours">
- *     마이리얼트립에서 예약하기
- *   </a>
- *   → 이 스크립트가 href 를 위 설정으로 채우고 target="_blank",
- *     rel="noopener sponsored" 를 붙입니다.
- *     자바스크립트가 막혀 있어도 기본 href(마이리얼트립 홈)로 열리므로
- *     버튼은 그대로 동작합니다.
+ *     raw    : true 면 추적 파라미터를 덧붙이지 않고 그대로 사용
  * ---------------------------------------------------------------------------
  */
 (function () {
   'use strict';
 
   var SITE = 'https://www.myrealtrip.com';
+  var TRIP = 'https://kr.trip.com';
 
   var CONFIG = {
     site: SITE,
 
-    /* ① 파트너스 설정 — 히로시마 검색 링크용. 지금은 비어 있음 */
+    /* ① 마이리얼트립 파트너스 설정 — 지금은 비어 있음 */
     partner: {
       trackingTemplate: '',   // 예: 'https://link.myrealtrip.com/aff?u={url}&pid={code}'
       code: '',               // 예: 'mickey0612'
@@ -65,7 +89,7 @@
       }
     },
 
-    /* ② 버튼별 목적지 */
+    /* ② 버튼별 목적지 (마이리얼트립) */
     targets: {
       'mrt-home': {
         label: '마이리얼트립 홈',
@@ -195,6 +219,97 @@
         path: '/search',
         params: { q: '후쿠오카', tab: 'tour' }
       }
+    },
+
+    /* =======================================================================
+     * ③ 트립닷컴 — 항공권 · 호텔
+     * ===================================================================== */
+    trip: {
+      site: TRIP,
+
+      affiliate: {
+        allianceid: '11055675',   // Alliance ID (AID)
+        sid: '337270900',         // Site ID (SID)
+        ouid: '',                 // 선택: 채널·캠페인 구분용
+        trackingTemplate: ''      // 선택: 완성형 딥링크 템플릿 (위 ③ 참고)
+      },
+
+      targets: {
+        /* 공통 */
+        'tripcom-flights': {
+          label: '트립닷컴 항공권 검색',
+          url: TRIP + '/flights/'
+        },
+        'tripcom-hotels': {
+          label: '트립닷컴 호텔 검색',
+          url: TRIP + '/hotels/'
+        },
+
+        /* 히로시마 (인천 ICN ↔ 히로시마 HIJ) */
+        'tripcom-affiliate-hiroshima-hotel': {
+          label: '히로시마 숙소 (Trip.com 제휴 단축 링크)',
+          url: 'https://www.trip.com/t/Wxr4w7IgMX2',
+          raw: true
+        },
+        'tripcom-flights-icn-hij': {
+          label: '인천 → 히로시마 항공권',
+          url: TRIP + '/flights/airport-icn-hij/'
+        },
+        'tripcom-flights-hij-icn': {
+          label: '히로시마 → 인천 항공권',
+          url: TRIP + '/flights/airport-hij-icn/'
+        },
+        'tripcom-hiroshima-hotel': {
+          label: '히로시마 호텔 목록',
+          url: TRIP + '/hotels/hiroshima-hotels-list-262/'
+        },
+        'tripcom-hotel-intergate-hiroshima': {
+          label: '호텔 인터게이트 히로시마 (Trip.com 상세)',
+          url: TRIP + '/hotels/hiroshima-hotel-detail-23479000/hotel-intergate-hiroshima/'
+        },
+
+        /* 도쿄 (인천 ICN ↔ 나리타 NRT) */
+        'tripcom-flights-icn-nrt': {
+          label: '인천 → 도쿄/나리타 항공권',
+          url: TRIP + '/flights/airport-icn-nrt/'
+        },
+        'tripcom-flights-nrt-icn': {
+          label: '도쿄/나리타 → 인천 항공권',
+          url: TRIP + '/flights/airport-nrt-icn/'
+        },
+        'tripcom-tokyo-hotel': {
+          label: '도쿄 호텔 목록',
+          url: TRIP + '/hotels/tokyo-hotels-list-228/'
+        },
+        'tripcom-hotel-tokyo-dome': {
+          label: '도쿄 돔 호텔 (Trip.com 상세)',
+          url: TRIP + '/hotels/tokyo-hotel-detail-704030/tokyo-dome-hotel/'
+        },
+
+        /* 삿포로 (인천 ICN ↔ 신치토세 CTS) */
+        'tripcom-flights-icn-cts': {
+          label: '인천 → 삿포로/신치토세 항공권',
+          url: TRIP + '/flights/airport-icn-cts/'
+        },
+        'tripcom-flights-cts-icn': {
+          label: '삿포로/신치토세 → 인천 항공권',
+          url: TRIP + '/flights/airport-cts-icn/'
+        },
+        'tripcom-sapporo-hotel': {
+          label: '삿포로 호텔 목록',
+          url: TRIP + '/hotels/sapporo-hotels-list-641/'
+        },
+        'tripcom-hotel-granbell-susukino': {
+          label: '그랑벨 호텔 스스키노 (Trip.com 상세)',
+          url: TRIP + '/hotels/sapporo-hotel-detail-77274627/granbell-hotel-susukino/'
+        },
+
+        /* 서울 (레스케이프 명동) */
+        'tripcom-lescape-hotel': {
+          label: "레스케이프 서울 명동 (Trip.com 상세)",
+          url: TRIP + '/hotels/seoul-hotel-detail-19631550/lescape-a-luxury-collection-hotel-seoul-myeongdong/'
+        }
+      }
     }
   };
 
@@ -222,12 +337,12 @@
     var target = CONFIG.targets[key] || CONFIG.targets['mrt-home'];
     var url = baseUrl(target);
 
-    /* ⓪ 실제 파트너 링크는 원문 그대로 — UTM·템플릿을 덧붙이지 않습니다. */
+    /* 실제 파트너 링크는 원문 그대로 — UTM·템플릿을 덧붙이지 않습니다. */
     if (target.raw) return url;
 
     var partner = CONFIG.partner || {};
 
-    /* ① 파트너스 링크 형식이 설정되어 있으면 그것으로 감쌉니다. */
+    /* 파트너스 링크 형식이 설정되어 있으면 그것으로 감쌉니다. */
     if (partner.trackingTemplate) {
       return partner.trackingTemplate
         .replace(/\{url_raw\}/g, url)
@@ -235,7 +350,7 @@
         .replace(/\{code\}/g, encodeURIComponent(partner.code || ''));
     }
 
-    /* ② 코드만 있으면 UTM 파라미터를 붙입니다. */
+    /* 코드만 있으면 UTM 파라미터를 붙입니다. */
     try {
       var parsed = new URL(url);
       var utm = partner.utm || {};
@@ -251,10 +366,51 @@
     }
   }
 
+  function tripUrl(key) {
+    var trip = CONFIG.trip || {};
+    var targets = trip.targets || {};
+    var target = targets[key] || targets['tripcom-flights'];
+    var url = target && target.url ? target.url : TRIP + '/';
+
+    /* 완성된 딥링크를 그대로 쓰는 항목 */
+    if (target && target.raw) return url;
+
+    var aff = trip.affiliate || {};
+
+    /* 완성형 템플릿이 설정되면 그 형식으로 감쌉니다. */
+    if (aff.trackingTemplate) {
+      return aff.trackingTemplate
+        .replace(/\{url_raw\}/g, url)
+        .replace(/\{url\}/g, encodeURIComponent(url))
+        .replace(/\{allianceid\}/g, encodeURIComponent(aff.allianceid || ''))
+        .replace(/\{sid\}/g, encodeURIComponent(aff.sid || ''))
+        .replace(/\{code\}/g, encodeURIComponent(aff.ouid || aff.sid || ''));
+    }
+
+    /* AID · SID 를 받은 뒤에는 공식 주소 뒤에 자동으로 붙입니다. */
+    try {
+      var parsed = new URL(url);
+      if (aff.allianceid) parsed.searchParams.set('allianceid', aff.allianceid);
+      if (aff.sid) parsed.searchParams.set('sid', aff.sid);
+      if (aff.ouid) parsed.searchParams.set('ouid', aff.ouid);
+      return parsed.toString();
+    } catch (e) {
+      return url;
+    }
+  }
+
   function apply(root) {
     var scope = root || document;
-    var nodes = scope.querySelectorAll('[data-mrt]');
-    Array.prototype.forEach.call(nodes, function (el) {
+
+    Array.prototype.forEach.call(scope.querySelectorAll('[data-trip]'), function (el) {
+      /* 기본 href 가 이미 완성 주소면 그것을 기준으로 삼습니다. */
+      var key = el.getAttribute('data-trip');
+      el.setAttribute('href', tripUrl(key));
+      el.setAttribute('target', '_blank');
+      el.setAttribute('rel', 'noopener sponsored');
+    });
+
+    Array.prototype.forEach.call(scope.querySelectorAll('[data-mrt]'), function (el) {
       var key = el.getAttribute('data-mrt');
       el.setAttribute('href', finalUrl(key));
       el.setAttribute('target', '_blank');
@@ -272,6 +428,7 @@
   window.MickeyPartner = {
     config: CONFIG,
     url: finalUrl,
+    tripUrl: tripUrl,
     apply: apply
   };
 })();

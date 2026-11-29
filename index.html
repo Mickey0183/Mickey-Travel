@@ -18,19 +18,8 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Serif+KR:wght@300;400;500;600&display=swap">
-<noscript><style>[data-reveal]{opacity:1 !important;transform:none !important}
-/* Trip.com partner banners */
-.trip-partner{margin:24px 0 0;padding:22px 0 8px;border-top:1px solid rgba(126,104,82,.24)}
-.trip-partner .trip-kicker{font-size:11px;letter-spacing:.18em;color:var(--accent,#946447);font-weight:600;margin:0 0 8px;text-transform:uppercase}
-.trip-partner .trip-title{font-family:var(--serif-ko,serif);font-size:22px;font-weight:500;margin:0 0 16px;color:inherit}
-.trip-partner .trip-grid{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:20px}
-.trip-partner .trip-frame{width:300px;max-width:100%;height:250px;overflow:hidden;flex:0 1 300px}
-.trip-partner iframe{display:block;width:300px;height:250px;border:0}
-.trip-partner .trip-notice{font-size:11px;line-height:1.65;opacity:.8;margin:14px 0 0;text-align:center}
-@media(max-width:360px){.trip-partner .trip-frame{width:255px;flex-basis:255px;height:213px}.trip-partner iframe{transform:scale(.85);transform-origin:top left}}
-@media print{.trip-partner{display:none!important}}
-
-</style></noscript>
+<link rel="stylesheet" href="assets/booking-cta.css">
+<noscript><style>[data-reveal]{opacity:1 !important;transform:none !important}</style></noscript>
 
 <style>
   /* ============================================================
@@ -284,7 +273,11 @@
   .gacts{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:18px}
   .gacts .btn{padding:10px 14px;font-size:12.2px}
   @media (max-width:1040px){ .guides{grid-template-columns:repeat(2,1fr)} }
-  @media (max-width:680px){ .guides{grid-template-columns:1fr;gap:14px} .gbody{padding:18px 16px} }
+  @media (max-width:680px){ .guides{grid-template-columns:1fr;gap:14px} .gbody{padding:18px 16px}
+    .gacts{gap:6px}
+    .gacts .btn{flex:1 1 calc(50% - 3px);min-width:0;padding:11px 10px;font-size:12.2px}
+    .gacts .btn.solid{flex:1 1 100%}
+  }
 
   /* ---------- archive blocks (해외 / 국내) ---------- */
   .archive-block{scroll-margin-top:96px}
@@ -359,7 +352,8 @@
     .featured{grid-template-columns:1fr}
     .fmedia{min-height:260px;grid-template-columns:1.5fr 1fr;grid-template-rows:1fr 1fr}
     .fbody{padding:26px 22px 28px}
-    .factions .btn{flex:1 1 auto;min-width:140px}
+    .factions .btn{flex:1 1 calc(50% - 5px);min-width:0}
+    .factions .btn.solid{flex:1 1 100%}
   }
 
   /* ---------- upcoming ---------- */
@@ -402,7 +396,7 @@
   .hub .sec-label{color:var(--muted)}
   .hub h2{font-family:var(--serif-ko);font-size:clamp(24px,2.8vw,34px);font-weight:400;letter-spacing:-.03em;line-height:1.32;max-width:20em;color:var(--ink)}
   .hub .lead{max-width:40em;color:var(--ink-2);font-size:13.5px;line-height:1.9;margin:14px 0 0}
-  .hub-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:clamp(26px,3vw,38px)}
+  .hub-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:clamp(26px,3vw,38px)}
   .hub-card{
     background:#fff;border:1px solid var(--line);border-radius:3px;padding:18px 16px 15px;
     display:flex;flex-direction:column;color:inherit;text-decoration:none;
@@ -411,9 +405,9 @@
   .hub-card:hover{border-color:var(--line-2);box-shadow:0 18px 30px -28px rgba(23,19,15,.6);transform:translateY(-1px)}
   .hub-card .ic{font-size:15px;line-height:1}
   .hub-card h3{font-family:var(--serif-ko);font-size:15.5px;font-weight:400;letter-spacing:-.02em;margin:10px 0 0;line-height:1.45;color:var(--ink)}
-  .hub-card .kw{font-size:11.6px;line-height:1.6;color:var(--muted);margin:5px 0 0}
+  .hub-card .kw{font-size:11.6px;line-height:1.6;color:var(--muted);margin:5px 0 16px}
   .hub-card .go{
-    margin-top:16px;padding-top:11px;border-top:1px solid var(--line);
+    margin-top:auto;padding-top:11px;border-top:1px solid var(--line);
     display:flex;align-items:center;justify-content:space-between;gap:8px;
     font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)
   }
@@ -439,6 +433,23 @@
     padding-bottom:1px;white-space:nowrap
   }
   .promo:hover .pgo{border-color:var(--accent)}
+
+  /* Trip.com partner banners */
+  .trip-partner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:clamp(18px,4vw,44px);
+    margin:26px 0 0;padding:22px 0 4px;border-top:1px solid rgba(126,104,82,.24)}
+  .trip-partner .trip-copy{flex:1 1 300px;min-width:0}
+  .trip-partner .trip-kicker{font-size:11px;letter-spacing:.18em;color:var(--accent,#946447);font-weight:600;margin:0 0 8px;text-transform:uppercase}
+  .trip-partner .trip-title{font-family:var(--serif-ko,var(--serif),serif);font-size:21px;font-weight:500;line-height:1.45;margin:0 0 10px;color:inherit}
+  .trip-partner .trip-notice{font-size:11px;line-height:1.7;opacity:.8;margin:0;max-width:32em;text-align:left}
+  .trip-partner .trip-frame{flex:0 0 auto;width:300px;max-width:100%;height:250px;overflow:hidden}
+  .trip-partner iframe{display:block;width:300px;height:250px;border:0}
+  @media(max-width:560px){
+    .trip-partner{justify-content:center;text-align:center;gap:14px}
+    .trip-partner .trip-copy{flex:1 1 100%}
+    .trip-partner .trip-notice{margin:0 auto;text-align:center;max-width:30em}
+  }
+  @media(max-width:360px){.trip-partner .trip-frame{width:255px;flex-basis:255px;height:213px}.trip-partner iframe{transform:scale(.85);transform-origin:top left}}
+  @media print{.trip-partner{display:none!important}}
   @media (max-width:1000px){ .hub-grid{grid-template-columns:1fr 1fr} }
   @media (max-width:640px){
     .hub-grid{grid-template-columns:1fr 1fr;gap:8px}
@@ -620,6 +631,7 @@
               <div class="gacts">
                 <a class="btn solid" href="./hiroshima-2026/">가이드 열기 <span class="ar">→</span></a>
                 <a class="btn line" href="./hiroshima-2026/hiroshima-3n4d-guide.pdf" download>PDF</a>
+                <a class="btn partner" href="https://kr.trip.com/flights/" data-trip="tripcom-flights-icn-hij">항공권 예약 <span class="ar">↗</span></a>
               </div>
             </div>
           </article>
@@ -648,6 +660,7 @@
               <div class="gacts">
                 <a class="btn solid" href="./tokyo-2026/">가이드 열기 <span class="ar">→</span></a>
                 <a class="btn line" href="./tokyo-2026/#book">예약 링크</a>
+                <a class="btn partner" href="https://kr.trip.com/flights/" data-trip="tripcom-flights-icn-nrt">항공권 예약 <span class="ar">↗</span></a>
               </div>
             </div>
           </article>
@@ -676,6 +689,7 @@
               <div class="gacts">
                 <a class="btn solid" href="./sapporo-2026/">가이드 열기 <span class="ar">→</span></a>
                 <a class="btn line" href="./sapporo-2026/#book">예약 링크</a>
+                <a class="btn partner" href="https://kr.trip.com/flights/" data-trip="tripcom-flights-icn-cts">항공권 예약 <span class="ar">↗</span></a>
               </div>
             </div>
           </article>
@@ -755,6 +769,7 @@
             <div class="factions">
               <a class="btn solid" href="./lescape-hocance/">가이드 열기 <span class="ar">→</span></a>
               <a class="btn line" href="./lescape-hocance/#s13">지도 링크</a>
+              <a class="btn partner" href="https://kr.trip.com/hotels/" data-trip="tripcom-lescape-hotel">숙소 예약 <span class="ar">↗</span></a>
             </div>
           </div>
         </article>
@@ -794,6 +809,18 @@
           <p class="kw">도쿄돔호텔 · 스이도바시</p>
           <span class="go">숙소 보기 <span class="ar">↗</span></span>
         </a>
+        <a class="hub-card" href="https://kr.trip.com/flights/" data-trip="tripcom-flights">
+          <span class="ic">🛫</span>
+          <h3>트립닷컴 항공권</h3>
+          <p class="kw">인천 → 히로시마·도쿄·삿포로</p>
+          <span class="go">항공권 검색 <span class="ar">↗</span></span>
+        </a>
+        <a class="hub-card" href="https://kr.trip.com/hotels/" data-trip="tripcom-hotels">
+          <span class="ic">🛏️</span>
+          <h3>트립닷컴 호텔</h3>
+          <p class="kw">히로시마·도쿄·삿포로·서울</p>
+          <span class="go">호텔 검색 <span class="ar">↗</span></span>
+        </a>
       </div>
 
       <a class="promo" href="https://www.myrealtrip.com/promotions/myrealspecial_2026_12_pre" data-mrt="mrt-promo-dec">
@@ -806,14 +833,14 @@
       </a>
 
     <aside class="trip-partner" aria-label="Trip.com 제휴 광고">
-      <p class="trip-kicker">Travel Partner · 제휴 광고</p>
-      <h3 class="trip-title">다음 여행을 준비하세요</h3>
-      <div class="trip-grid">
-        <div class="trip-frame">
-          <iframe id="SB21675796" title="Trip.com 공식 제휴 광고" src="https://kr.trip.com/partners/ad/SB21675796?Allianceid=11055675&amp;SID=337270900&amp;trip_sub1=" width="300" height="250" loading="lazy" scrolling="no" style="border:0"></iframe>
-        </div>
+      <div class="trip-copy">
+        <p class="trip-kicker">Travel Partner · 제휴 광고</p>
+        <h3 class="trip-title">다음 여행을 준비하세요</h3>
+        <p class="trip-notice">제휴 광고 · 링크를 통해 예약하면 일정 수수료를 제공받을 수 있습니다. 할인 및 예약 조건은 Trip.com에서 확인해 주세요.</p>
       </div>
-      <p class="trip-notice">제휴 광고 · 링크를 통해 예약하면 일정 수수료를 제공받을 수 있습니다. 할인 및 예약 조건은 Trip.com에서 확인해 주세요.</p>
+      <div class="trip-frame">
+        <iframe id="SB21675796" title="Trip.com 공식 제휴 광고" src="https://kr.trip.com/partners/ad/SB21675796?Allianceid=11055675&amp;SID=337270900&amp;trip_sub1=" width="300" height="250" loading="lazy" scrolling="no" style="border:0"></iframe>
+      </div>
     </aside>
 
     </div>
@@ -875,7 +902,7 @@
       <span>© 2026 Mickey Travel Notes.</span>
       <span class="note">
         가격·영업시간·운행 정보는 확인 시점 기준이며 현장 사정으로 바뀔 수 있습니다.
-        마이리얼트립 링크는 파트너스 링크로, 예약 시 사이트 운영에 일부 도움이 됩니다.
+        마이리얼트립·트립닷컴 링크는 파트너스 링크로, 예약 시 사이트 운영에 일부 도움이 됩니다.
         대문 커버 이미지는 AI로 생성한 이미지입니다.
       </span>
     </div>

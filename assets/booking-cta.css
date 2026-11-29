@@ -1,0 +1,93 @@
+/*!
+ * Mickey Travel · 인라인 예약 버튼 (트립닷컴 항공권·호텔)
+ * ---------------------------------------------------------------------------
+ * 본문 흐름 안에서 "항공권 예약" · "호텔 보기"를 담백하게 붙이는 알약형 버튼.
+ * 광고 배너처럼 보이지 않도록 테두리와 글자색만 쓰고, hover 에서만 채웁니다.
+ *
+ * HTML
+ *   <div class="bk">
+ *     <a href="https://kr.trip.com/flights/" data-trip="tripcom-flights-icn-hij">
+ *       <span class="ic" aria-hidden="true">✈</span>트립닷컴 항공권 예약<span class="ar" aria-hidden="true">↗</span>
+ *     </a>
+ *     <a href="https://kr.trip.com/hotels/" data-trip="tripcom-hotel-intergate-hiroshima">
+ *       <span class="ic" aria-hidden="true">⌂</span>트립닷컴 호텔 보기<span class="ar" aria-hidden="true">↗</span>
+ *     </a>
+ *   </div>
+ *
+ * 색은 각 페이지의 --ink(본문색)를 그대로 따라가므로 팔레트가 달라도 어울립니다.
+ * 인쇄(PDF)에서는 자동으로 숨겨집니다.
+ * --------------------------------------------------------------------------- */
+.bk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 2px;
+}
+
+.bk a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 8px 15px;
+  border: 1px solid rgba(122, 104, 84, .34);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .5);
+  color: var(--bk-ink, var(--ink, #3f3730));
+  font-family: inherit;
+  font-size: 12.2px;
+  font-weight: 600;
+  letter-spacing: .005em;
+  line-height: 1.25;
+  text-decoration: none;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition: background .22s ease, border-color .22s ease, color .22s ease;
+}
+
+.bk a:hover,
+.bk a:focus-visible {
+  background: var(--bk-ink, var(--ink, #3f3730));
+  border-color: var(--bk-ink, var(--ink, #3f3730));
+  color: #fffdf9;
+}
+
+.bk a:active { transform: translateY(1px); }
+
+.bk .ic {
+  font-size: 11.5px;
+  line-height: 1;
+  opacity: .7;
+}
+
+.bk .ar {
+  font-size: 11.5px;
+  line-height: 1;
+  opacity: .55;
+  transition: transform .22s ease, opacity .22s ease;
+}
+
+.bk a:hover .ar { transform: translateX(2px); opacity: .9; }
+
+/* 좁은 카드·표 안에서 쓰는 작은 변형 */
+.bk.compact { gap: 6px; margin: 9px 0 0; }
+.bk.compact a { min-height: 34px; padding: 6px 12px; font-size: 11.6px; }
+
+/* 버튼 아래 한 줄 설명이 필요할 때 */
+.bk-note {
+  font-size: 11.4px;
+  line-height: 1.65;
+  color: var(--muted, #8b8378);
+  margin: 6px 0 0;
+}
+
+@media (max-width: 520px) {
+  .bk { gap: 7px; margin-top: 11px; }
+  .bk a { min-height: 40px; padding: 9px 14px; font-size: 12px; }
+  .bk.compact a { min-height: 38px; font-size: 11.8px; }
+}
+
+@media print {
+  .bk, .bk-note { display: none !important; }
+}

@@ -24,6 +24,30 @@ GitHub Pages로 서비스되며, `.nojekyll`로 Jekyll 처리를 끄고 정적 �
 
 모든 페이지가 `<head>`에서 같은 웹폰트를 불러옵니다(레스케이프 호캉스 페이지는 Pretendard + Noto Serif KR).
 
+## 예약 링크 — 트립닷컴 + 마이리얼트립
+
+본문 안의 항공권·호텔 예약 버튼은 **트립닷컴**, 투어·티켓 버튼은 **마이리얼트립**을 쓰고,
+두 계열 모두 **`assets/partner-links.js` 한 파일**에서 관리합니다. HTML은 고칠 필요가 없습니다.
+
+```html
+<a href="https://kr.trip.com/flights/" data-trip="tripcom-flights-icn-hij">트립닷컴 항공권 예약</a>
+<a href="https://www.myrealtrip.com/" data-mrt="hiroshima-tours">마이리얼트립에서 예약하기</a>
+```
+
+- 버튼 모양은 **`assets/booking-cta.css`** 의 `.bk` (알약형 아웃라인) 하나로 통일했습니다.
+  본문 흐름 안에 들어가고, hover 에서만 채워져 광고 배너처럼 보이지 않습니다. 인쇄(PDF)에서는 숨겨집니다.
+- `data-trip` 값에 따라 `trip.targets` 의 목적지로 href가 채워집니다. (JS가 막혀도 기본 href로 열립니다.)
+- 트립닷컴 어필리에이트는 사용자 계정 값(Alliance ID `11055675` · SID `337270900`)이 들어가 있어
+  모든 트립닷컴 링크에 `allianceid` · `sid` 가 자동으로 붙습니다. (사이트의 제휴 광고 iframe 과 같은 계정)
+  - 계정·SID 를 바꾸려면 `trip.affiliate.allianceid` · `trip.affiliate.sid` 두 칸만 고치면 됩니다.
+  - 사용자가 발급받은 단축 링크는 `tripcom-affiliate-hiroshima-hotel` (`raw: true`)로 그대로 씁니다.
+  - 대시보드에서 완성형 딥링크를 더 받으면 `trip.affiliate.trackingTemplate` 에 한 줄로 넣거나,
+    해당 항목에 `url` + `raw: true` 로 그대로 붙이면 됩니다.
+- 트립닷컴 목적지: `tripcom-flights`, `tripcom-affiliate-hiroshima-hotel`, `tripcom-hotels`, `tripcom-flights-icn-hij`, `tripcom-flights-hij-icn`,
+  `tripcom-hiroshima-hotel`, `tripcom-hotel-intergate-hiroshima`, `tripcom-flights-icn-nrt`, `tripcom-flights-nrt-icn`,
+  `tripcom-tokyo-hotel`, `tripcom-hotel-tokyo-dome`, `tripcom-flights-icn-cts`, `tripcom-flights-cts-icn`,
+  `tripcom-sapporo-hotel`, `tripcom-hotel-granbell-susukino`, `tripcom-lescape-hotel`
+
 ## 마이리얼트립 파트너 링크 (중요)
 
 모든 '마이리얼트립에서 예약하기' 버튼은 **`assets/partner-links.js` 한 파일**에서 관리합니다.
@@ -64,3 +88,5 @@ GitHub Pages로 서비스되며, `.nojekyll`로 Jekyll 처리를 끄고 정적 �
   개인 일정 표현(특정 날짜·기념일·가족 구성)은 넣지 않고, 호텔 공식 안내(체크인 15:00 / 체크아웃 11:00, 주차·발렛, 층별 시설)와 업장 정보를 2026년 11월 기준으로 정리했습니다.
 - 도쿄 가이드는 2026-11-29에 `tokyo-2026/`로 추가했습니다. 블로그 9편(2026.10.10–13)의 실제 일정·요금을 근거로 썼습니다.
 - 새 여행 가이드는 `{지역}-{연도}/index.html` 로 만들고 `index.html` 카드·푸터·히어로 `Guides` 숫자를 같이 고칩니다.
+- 2026-11-30: 항공·호텔 인라인 예약 버튼(트립닷컴)을 다섯 페이지 본문에 넣었습니다. 모양은 `assets/booking-cta.css`,
+  주소는 `assets/partner-links.js` 의 `trip.targets`. **트립닷컴 Alliance ID / SID 를 받으면 `trip.affiliate` 두 칸만 채우면** 됩니다.
