@@ -1,13 +1,18 @@
 /*!
  * Mickey Travel · 예약 링크 설정 (트립닷컴 + 마이리얼트립)
  * ---------------------------------------------------------------------------
- * 이 파일 하나만 고치면 대문(index.html)과 여행 가이드 다섯 편
- * (hiroshima-2026 · tokyo-2026 · sapporo-2026 · lescape-hocance · inspire-resort)의
- * 예약 버튼 주소가 한꺼번에 바뀝니다. HTML 은 건드릴 필요가 없습니다.
+ * 이 파일 하나만 고치면 대문(index.html)과 여행 가이드 일곱 편
+ * (hiroshima-2026 · tokyo-2026 · sapporo-2026 · lescape-hocance · inspire-resort
+ *  · tokyo-disney · shanghai-disney)의 예약 버튼 주소가 한꺼번에 바뀝니다.
+ * HTML 은 건드릴 필요가 없습니다.
  *
- * ── 두 가지 버튼 ───────────────────────────────────────────────────────────
- *   [data-trip="키"]  → 트립닷컴 (항공권·호텔)      아래 ①·②·③
- *   [data-mrt="키"]   → 마이리얼트립 (투어·티켓)    아래 ④
+ * ── 세 가지 버튼 ───────────────────────────────────────────────────────────
+ *   [data-trip="키"]  → 트립닷컴 (항공권·호텔)         아래 ①·②·③
+ *   [data-mrt="키"]   → 마이리얼트립 (투어·티켓)       아래 ④
+ *   [data-aff="키"]   → 클룩 등 기타 제휴 링크         아래 ⑤
+ *
+ *   같은 상품에 링크가 여러 개(추적 코드만 다른 경우)면 페이지마다
+ *   대표 링크 하나만 씁니다. 아래 aff.targets 주석 참고.
  *
  *   스크립트가 href 를 채우고 target="_blank" rel="noopener sponsored" 를 붙입니다.
  *   자바스크립트가 막혀 있어도 HTML 에 적어 둔 기본 href 로 열리므로 버튼은
@@ -93,6 +98,22 @@
 
     /* ② 버튼별 목적지 (마이리얼트립) */
     targets: {
+      /* 디즈니 — 블로그 원문에 걸린 실제 파트너 링크 */
+      'shanghai-disney-ticket': {
+        label: '상하이 디즈니랜드 입장권 (마이리얼트립 체험 4454757)',
+        url: 'https://myrealt.rip/14UXd07',
+        raw: true
+      },
+      'shanghai-disney-guide-tour': {
+        label: '상하이 디즈니랜드 프라이빗 가이드 투어 (체험 3933666)',
+        url: 'https://myrealt.rip/14RLHdf',
+        raw: true
+      },
+      'disney-cruise-package': {
+        label: '디즈니 어드벤처 크루즈 (마이리얼트립 7306867 · 맘편한 패키지)',
+        url: 'https://myrealt.rip/zIy024',
+        raw: true
+      },
       'mrt-home': {
         label: '마이리얼트립 홈',
         url: SITE + '/'
@@ -337,6 +358,50 @@
           label: '인스파이어 엔터테인먼트 리조트 (대한민국 호텔 단축 링크)',
           url: 'https://www.trip.com/t/ZzUxGTB3NX2',
           raw: true
+        },
+
+        /* 도쿄 디즈니랜드 — 신주쿠 게이오 플라자 호텔 (블로그 원문 링크) */
+        'tripcom-hotel-keio-plaza': {
+          label: '게이오 플라자 호텔 도쿄 (트립닷컴 단축 링크)',
+          url: 'https://www.trip.com/t/d5MnqPi2zW2',
+          raw: true
+        },
+
+        /* 상하이 디즈니랜드 — 날짜가 박히지 않은 호텔 링크만 사용 */
+        'tripcom-shanghai-novotel': {
+          label: '노보텔 상하이 클로버 (셔틀 운영 · 트립닷컴 단축 링크)',
+          url: 'https://www.trip.com/t/F0unfoS7GX2',
+          raw: true
+        },
+        'tripcom-shanghai-oriental': {
+          label: '오리엔탈 리버사이드 번드 뷰 호텔 상하이 (트립닷컴 단축 링크)',
+          url: 'https://www.trip.com/t/EH5gV3duBX2',
+          raw: true
+        },
+        'tripcom-flights-icn-pvg': {
+          label: '인천 → 상하이/푸둥 항공권 (Mickey-Travel 공통 링크)',
+          url: 'https://www.trip.com/t/5RAP2z63NX2',
+          raw: true
+        }
+      }
+    },
+
+    /* =======================================================================
+     * ⑤ 클룩 등 기타 제휴 링크 — [data-aff="키"]
+     * ---------------------------------------------------------------------
+     *   블로그 원문에 걸린 단축 URL 을 그대로 씁니다(추적 코드 유지).
+     *   같은 상품에 링크가 2개 있으면(예: 클룩 티켓 2bjbLeP / 1Diy7xI)
+     *   페이지당 하나만 골라 씁니다. 지금은 1편의 링크를 대표로 씁니다.
+     * ===================================================================== */
+    aff: {
+      targets: {
+        'tokyo-disney-ticket': {
+          label: '도쿄 디즈니랜드 & 도쿄 디즈니씨 1일 파크 티켓 (클룩 695)',
+          url: 'https://affiliate.klook.com/sl/2bjbLeP'
+        },
+        'tokyo-disney-transfer': {
+          label: '도쿄 프라이빗 이동 서비스, 디즈니 (클룩 6612)',
+          url: 'https://affiliate.klook.com/sl/nVVaS5c'
         }
       }
     }
@@ -428,6 +493,13 @@
     }
   }
 
+  function affUrl(key) {
+    var aff = CONFIG.aff || {};
+    var targets = aff.targets || {};
+    var target = targets[key];
+    return target && target.url ? target.url : '';
+  }
+
   function apply(root) {
     var scope = root || document;
 
@@ -445,6 +517,13 @@
       el.setAttribute('target', '_blank');
       el.setAttribute('rel', 'noopener sponsored');
     });
+
+    Array.prototype.forEach.call(scope.querySelectorAll('[data-aff]'), function (el) {
+      var url = affUrl(el.getAttribute('data-aff'));
+      if (url) el.setAttribute('href', url);
+      el.setAttribute('target', '_blank');
+      el.setAttribute('rel', 'noopener sponsored');
+    });
   }
 
   if (document.readyState === 'loading') {
@@ -458,6 +537,7 @@
     config: CONFIG,
     url: finalUrl,
     tripUrl: tripUrl,
+    affUrl: affUrl,
     apply: apply
   };
 })();

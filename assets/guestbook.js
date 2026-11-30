@@ -51,7 +51,10 @@
     'tripcom-tokyo-hotel': 'https://www.trip.com/t/HHIBmS93NX2',
     'tripcom-sapporo-hotel': 'https://www.trip.com/t/AObVkk83NX2',
     'tripcom-lescape-hotel': 'https://www.trip.com/t/ZzUxGTB3NX2',
-    'tripcom-inspire-hotel': 'https://www.trip.com/t/ZzUxGTB3NX2'
+    'tripcom-inspire-hotel': 'https://www.trip.com/t/ZzUxGTB3NX2',
+    'tripcom-hotel-keio-plaza': 'https://www.trip.com/t/d5MnqPi2zW2',
+    'tripcom-shanghai-novotel': 'https://www.trip.com/t/F0unfoS7GX2',
+    'tripcom-flights-icn-pvg': 'https://www.trip.com/t/5RAP2z63NX2'
   };
 
   var state = { items: [], shown: PAGE_SIZE, busy: false };
@@ -60,7 +63,8 @@
   var AIRPORT = {
     ICN: '인천', GMP: '김포', PUS: '부산',
     HIJ: '히로시마', NRT: '도쿄/나리타', HND: '도쿄/하네다',
-    CTS: '삿포로/신치토세', KIX: '오사카', FUK: '후쿠오카'
+    CTS: '삿포로/신치토세', KIX: '오사카', FUK: '후쿠오카',
+    PVG: '상하이/푸둥'
   };
 
   /* ---------------- 작은 도움 함수 ---------------- */

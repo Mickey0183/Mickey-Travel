@@ -34,7 +34,10 @@ var PAGES = {
   'hiroshima-2026': true,
   'tokyo-2026': true,
   'sapporo-2026': true,
-  'lescape-hocance': true
+  'lescape-hocance': true,
+  'inspire-resort': true,
+  'tokyo-disney': true,
+  'shanghai-disney': true
 };
 
 /* ========================================================================== */
