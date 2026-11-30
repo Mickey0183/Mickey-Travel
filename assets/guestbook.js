@@ -158,7 +158,7 @@
   list.setAttribute('aria-live', 'polite');
   wrap.appendChild(list);
 
-  var emptyEl = el('p', 'gb-empty', '아직 남겨진 글이 없습니다. 첫 번째 한 줄을 남겨 주세요.');
+  var emptyEl = el('p', 'gb-empty', '불러오는 중…');
   wrap.appendChild(emptyEl);
 
   var moreBtn = el('button', 'gb-more', '이전 글 더 보기');
@@ -250,7 +250,9 @@
   if (cfg.flight || cfg.hotel) {
     var book = el('div', 'gb-book');
     book.appendChild(el('p', 'gb-book-title', cfg.place ? cfg.place + ' 여행, 이어서 준비하셨나요?' : '이 여행, 이어서 준비하셨나요?'));
-    book.appendChild(el('p', 'gb-book-desc', (cfg.date ? cfg.date + ' · ' : '') + '이 기록에 나온 도시의 항공권과 숙소를 트립닷컴에서 바로 볼 수 있습니다. (제휴 링크)'));
+    book.appendChild(el('p', 'gb-book-desc', (cfg.date ? cfg.date + ' · ' : '') + (cfg.flight
+      ? '이 기록에 나온 도시의 항공권과 숙소를 트립닷컴에서 바로 볼 수 있습니다. (제휴 링크)'
+      : '이 기록에 나온 숙소를 트립닷컴에서 바로 볼 수 있습니다. (제휴 링크)')));
     var barr = el('div', 'gb-book-actions');
 
     if (cfg.flight) {
@@ -289,6 +291,7 @@
     list.textContent = '';
     var total = state.items.length;
     countEl.textContent = total ? total + '개의 한 줄' : '';
+    emptyEl.textContent = '아직 남겨진 글이 없습니다. 첫 번째 한 줄을 남겨 주세요.';
     emptyEl.style.display = total ? 'none' : '';
     moreBtn.style.display = total > state.shown ? '' : 'none';
     moreBtn.textContent = '이전 글 더 보기 (' + (total - state.shown) + ')';
@@ -323,6 +326,8 @@
       if (data && data.ok && Array.isArray(data.items)) {
         state.items = data.items;
         render();
+      } else if (!state.items.length) {
+        emptyEl.textContent = '방명록을 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.';
       }
     });
   }
