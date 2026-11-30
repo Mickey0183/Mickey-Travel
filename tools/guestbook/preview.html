@@ -6,9 +6,11 @@
 <title>Mickey-Travel · 모바일 미리보기</title>
 <!--
   배포 전에 여행 페이지를 휴대폰 폭(390px)으로 확인하는 도구입니다.
-  사용법: https://htmlpreview.github.io/?https://github.com/Mickey0183/Mickey-Travel/blob/main/tools/guestbook/preview.html?p=hiroshima-2026&b=main
-    ?p = hiroshima-2026 | tokyo-2026 | sapporo-2026 | lescape-hocance
-    ?b = 브랜치 이름 (기본 main)
+  사용법 (htmlpreview 주소 뒤에 그대로 붙입니다)
+    ...preview.html?p=hiroshima-2026&b=feature/guestbook&s=gb
+    p = hiroshima-2026 | tokyo-2026 | sapporo-2026 | lescape-hocance
+    b = 브랜치 이름 (기본 main)
+    s = gb 를 넣으면 방명록 위치까지 자동으로 내려갑니다
 -->
 <style>
   html, body { margin: 0; background: #22252b; display: flex; justify-content: center; }
@@ -19,12 +21,35 @@
 <iframe id="frame" title="모바일 미리보기"></iframe>
 <script>
   (function () {
-    var q = new URLSearchParams(location.search);
-    var page = q.get('p') || 'hiroshima-2026';
-    var branch = q.get('b') || 'main';
-    document.getElementById('frame').src =
-      'https://htmlpreview.github.io/?https://github.com/Mickey0183/Mickey-Travel/blob/' +
-      branch + '/' + page + '/index.html';
+    var raw = location.search || '';
+    function pick(name, fallback) {
+      var m = raw.match(new RegExp('[?&]' + name + '=([^&]+)'));
+      return m ? decodeURIComponent(m[1]) : fallback;
+    }
+    var page = pick('p', 'hiroshima-2026');
+    var branch = pick('b', 'main');
+    var shouldScroll = pick('s', '') === 'gb';
+    var frame = document.getElementById('frame');
+
+    frame.src = 'https://htmlpreview.github.io/?https://github.com/Mickey0183/Mickey-Travel/blob/'
+      + branch + '/' + page + '/index.html';
+
+    frame.addEventListener('load', function () {
+      if (!shouldScroll) return;
+      var tries = 0;
+      var timer = setInterval(function () {
+        tries++;
+        try {
+          var doc = frame.contentDocument;
+          var target = doc && doc.querySelector('.gb');
+          if (target) {
+            frame.contentWindow.scrollTo(0, target.getBoundingClientRect().top + frame.contentWindow.pageYOffset - 8);
+            clearInterval(timer);
+          }
+        } catch (e) { clearInterval(timer); }
+        if (tries > 40) clearInterval(timer);
+      }, 250);
+    });
   })();
 </script>
 </body>

@@ -123,6 +123,7 @@
 
   /* ---------------- 화면 뼈대 ---------------- */
   var wrap = el('section', 'gb');
+  wrap.id = 'guestbook';
   wrap.setAttribute('aria-labelledby', 'gb-title');
 
   var head = el('div', 'gb-head');
