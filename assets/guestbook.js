@@ -184,9 +184,12 @@
     t.id = 'gb-trip-title';
     card.appendChild(t);
 
-    card.appendChild(el('p', 'gb-trip-desc',
-      (cfg.date ? cfg.date + ' · ' : '')
-      + '이 기록에 나온 도시의 항공권과 숙소를 트립닷컴에서 바로 비교하세요.'));
+    var descTail = cfg.flight && cfg.hotel
+      ? '이 기록에 나온 도시의 항공권과 숙소를 트립닷컴에서 바로 비교하세요.'
+      : (cfg.flight
+        ? '이 기록에 나온 도시의 항공권을 트립닷컴에서 바로 비교하세요.'
+        : '이 기록에 나온 숙소를 트립닷컴에서 바로 비교하세요.');
+    card.appendChild(el('p', 'gb-trip-desc', (cfg.date ? cfg.date + ' · ' : '') + descTail));
 
     var grid = el('div', 'gb-trip-grid');
     if (!cfg.flight || !cfg.hotel) grid.className = 'gb-trip-grid gb-trip-grid--single';
