@@ -152,7 +152,7 @@
   var lead = el('p', 'gb-lead');
   lead.appendChild(document.createTextNode('이 여행을 다녀왔거나, 지금 계획 중이라면 '));
   lead.appendChild(el('b', null, '한 줄'));
-  lead.appendChild(document.createTextNode('만 남겨 주세요. 다음에 떠나는 분들께 가장 쓸모 있는 정보가 됩니다.'));
+  lead.appendChild(document.createTextNode('만 남겨 주세요. 다음 여행자분들께 도움이 됩니다.'));
   head.appendChild(lead);
   wrap.appendChild(head);
 
