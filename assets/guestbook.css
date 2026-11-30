@@ -1,0 +1,389 @@
+/*!
+ * Mickey Travel · 여행 기록별 방명록 (guestbook)
+ * ---------------------------------------------------------------------------
+ * assets/guestbook.js 가 페이지에 끼워 넣는 블록의 스타일입니다.
+ * 페이지마다 :root 에 정의된 색 변수를 그대로 물려받아(없으면 기본값)
+ * 히로시마(차가운 톤)·삿포로·도쿄·레스케이프(따뜻한 톤) 어디서나 같은 결로 보입니다.
+ * 모든 클래스는 gb- 접두사로 페이지의 다른 스타일과 부딪히지 않습니다.
+ */
+
+.gb {
+  --gb-ink: var(--ink, #151c28);
+  --gb-ink2: var(--ink2, var(--sub, #3d4a5c));
+  --gb-muted: var(--muted, var(--faint, #78879a));
+  --gb-card: var(--card, var(--paper, #fff));
+  --gb-page: var(--bg, var(--paper, #f6f7fb));
+  --gb-line: var(--line, #e7ebf2);
+  --gb-accent: var(--coral, var(--wine, #ff6b5a));
+  --gb-accent-d: var(--coral-d, var(--wine2, #e2453a));
+  --gb-tint: var(--coral-t, var(--gold-soft, #fff2ef));
+  --gb-shadow: 0 12px 30px -18px rgba(21, 28, 40, .35);
+
+  margin: 30px 20px 0;
+  padding: 26px 22px 24px;
+  background: var(--gb-card);
+  border: 1px solid var(--gb-line);
+  border-radius: 20px;
+  box-shadow: var(--gb-shadow);
+  color: var(--gb-ink);
+  font-size: 15px;
+  line-height: 1.62;
+  text-align: left;
+}
+
+.gb *,
+.gb *::before,
+.gb *::after { box-sizing: border-box; }
+
+.gb-sr {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- 머리말 ---------- */
+.gb-head { margin-bottom: 18px; }
+
+.gb-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--gb-accent-d);
+  background: var(--gb-tint);
+  border: 1px solid var(--gb-line);
+  border: 1px solid color-mix(in srgb, var(--gb-accent) 22%, transparent);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+
+.gb-title {
+  margin: 10px 0 6px;
+  font-size: 21px;
+  line-height: 1.32;
+  letter-spacing: -.02em;
+  font-weight: 800;
+  color: var(--gb-ink);
+}
+
+.gb-title em { font-style: normal; color: var(--gb-accent); }
+
+.gb-lead {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--gb-ink2);
+}
+
+.gb-lead b { color: var(--gb-ink); }
+
+/* ---------- 남긴 글 목록 ---------- */
+.gb-list-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 22px 0 10px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--gb-line);
+}
+
+.gb-list-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .02em;
+  color: var(--gb-ink);
+}
+
+.gb-count {
+  font-size: 12px;
+  color: var(--gb-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.gb-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gb-item {
+  padding: 13px 14px;
+  border: 1px solid var(--gb-line);
+  border-radius: 14px;
+  background: var(--gb-card);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--gb-tint) 42%, transparent), transparent 70%);
+}
+
+.gb-item-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 5px;
+}
+
+.gb-who {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--gb-ink);
+}
+
+.gb-when {
+  font-size: 11.5px;
+  color: var(--gb-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.gb-tag {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gb-accent-d);
+  background: var(--gb-tint);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.gb-body {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--gb-ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.gb-empty {
+  padding: 22px 14px;
+  text-align: center;
+  border: 1px dashed var(--gb-line);
+  border-radius: 14px;
+  color: var(--gb-muted);
+  font-size: 13px;
+  background: color-mix(in srgb, var(--gb-tint) 28%, transparent);
+}
+.gb-more {
+  margin: 12px 0 0;
+  width: 100%;
+  padding: 9px;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--gb-ink2);
+  background: transparent;
+  border: 1px solid var(--gb-line);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.gb-more:hover { background: var(--gb-tint); }
+
+/* ---------- 쓰기 폼 ---------- */
+.gb-form {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--gb-line);
+}
+
+.gb-form-title {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--gb-ink);
+}
+
+.gb-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.gb-field { display: flex; flex-direction: column; gap: 5px; }
+
+.gb-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: var(--gb-ink2);
+}
+
+.gb-label span { font-weight: 500; color: var(--gb-muted); }
+
+.gb-input,
+.gb-textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 14px;
+  color: var(--gb-ink);
+  background: var(--gb-page);
+  border: 1px solid var(--gb-line);
+  border-radius: 11px;
+  padding: 10px 12px;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s, background .15s;
+}
+
+.gb-input::placeholder,
+.gb-textarea::placeholder { color: var(--gb-muted); opacity: .85; }
+
+.gb-input:focus,
+.gb-textarea:focus {
+  border-color: var(--gb-accent);
+  background: var(--gb-card);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gb-accent) 18%, transparent);
+}
+
+.gb-textarea { resize: vertical; min-height: 84px; line-height: 1.55; }
+
+.gb-hint {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--gb-muted);
+}
+
+.gb-hint b { font-weight: 700; }
+
+/* 허니팟 — 사람에게는 보이지 않고, 봇만 채우는 칸 */
+.gb-pot {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px; height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gb-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.gb-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(135deg, var(--gb-accent), var(--gb-accent-d));
+  border: 0;
+  border-radius: 12px;
+  padding: 11px 20px;
+  cursor: pointer;
+  box-shadow: 0 10px 22px -12px var(--gb-accent-d);
+  transition: transform .12s, filter .15s, opacity .15s;
+}
+
+.gb-submit:hover { filter: brightness(1.04); transform: translateY(-1px); }
+.gb-submit:active { transform: translateY(0); }
+.gb-submit[disabled] { opacity: .6; cursor: progress; transform: none; filter: none; }
+
+.gb-note {
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--gb-muted);
+  margin: 10px 0 0;
+}
+
+.gb-msg {
+  margin: 10px 0 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  min-height: 1px;
+}
+
+.gb-msg[data-state="ok"] { color: #0e8a68; }
+.gb-msg[data-state="err"] { color: #c23b2e; }
+.gb-msg:empty { display: none; }
+
+/* ---------- 항공권 · 숙소 버튼 ---------- */
+.gb-book {
+  margin-top: 20px;
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--gb-line);
+  border: 1px solid color-mix(in srgb, var(--gb-accent) 20%, var(--gb-line));
+  background: var(--gb-tint);
+  background: linear-gradient(140deg, color-mix(in srgb, var(--gb-tint) 70%, transparent), transparent);
+}
+
+.gb-book-title {
+  margin: 0 0 3px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--gb-ink);
+}
+
+.gb-book-desc {
+  margin: 0 0 11px;
+  font-size: 12px;
+  color: var(--gb-ink2);
+}
+
+.gb-book-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.gb-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  border-radius: 11px;
+  padding: 10px 15px;
+  line-height: 1;
+  transition: transform .12s, filter .15s;
+}
+
+.gb-btn:hover { transform: translateY(-1px); }
+
+.gb-btn-primary {
+  color: #fff;
+  background: linear-gradient(135deg, var(--gb-accent), var(--gb-accent-d));
+  box-shadow: 0 10px 20px -12px var(--gb-accent-d);
+}
+
+.gb-btn-line {
+  color: var(--gb-ink);
+  background: var(--gb-card);
+  border: 1px solid var(--gb-line);
+}
+
+.gb-btn small { font-size: 10px; font-weight: 700; opacity: .8; }
+
+/* ---------- 모바일 ---------- */
+@media (max-width: 640px) {
+  .gb {
+    margin: 24px 14px 0;
+    padding: 22px 16px 20px;
+    border-radius: 18px;
+    font-size: 14.5px;
+  }
+  .gb-title { font-size: 19px; }
+  .gb-input, .gb-textarea { font-size: 16px; } /* iOS 자동 확대 방지 */
+  .gb-submit { width: 100%; }
+  .gb-actions { gap: 8px; }
+  .gb-note { font-size: 11px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gb-submit, .gb-btn { transition: none; }
+}
