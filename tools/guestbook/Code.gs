@@ -209,7 +209,9 @@ function createEntry_(p) {
     var created = new Date();
     var id = Utilities.formatDate(created, 'Asia/Seoul', 'yyyyMMdd-HHmmss') + '-' + Math.random().toString(36).slice(2, 6);
 
-    sheet.appendRow([id, page, name, body, meta, created, 'Y', hash_(tk).slice(0, 12), hash_(name + body).slice(0, 12)]);
+    /* 남긴 시각은 시트 시간대와 상관없이 한국 시간으로 보이도록 글자로 적습니다. */
+    var stamp = Utilities.formatDate(created, 'Asia/Seoul', 'yyyy-MM-dd HH:mm') + ' KST';
+    sheet.appendRow([id, page, name, body, meta, stamp, 'Y', hash_(tk).slice(0, 12), hash_(name + body).slice(0, 12)]);
 
     entry = {
       name: name,
