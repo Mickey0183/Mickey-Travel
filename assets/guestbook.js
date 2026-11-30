@@ -50,7 +50,8 @@
     'tripcom-hiroshima-hotel': 'https://www.trip.com/t/midL4083NX2',
     'tripcom-tokyo-hotel': 'https://www.trip.com/t/HHIBmS93NX2',
     'tripcom-sapporo-hotel': 'https://www.trip.com/t/AObVkk83NX2',
-    'tripcom-lescape-hotel': 'https://www.trip.com/t/ZzUxGTB3NX2'
+    'tripcom-lescape-hotel': 'https://www.trip.com/t/ZzUxGTB3NX2',
+    'tripcom-inspire-hotel': 'https://www.trip.com/t/ZzUxGTB3NX2'
   };
 
   var state = { items: [], shown: PAGE_SIZE, busy: false };

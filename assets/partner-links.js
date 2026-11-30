@@ -1,8 +1,8 @@
 /*!
  * Mickey Travel · 예약 링크 설정 (트립닷컴 + 마이리얼트립)
  * ---------------------------------------------------------------------------
- * 이 파일 하나만 고치면 대문(index.html)과 여행 가이드 네 편
- * (hiroshima-2026 · tokyo-2026 · sapporo-2026 · lescape-hocance)의
+ * 이 파일 하나만 고치면 대문(index.html)과 여행 가이드 다섯 편
+ * (hiroshima-2026 · tokyo-2026 · sapporo-2026 · lescape-hocance · inspire-resort)의
  * 예약 버튼 주소가 한꺼번에 바뀝니다. HTML 은 건드릴 필요가 없습니다.
  *
  * ── 두 가지 버튼 ───────────────────────────────────────────────────────────
@@ -328,6 +328,13 @@
         /* 서울 (레스케이프 명동) */
         'tripcom-lescape-hotel': {
           label: '레스케이프 서울 명동 (대한민국 호텔 단축 링크)',
+          url: 'https://www.trip.com/t/ZzUxGTB3NX2',
+          raw: true
+        },
+
+        /* 인천 영종도 (인스파이어 리조트) — 전용 단축 링크가 오면 url 한 줄만 교체 */
+        'tripcom-inspire-hotel': {
+          label: '인스파이어 엔터테인먼트 리조트 (대한민국 호텔 단축 링크)',
           url: 'https://www.trip.com/t/ZzUxGTB3NX2',
           raw: true
         }
