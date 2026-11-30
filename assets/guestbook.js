@@ -22,7 +22,7 @@
   'use strict';
 
   /* ===== Apps Script 웹앱 주소 ===== */
-  var WEBAPP_URL = '__GUESTBOOK_ENDPOINT__';
+  var WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbxGZOfa19j-n6A5rR0RBlp3G1gHxH0oPPFX0NqjBp5nxP_vkgox2jm555z9XIBgoyhHqg/exec';
 
   var MAX_NAME = 20;
   var MAX_BODY = 200;
@@ -339,21 +339,10 @@
   });
 
   function submitPayload(payload, done) {
-    /* 1차: POST (text/plain = 사전 요청 없이 전송) */
-    if (!window.fetch || WEBAPP_URL.indexOf('__') === 0) { done(new Error('no-fetch')); return; }
-    fetch(WEBAPP_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(payload),
-      redirect: 'follow'
-    }).then(function (r) { return r.text(); }).then(function (t) {
-      var data;
-      try { data = JSON.parse(t); } catch (e) { throw new Error('bad-json'); }
-      done(null, data);
-    }).catch(function () {
-      /* 2차: GET (JSONP) — POST 가 막힌 환경에서도 한 번 더 */
-      jsonp(Object.assign({ action: 'create', t: Date.now() }, payload), done);
-    });
+    /* Apps Script 웹앱은 POST 뒤 302 로 응답을 돌려주는 구조라,
+       어느 브라우저에서나 확실히 동작하는 JSONP(GET) 방식으로 보냅니다.
+       t=... 는 브라우저·CDN 캐시를 피하기 위한 값입니다. */
+    jsonp(Object.assign({ action: 'create', t: Date.now() }, payload), done);
   }
 
   form.addEventListener('submit', function (ev) {
