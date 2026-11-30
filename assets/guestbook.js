@@ -86,9 +86,18 @@
 
   function fmtDate(v) {
     if (!v) return '';
+    var s = String(v);
+
+    /* 시트에는 '2026-11-30 20:40 KST' 처럼 한국 시간 글자로도 쌓입니다.
+       이 경우는 이미 한국 시간이므로 그대로 날짜만 뽑습니다. */
+    var plain = s.match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);
+    if (plain && !/(z|[+-]\d{2}:?\d{2})$/i.test(s)) {
+      return plain[1] + '.' + plain[2] + '.' + plain[3];
+    }
+
     var d = new Date(v);
-    if (isNaN(d.getTime())) return String(v).slice(0, 10).replace(/-/g, '.');
-    // 시트에는 UTC(ISO)로 쌓이고, 화면에는 한국 날짜로 보여 줍니다.
+    if (isNaN(d.getTime())) return s.slice(0, 10).replace(/-/g, '.');
+    // UTC(ISO)로 쌓인 값은 한국 날짜로 보여 줍니다.
     var k = new Date(d.getTime() + 9 * 3600 * 1000);
     var y = k.getUTCFullYear();
     var m = ('0' + (k.getUTCMonth() + 1)).slice(-2);
