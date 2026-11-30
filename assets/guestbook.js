@@ -55,6 +55,13 @@
 
   var state = { items: [], shown: PAGE_SIZE, busy: false };
 
+  /* 공항 코드 → 도시 이름 (항공권 버튼 부제에 '인천 → 히로시마' 처럼 표시) */
+  var AIRPORT = {
+    ICN: '인천', GMP: '김포', PUS: '부산',
+    HIJ: '히로시마', NRT: '도쿄/나리타', HND: '도쿄/하네다',
+    CTS: '삿포로/신치토세', KIX: '오사카', FUK: '후쿠오카'
+  };
+
   /* ---------------- 작은 도움 함수 ---------------- */
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -128,6 +135,83 @@
     script.onerror = function () { finish(); done(new Error('방명록을 불러오지 못했습니다.')); };
     script.src = WEBAPP_URL + (WEBAPP_URL.indexOf('?') > -1 ? '&' : '?') + qs(params) + '&callback=' + name;
     document.head.appendChild(script);
+  }
+
+  /* ---------------- 여행 예약 카드 ---------------- */
+  /* data-flight / data-hotel 의 trip.targets 키는 그대로 두고,
+     화면만 '아이콘 + 제목 + 부제'의 큰 카드형 버튼으로 키웠습니다. */
+  function flightRoute(key) {
+    var m = /^tripcom-flights-([a-z]{3})-([a-z]{3})$/.exec(key || '');
+    if (!m) return '';
+    var a = AIRPORT[m[1].toUpperCase()];
+    var b = AIRPORT[m[2].toUpperCase()];
+    return (a && b) ? a + ' → ' + b : '';
+  }
+
+  function tripCta(kind, key, title, sub, icon, label) {
+    var a = el('a', 'gb-trip-cta gb-trip-cta--' + kind);
+    a.href = FALLBACK[key] || 'https://kr.trip.com/';
+    a.setAttribute('data-trip', key);
+    a.target = '_blank';
+    a.rel = 'noopener sponsored';
+    if (label) a.setAttribute('aria-label', label);
+
+    var ic = el('span', 'gb-trip-ico', icon);
+    ic.setAttribute('aria-hidden', 'true');
+    a.appendChild(ic);
+
+    var tx = el('span', 'gb-trip-tx');
+    tx.appendChild(el('span', 'gb-trip-t', title));
+    tx.appendChild(el('span', 'gb-trip-s', sub));
+    a.appendChild(tx);
+
+    var go = el('span', 'gb-trip-go', '→');
+    go.setAttribute('aria-hidden', 'true');
+    a.appendChild(go);
+    return a;
+  }
+
+  function buildTripCard() {
+    var card = el('section', 'gb-trip');
+    card.setAttribute('aria-labelledby', 'gb-trip-title');
+
+    var chip = el('span', 'gb-trip-chip');
+    chip.appendChild(el('i', null, '✈'));
+    chip.appendChild(document.createTextNode('TRIP.COM · 실시간 최저가 비교'));
+    card.appendChild(chip);
+
+    var t = el('h3', 'gb-trip-title', (cfg.place ? cfg.place + ' 여행' : '이 여행') + ', 예약까지 한 번에');
+    t.id = 'gb-trip-title';
+    card.appendChild(t);
+
+    card.appendChild(el('p', 'gb-trip-desc',
+      (cfg.date ? cfg.date + ' · ' : '')
+      + '이 기록에 나온 도시의 항공권과 숙소를 트립닷컴에서 바로 비교하세요.'));
+
+    var grid = el('div', 'gb-trip-grid');
+    if (!cfg.flight || !cfg.hotel) grid.className = 'gb-trip-grid gb-trip-grid--single';
+
+    if (cfg.flight) {
+      var route = flightRoute(cfg.flight);
+      grid.appendChild(tripCta(
+        'primary', cfg.flight,
+        '최저가 항공권 확인',
+        route ? route + ' · 날짜별 최저가' : '날짜별 최저가 비교',
+        '✈️', cfg.flightLabel
+      ));
+    }
+    if (cfg.hotel) {
+      grid.appendChild(tripCta(
+        cfg.flight ? 'line' : 'primary', cfg.hotel,
+        '위치 좋은 호텔 보기',
+        '지도·리뷰·가격 비교',
+        '🏨', cfg.hotelLabel
+      ));
+    }
+    card.appendChild(grid);
+
+    card.appendChild(el('p', 'gb-trip-note', '제휴 링크 · 예약이 이루어지면 이 사이트에 일부 수수료가 지급될 수 있습니다.'));
+    return card;
   }
 
   /* ---------------- 화면 뼈대 ---------------- */
@@ -255,43 +339,21 @@
   form.appendChild(note);
   wrap.appendChild(form);
 
-  /* 항공권·숙소 버튼 (기존 트립닷컴 제휴 링크 재사용) */
+  /* 항공권·숙소 예약 카드 (기존 트립닷컴 제휴 링크 재사용, data-trip 키 그대로) */
+  var tripCard = null;
   if (cfg.flight || cfg.hotel) {
-    var book = el('div', 'gb-book');
-    book.appendChild(el('p', 'gb-book-title', cfg.place ? cfg.place + ' 여행, 이어서 준비하셨나요?' : '이 여행, 이어서 준비하셨나요?'));
-    book.appendChild(el('p', 'gb-book-desc', (cfg.date ? cfg.date + ' · ' : '') + (cfg.flight
-      ? '이 기록에 나온 도시의 항공권과 숙소를 트립닷컴에서 바로 볼 수 있습니다. (제휴 링크)'
-      : '이 기록에 나온 숙소를 트립닷컴에서 바로 볼 수 있습니다. (제휴 링크)')));
-    var barr = el('div', 'gb-book-actions');
-
-    if (cfg.flight) {
-      var fa = el('a', 'gb-btn gb-btn-primary');
-      fa.href = FALLBACK[cfg.flight] || 'https://kr.trip.com/';
-      fa.setAttribute('data-trip', cfg.flight);
-      fa.target = '_blank';
-      fa.rel = 'noopener sponsored';
-      fa.appendChild(document.createTextNode('✈️ ' + cfg.flightLabel));
-      barr.appendChild(fa);
-    }
-    if (cfg.hotel) {
-      var ha = el('a', 'gb-btn gb-btn-line');
-      ha.href = FALLBACK[cfg.hotel] || 'https://kr.trip.com/';
-      ha.setAttribute('data-trip', cfg.hotel);
-      ha.target = '_blank';
-      ha.rel = 'noopener sponsored';
-      ha.appendChild(document.createTextNode('🛏️ ' + cfg.hotelLabel));
-      barr.appendChild(ha);
-    }
-    book.appendChild(barr);
-    wrap.appendChild(book);
+    tripCard = buildTripCard();
   }
 
   host.parentNode.replaceChild(wrap, host);
+  /* 방명록 카드 바깥, 바로 아래에 별도 카드로 붙입니다. */
+  if (tripCard) wrap.parentNode.insertBefore(tripCard, wrap.nextSibling);
 
   /* partner-links.js 가 이미 초기화된 경우에도 주소를 채웁니다. */
   try {
     if (window.MickeyPartner && typeof window.MickeyPartner.apply === 'function') {
       window.MickeyPartner.apply(wrap);
+      if (tripCard) window.MickeyPartner.apply(tripCard);
     }
   } catch (e) { /* 기본 href 로 동작 */ }
 

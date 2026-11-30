@@ -7,7 +7,10 @@
  * 모든 클래스는 gb- 접두사로 페이지의 다른 스타일과 부딪히지 않습니다.
  */
 
-.gb {
+/* 방명록 카드(.gb)와 여행 예약 카드(.gb-trip)가 같은 색 변수를 물려받도록
+   변수 선언만 두 카드에 함께 겁니다. (변수는 상속되므로 자식 요소는 그대로 사용) */
+.gb,
+.gb-trip {
   --gb-ink: var(--ink, #151c28);
   --gb-ink2: var(--ink2, var(--sub, #3d4a5c));
   --gb-muted: var(--muted, var(--faint, #78879a));
@@ -18,7 +21,9 @@
   --gb-accent-d: var(--coral-d, var(--wine2, #e2453a));
   --gb-tint: var(--coral-t, var(--gold-soft, #fff2ef));
   --gb-shadow: 0 12px 30px -18px rgba(21, 28, 40, .35);
+}
 
+.gb {
   margin: 30px 20px 0;
   padding: 26px 22px 24px;
   background: var(--gb-card);
@@ -33,7 +38,10 @@
 
 .gb *,
 .gb *::before,
-.gb *::after { box-sizing: border-box; }
+.gb *::after,
+.gb-trip *,
+.gb-trip *::before,
+.gb-trip *::after { box-sizing: border-box; }
 
 .gb-sr {
   position: absolute;
@@ -203,6 +211,9 @@
   color: var(--gb-ink);
 }
 
+/* 입력칸끼리도 붙지 않도록 (소감 칸 ↔ 메모 칸) */
+.gb-form > .gb-field + .gb-field { margin-top: 12px; }
+
 .gb-row {
   display: grid;
   grid-template-columns: 1fr;
@@ -271,7 +282,7 @@
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
-  margin-top: 4px;
+  margin-top: 18px;  /* 마지막 입력칸과 버튼 사이 — 답답하지 않게 */
 }
 
 .gb-submit {
@@ -300,7 +311,7 @@
   font-size: 11.5px;
   line-height: 1.5;
   color: var(--gb-muted);
-  margin: 10px 0 0;
+  margin: 18px 0 0;  /* 버튼과 아래 안내문 사이 */
 }
 
 .gb-msg {
@@ -314,60 +325,158 @@
 .gb-msg[data-state="err"] { color: #c23b2e; }
 .gb-msg:empty { display: none; }
 
-/* ---------- 항공권 · 숙소 버튼 ---------- */
-.gb-book {
-  margin-top: 20px;
-  padding: 16px;
-  border-radius: 16px;
+/* ===========================================================================
+ * 여행 예약 카드 (.gb-trip) — 방명록 카드 바깥의 독립 카드
+ * ---------------------------------------------------------------------------
+ * 방명록 흰 카드와 확실히 구분되도록 배경을 팔레트 틴트로 깔고, 위쪽에 얇은
+ * 포인트 띠를 둡니다. 항공권·호텔은 아이콘 + 제목 + 부제가 들어간 큰 카드형
+ * 버튼(2열 / 모바일 1열)으로 배치합니다. 링크는 data-trip 키 그대로입니다.
+ * ========================================================================= */
+.gb-trip {
+  position: relative;
+  margin: 28px 20px 0;            /* 방명록 카드와의 간격 28px */
+  padding: 24px 24px 20px;
   border: 1px solid var(--gb-line);
-  border: 1px solid color-mix(in srgb, var(--gb-accent) 20%, var(--gb-line));
-  background: var(--gb-tint);
-  background: linear-gradient(140deg, color-mix(in srgb, var(--gb-tint) 70%, transparent), transparent);
-}
-
-.gb-book-title {
-  margin: 0 0 3px;
-  font-size: 13px;
-  font-weight: 800;
+  border: 1px solid color-mix(in srgb, var(--gb-accent) 26%, var(--gb-line));
+  border-radius: 22px;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--gb-tint) 90%, transparent), transparent 68%),
+    linear-gradient(180deg, var(--gb-card), color-mix(in srgb, var(--gb-tint) 45%, var(--gb-card)) 100%);
+  box-shadow:
+    0 22px 46px -28px rgba(21, 28, 40, .5),
+    0 1px 0 rgba(255, 255, 255, .8) inset;
   color: var(--gb-ink);
+  font-size: 15px;
+  line-height: 1.6;
+  text-align: left;
 }
 
-.gb-book-desc {
-  margin: 0 0 11px;
-  font-size: 12px;
-  color: var(--gb-ink2);
+/* 위쪽 포인트 띠 */
+.gb-trip::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(90deg, var(--gb-accent), var(--gb-accent-d) 52%, color-mix(in srgb, var(--gb-accent) 30%, transparent));
+  opacity: .92;
 }
 
-.gb-book-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-
-.gb-btn {
+.gb-trip-chip {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 13px;
+  padding: 5px 11px 5px 9px;
+  border-radius: 999px;
+  font-size: 10px;
   font-weight: 800;
-  text-decoration: none;
-  border-radius: 11px;
-  padding: 10px 15px;
-  line-height: 1;
-  transition: transform .12s, filter .15s;
-}
-
-.gb-btn:hover { transform: translateY(-1px); }
-
-.gb-btn-primary {
+  letter-spacing: .12em;
   color: #fff;
   background: linear-gradient(135deg, var(--gb-accent), var(--gb-accent-d));
-  box-shadow: 0 10px 20px -12px var(--gb-accent-d);
+  box-shadow: 0 8px 18px -10px var(--gb-accent-d);
 }
 
-.gb-btn-line {
+.gb-trip-chip i { font-style: normal; font-size: 11px; }
+
+.gb-trip-title {
+  margin: 12px 0 6px;
+  font-size: 20px;
+  line-height: 1.3;
+  letter-spacing: -.02em;
+  font-weight: 900;
   color: var(--gb-ink);
-  background: var(--gb-card);
-  border: 1px solid var(--gb-line);
 }
 
-.gb-btn small { font-size: 10px; font-weight: 700; opacity: .8; }
+.gb-trip-desc {
+  margin: 0 0 18px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--gb-ink2);
+}
+
+.gb-trip-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.gb-trip-grid--single { grid-template-columns: 1fr; }
+
+.gb-trip-cta {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 68px;
+  padding: 13px 15px;
+  border-radius: 15px;
+  text-decoration: none;
+  transition: transform .14s, box-shadow .16s, filter .16s;
+}
+
+.gb-trip-cta--primary {
+  color: #fff;
+  background: linear-gradient(135deg, var(--gb-accent), var(--gb-accent-d));
+  box-shadow: 0 16px 30px -16px var(--gb-accent-d);
+}
+
+.gb-trip-cta--line {
+  color: var(--gb-ink);
+  background: color-mix(in srgb, var(--gb-card) 82%, #fff);
+  border: 1px solid color-mix(in srgb, var(--gb-accent) 28%, var(--gb-line));
+  box-shadow: 0 12px 24px -20px rgba(21, 28, 40, .55);
+}
+
+.gb-trip-cta:hover { transform: translateY(-2px); }
+.gb-trip-cta--primary:hover { box-shadow: 0 20px 34px -16px var(--gb-accent-d); }
+.gb-trip-cta--line:hover { background: var(--gb-card); box-shadow: 0 16px 28px -18px rgba(21, 28, 40, .45); }
+.gb-trip-cta:focus-visible { outline: 2px solid var(--gb-accent-d); outline-offset: 2px; }
+
+.gb-trip-ico {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  font-size: 17px;
+  background: color-mix(in srgb, var(--gb-card) 30%, transparent);
+}
+
+.gb-trip-cta--line .gb-trip-ico {
+  background: var(--gb-tint);
+  border: 1px solid color-mix(in srgb, var(--gb-accent) 18%, transparent);
+}
+
+.gb-trip-tx { display: flex; flex-direction: column; min-width: 0; gap: 2px; }
+
+.gb-trip-t {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  line-height: 1.35;
+}
+
+.gb-trip-s {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  opacity: .82;
+}
+
+.gb-trip-go {
+  margin-left: auto;
+  flex: 0 0 auto;
+  font-size: 15px;
+  font-weight: 800;
+  opacity: .9;
+}
+
+.gb-trip-note {
+  margin: 14px 0 0;
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: var(--gb-muted);
+}
 
 /* ---------- 모바일 ---------- */
 @media (max-width: 640px) {
@@ -380,10 +489,23 @@
   .gb-title { font-size: 19px; }
   .gb-input, .gb-textarea { font-size: 16px; } /* iOS 자동 확대 방지 */
   .gb-submit { width: 100%; }
-  .gb-actions { gap: 8px; }
-  .gb-note { font-size: 11px; }
+  .gb-actions { gap: 8px; margin-top: 16px; }
+  .gb-note { font-size: 11px; margin-top: 16px; }
+
+  .gb-trip {
+    margin: 24px 14px 0;
+    padding: 22px 16px 18px;
+    border-radius: 20px;
+  }
+  .gb-trip-title { font-size: 18px; }
+  .gb-trip-desc { font-size: 12.5px; margin-bottom: 16px; }
+  .gb-trip-grid { grid-template-columns: 1fr; gap: 9px; }
+  .gb-trip-cta { min-height: 64px; padding: 14px 15px; }
+  .gb-trip-t { font-size: 14.5px; }
+  .gb-trip-s { font-size: 11.5px; }
+  .gb-trip-go { font-size: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gb-submit, .gb-btn { transition: none; }
+  .gb-submit, .gb-trip-cta { transition: none; }
 }
