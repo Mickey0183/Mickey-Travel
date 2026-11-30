@@ -40,7 +40,9 @@
     flight: host.getAttribute('data-flight') || '',
     flightLabel: host.getAttribute('data-flight-label') || '이 여행 항공권 보기',
     hotel: host.getAttribute('data-hotel') || '',
-    hotelLabel: host.getAttribute('data-hotel-label') || '숙소 요금 보기'
+    hotelLabel: host.getAttribute('data-hotel-label') || '숙소 요금 보기',
+    hintBody: host.getAttribute('data-hint-body') || '',
+    hintMeta: host.getAttribute('data-hint-meta') || ''
   };
 
   var FALLBACK = {
@@ -300,7 +302,7 @@
   iBody.name = 'body';
   iBody.maxLength = MAX_BODY;
   iBody.rows = 3;
-  iBody.placeholder = '예: 미야지마 오전 배가 한산해서 신사 사진을 여유 있게 찍었어요. 로프웨이는 15시 전에 내려오세요.';
+  iBody.placeholder = cfg.hintBody || '예: 미야지마 오전 배가 한산해서 신사 사진을 여유 있게 찍었어요. 로프웨이는 15시 전에 내려오세요.';
   iBody.required = true;
   fBody.appendChild(iBody);
   fBody.appendChild(el('span', 'gb-hint', '0 / ' + MAX_BODY));
@@ -315,7 +317,7 @@
   iMeta.type = 'text';
   iMeta.name = 'meta';
   iMeta.maxLength = MAX_META;
-  iMeta.placeholder = '예: 2026.12 · 인천→히로시마 · 인터게이트';
+  iMeta.placeholder = cfg.hintMeta || '예: 2026.12 · 인천→히로시마 · 인터게이트';
   fMeta.appendChild(iMeta);
   form.appendChild(fMeta);
 
@@ -406,7 +408,10 @@
         state.items = data.items;
         render();
       } else if (!state.items.length) {
-        emptyEl.textContent = '방명록을 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.';
+        /* 서버의 PAGES 화이트리스트에 아직 없는 페이지(재배포 전)일 때 */
+        emptyEl.textContent = (data && data.error === '알 수 없는 페이지입니다.')
+          ? '방명록을 준비하고 있습니다. 곧 열립니다.'
+          : '방명록을 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.';
       }
     });
   }
