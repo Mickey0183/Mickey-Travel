@@ -191,6 +191,11 @@
   .tbl .num{font-variant-numeric:tabular-nums;white-space:nowrap;font-style:normal;font-family:inherit}
   .tbl.center td.num,.tbl.center th.num{text-align:right}
   @media(max-width:560px){
+    /* 두 칸짜리 표(항목 + 값)는 한 줄로 붙입니다 */
+    .tbl.simple tr{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 0;width:auto}
+    .tbl.simple td{display:block;width:auto;border:0;padding:0}
+    .tbl.simple td:first-child{font-size:13px;color:var(--ink);font-weight:600;letter-spacing:-.01em;white-space:normal}
+    .tbl.simple td.num{text-align:right;white-space:nowrap;color:var(--ink2);font-weight:700}
     .tbl,.tbl tbody,.tbl tr,.tbl td,.tbl th{display:block;width:100%}
     .tbl thead{display:none}
     .tbl tr{border-bottom:1px solid var(--line);padding:10px 0}
@@ -543,7 +548,7 @@
     <p class="note-inline">이 규칙을 모르고 첫 DPA를 늦게 잡으면, 하루에 하나밖에 못 타는 경우가 생깁니다.</p>
 
     <h3 style="margin:30px 0 4px">DPA 가격표 <span class="pill">2026년 11월 공식 안내 · 1인 1회</span></h3>
-    <table class="tbl">
+    <table class="tbl simple">
       <thead><tr><th>어트랙션</th><th class="num" style="text-align:right">가격</th></tr></thead>
       <tbody>
         <tr><td>미녀와 야수 마법 이야기</td><td class="num" style="text-align:right">2,500엔</td></tr>

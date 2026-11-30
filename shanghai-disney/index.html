@@ -192,6 +192,11 @@
   .tbl .num{font-variant-numeric:tabular-nums;white-space:nowrap;font-style:normal;font-family:inherit}
   .tbl th.num,.tbl td.num{text-align:right}
   @media(max-width:560px){
+    /* 두 칸짜리 표(항목 + 값)는 한 줄로 붙입니다 */
+    .tbl.simple tr{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 0;width:auto}
+    .tbl.simple td{display:block;width:auto;border:0;padding:0}
+    .tbl.simple td:first-child{font-size:13px;color:var(--ink);font-weight:600;letter-spacing:-.01em;white-space:normal}
+    .tbl.simple td.num{text-align:right;white-space:nowrap;color:var(--ink2);font-weight:700}
     .tbl,.tbl tbody,.tbl tr,.tbl td,.tbl th{display:block;width:100%}
     .tbl thead{display:none}
     .tbl tr{border-bottom:1px solid var(--line);padding:10px 0}
@@ -302,7 +307,7 @@
     </figure>
 
     <h3 style="margin:26px 0 4px">성 높이 비교</h3>
-    <table class="tbl">
+    <table class="tbl simple">
       <thead><tr><th>파크</th><th class="num">성 높이</th></tr></thead>
       <tbody>
         <tr><td>상하이 디즈니랜드</td><td class="num">약 60m</td></tr>
