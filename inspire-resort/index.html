@@ -180,6 +180,8 @@
     .tbl tr{border-bottom:1px solid var(--line);padding:10px 0}
     .tbl td{border:0;padding:2px 0}
     .tbl td:first-child{font-size:11px;letter-spacing:.08em;color:var(--faint);font-weight:600;white-space:normal}
+    .tbl.multi td[data-l]::before{content:attr(data-l);display:block;font-size:10px;letter-spacing:.06em;color:#a9b1b8;font-weight:600;margin-bottom:1px}
+    .tbl.multi td[data-l]{padding:3px 0 6px}
   }
 
   /* ---------- footer ---------- */
@@ -302,12 +304,12 @@
     <div class="sec-head"><span class="sec-num">02</span><h2>객실 — 세 개 타워 중 어디에 묵을까</h2></div>
     <p class="lede">1,275실이 세 개의 타워로 나뉘어 있습니다. 세계적인 인테리어 디자인 스튜디오가 타워마다 다른 콘셉트로 설계해서, 같은 45㎡ 디럭스라도 숲·태양·바다 중 어떤 색을 골랐는지에 따라 방의 표정이 달라집니다.</p>
 
-    <table class="tbl">
+    <table class="tbl multi">
       <thead><tr><th>타워</th><th>컨셉</th><th>위치·연결</th><th>객실 구성</th></tr></thead>
       <tbody>
-        <tr><td>포레스트</td><td>숲의 다양한 색채 · 포근한 안식처</td><td>호텔 본관, 로툰다·셰프스 키친과 가까움</td><td>디럭스 45–51㎡ 3타입 · 스위트 80㎡</td></tr>
-        <tr><td>선</td><td>태양의 붉은 빛 · 행운과 에너지</td><td>카지노 건물</td><td>디럭스 45㎡ 2타입 · 스위트 88·131㎡</td></tr>
-        <tr><td>오션</td><td>바다의 푸른 빛 · 모던한 기능성</td><td>연회 시설과 바로 연결</td><td>디럭스 45㎡ 2타입 · 스위트 88·131㎡</td></tr>
+        <tr><td>포레스트</td><td data-l="컨셉">숲의 다양한 색채 · 포근한 안식처</td><td data-l="위치·연결">호텔 본관, 로툰다·셰프스 키친과 가까움</td><td data-l="객실 구성">디럭스 45–51㎡ 3타입 · 스위트 80㎡</td></tr>
+        <tr><td>선</td><td data-l="컨셉">태양의 붉은 빛 · 행운과 에너지</td><td data-l="위치·연결">카지노 건물</td><td data-l="객실 구성">디럭스 45㎡ 2타입 · 스위트 88·131㎡</td></tr>
+        <tr><td>오션</td><td data-l="컨셉">바다의 푸른 빛 · 모던한 기능성</td><td data-l="위치·연결">연회 시설과 바로 연결</td><td data-l="객실 구성">디럭스 45㎡ 2타입 · 스위트 88·131㎡</td></tr>
       </tbody>
     </table>
     <p class="note-inline">아이와 함께라면 포레스트 타워의 패밀리 더블 퀸(51㎡, 벙커형 침실)이 가장 편합니다. 오로라·로툰다·셰프스 키친이 모두 포레스트 타워 쪽이라 이동도 짧습니다.</p>
@@ -330,15 +332,15 @@
     <p class="note-inline" style="text-align:center;margin-top:-4px">위 세 장은 인스파이어 공식 홈페이지가 제공한 객실 사진입니다. 이 페이지의 다른 사진은 직접 촬영한 것입니다.</p>
 
     <h3 style="margin:30px 0 2px">객실 타입 한눈에</h3>
-    <table class="tbl">
+    <table class="tbl multi">
       <thead><tr><th>객실</th><th>타워</th><th>면적</th><th>침대</th><th>메모</th></tr></thead>
       <tbody>
-        <tr><td>디럭스 킹</td><td>포레스트 · 오션</td><td class="num">45㎡</td><td>킹 1</td><td>일반·호수 전망</td></tr>
-        <tr><td>디럭스 더블 퀸</td><td>세 타워 모두</td><td class="num">45㎡</td><td>퀸 2</td><td>2인 또는 아이 동반</td></tr>
-        <tr><td>패밀리 더블 퀸</td><td>포레스트</td><td class="num">51㎡</td><td>퀸 2 + 이층침대</td><td>벙커형 침실, 4인 가족</td></tr>
-        <tr><td>포레스트 스위트 킹</td><td>포레스트</td><td class="num">80㎡</td><td>킹 1</td><td>침실·거실 분리, 다이닝 테이블</td></tr>
-        <tr><td>선·오션 스위트 킹</td><td>선 · 오션</td><td class="num">88㎡</td><td>킹 1</td><td>침실·거실 분리</td></tr>
-        <tr><td>인스파이어 스위트</td><td>선 · 오션</td><td class="num">131㎡</td><td>킹 1 / 퀸 2</td><td>타워 최고급 객실, 와인 셀러</td></tr>
+        <tr><td>디럭스 킹</td><td data-l="타워">포레스트 · 오션</td><td class="num" data-l="면적">45㎡</td><td data-l="침대">킹 1</td><td data-l="메모">일반·호수 전망</td></tr>
+        <tr><td>디럭스 더블 퀸</td><td data-l="타워">세 타워 모두</td><td class="num" data-l="면적">45㎡</td><td data-l="침대">퀸 2</td><td data-l="메모">2인 또는 아이 동반</td></tr>
+        <tr><td>패밀리 더블 퀸</td><td data-l="타워">포레스트</td><td class="num" data-l="면적">51㎡</td><td data-l="침대">퀸 2 + 이층침대</td><td data-l="메모">벙커형 침실, 4인 가족</td></tr>
+        <tr><td>포레스트 스위트 킹</td><td data-l="타워">포레스트</td><td class="num" data-l="면적">80㎡</td><td data-l="침대">킹 1</td><td data-l="메모">침실·거실 분리, 다이닝 테이블</td></tr>
+        <tr><td>선·오션 스위트 킹</td><td data-l="타워">선 · 오션</td><td class="num" data-l="면적">88㎡</td><td data-l="침대">킹 1</td><td data-l="메모">침실·거실 분리</td></tr>
+        <tr><td>인스파이어 스위트</td><td data-l="타워">선 · 오션</td><td class="num" data-l="면적">131㎡</td><td data-l="침대">킹 1 / 퀸 2</td><td data-l="메모">타워 최고급 객실, 와인 셀러</td></tr>
       </tbody>
     </table>
 
@@ -472,11 +474,11 @@
     </div>
 
     <h3 style="margin:30px 0 2px">이용 요금표</h3>
-    <table class="tbl">
+    <table class="tbl multi">
       <thead><tr><th>시즌</th><th>기간</th><th>주중 (월–금)</th><th>주말 (토–일)</th></tr></thead>
       <tbody>
-        <tr><td>정규 시즌</td><td>그 외 전 기간</td><td class="num">33,000원</td><td class="num">44,000원</td></tr>
-        <tr><td>피크 시즌</td><td>5.1–5.5 · 7.17–8.17 · 9.24–9.27 · <b>12.24–1.3</b></td><td class="num">55,000원</td><td class="num">55,000원</td></tr>
+        <tr><td>정규 시즌</td><td data-l="기간">그 외 전 기간</td><td class="num" data-l="주중 (월–금)">33,000원</td><td class="num" data-l="주말 (토–일)">44,000원</td></tr>
+        <tr><td>피크 시즌</td><td data-l="기간">5.1–5.5 · 7.17–8.17 · 9.24–9.27 · <b>12.24–1.3</b></td><td class="num" data-l="주중 (월–금)">55,000원</td><td class="num" data-l="주말 (토–일)">55,000원</td></tr>
       </tbody>
     </table>
     <p class="note-inline">입장권 1인 기준 · 6시간 이용 · 기준 초과 시 1시간당 10,000원. 12월 24일~1월 3일은 연말 피크 시즌이라 주중·주말 모두 55,000원입니다.</p>
@@ -511,15 +513,15 @@
     <div class="sec-head"><span class="sec-num">07</span><h2>다이닝 — 뷔페부터 스테이크까지</h2></div>
     <p class="lede">리조트 안에서 해결할 수 있는 식사가 생각보다 넓습니다. 로툰다 2층 뷔페, 1층 시그니처 레스토랑, 로비 라운지, 몰 1층 푸드코트까지 — 하루 세 끼를 밖으로 나가지 않고도 다르게 먹을 수 있습니다.</p>
 
-    <table class="tbl">
+    <table class="tbl multi">
       <thead><tr><th>이름</th><th>위치 · 성격</th><th>운영 시간</th><th>메모</th></tr></thead>
       <tbody>
-        <tr><td>셰프스 키친</td><td>로툰다 2층 · 인터내셔널 뷔페</td><td>조식 1부 06:30–08:30 · 2부 09:00–10:30(주말 11:00)<br>석식 18:00–21:00</td><td>라이브 스테이션 6개. 조식 70,000·85,000원, 석식 180,000원(성인)</td></tr>
-        <tr><td>마이클 조던 스테이크 하우스</td><td>1층 · 모던 스테이크</td><td>일–목 17:00–22:00 · 금–토 17:00–23:00<br>주말 중식 11:00–14:30</td><td>프라임 비프 · 와인 페어링</td></tr>
-        <tr><td>브라세리 1783</td><td>1층 · 프렌치 비스트로 &amp; 베이커리</td><td>평일 08:00–21:00 · 주말 08:00–22:00</td><td>저녁 라이브 뮤직, 베이커리는 따로</td></tr>
-        <tr><td>가든 팜 카페</td><td>1층 · 팜투테이블 양식</td><td>11:00–21:00 (평일 브레이크 15:00–17:00)</td><td>샐러드 바 · 아이 메뉴 있음</td></tr>
-        <tr><td>호라이즌 라운지</td><td>메인 로비 1층 · 로비 라운지</td><td>07:00–22:00</td><td>하프 연주(금–일) · 커피 리필</td></tr>
-        <tr><td>오아시스 고메 빌리지</td><td>인스파이어 몰 1층 · 푸드코트</td><td>11:00–20:00 (주말 21:00, 매장별 상이)</td><td>톤톤야 · 서울동 · 콘타이 등</td></tr>
+        <tr><td>셰프스 키친</td><td data-l="위치 · 성격">로툰다 2층 · 인터내셔널 뷔페</td><td data-l="운영 시간">조식 1부 06:30–08:30 · 2부 09:00–10:30(주말 11:00)<br>석식 18:00–21:00</td><td data-l="메모">라이브 스테이션 6개. 조식 70,000·85,000원, 석식 180,000원(성인)</td></tr>
+        <tr><td>마이클 조던 스테이크 하우스</td><td data-l="위치 · 성격">1층 · 모던 스테이크</td><td data-l="운영 시간">일–목 17:00–22:00 · 금–토 17:00–23:00<br>주말 중식 11:00–14:30</td><td data-l="메모">프라임 비프 · 와인 페어링</td></tr>
+        <tr><td>브라세리 1783</td><td data-l="위치 · 성격">1층 · 프렌치 비스트로 &amp; 베이커리</td><td data-l="운영 시간">평일 08:00–21:00 · 주말 08:00–22:00</td><td data-l="메모">저녁 라이브 뮤직, 베이커리는 따로</td></tr>
+        <tr><td>가든 팜 카페</td><td data-l="위치 · 성격">1층 · 팜투테이블 양식</td><td data-l="운영 시간">11:00–21:00 (평일 브레이크 15:00–17:00)</td><td data-l="메모">샐러드 바 · 아이 메뉴 있음</td></tr>
+        <tr><td>호라이즌 라운지</td><td data-l="위치 · 성격">메인 로비 1층 · 로비 라운지</td><td data-l="운영 시간">07:00–22:00</td><td data-l="메모">하프 연주(금–일) · 커피 리필</td></tr>
+        <tr><td>오아시스 고메 빌리지</td><td data-l="위치 · 성격">인스파이어 몰 1층 · 푸드코트</td><td data-l="운영 시간">11:00–20:00 (주말 21:00, 매장별 상이)</td><td data-l="메모">톤톤야 · 서울동 · 콘타이 등</td></tr>
       </tbody>
     </table>
     <p class="note-inline">2026년 12월 공식 홈페이지 기준입니다. 시즌 메뉴와 예약 조건이 달라지므로 방문 전에 확인하세요.</p>
@@ -549,14 +551,14 @@
     <div class="sec-head"><span class="sec-num">08</span><h2>시설과 인스파이어 몰 — 숙소 밖 하루</h2></div>
     <p class="lede">쇼 시간 사이가 비거나 비가 와도, 리조트 안에서 시간을 채울 곳은 넉넉합니다. 수영장·스파·야외 공원·쇼핑몰이 실내 동선으로 이어져 있어 하루 종일 우산 없이 움직일 수 있습니다.</p>
 
-    <table class="tbl">
+    <table class="tbl multi">
       <thead><tr><th>시설</th><th>위치</th><th>시간 · 이용</th><th>메모</th></tr></thead>
       <tbody>
-        <tr><td>웰니스 클럽 수영장</td><td>포레스트·선 타워 3층</td><td>07:00–21:00 (입장 마감 20:30)</td><td><b>13세 이상</b> 입장 · 12세 이하 이용 제한 · 투숙객 전용</td></tr>
-        <tr><td>피트니스 센터</td><td>웰니스 클럽</td><td>투숙객 이용</td><td>16세 이상 · 운동복과 실내화 필요</td></tr>
-        <tr><td>V SPA</td><td>호텔 내</td><td>예약제</td><td>트리트먼트 유료</td></tr>
-        <tr><td>디스커버리 파크</td><td>리조트 서편 야외</td><td>상시 개방</td><td>3만 명 규모 잔디광장 · 반려견 동반 가능</td></tr>
-        <tr><td>인스파이어 몰</td><td>1층 중심</td><td>매장별 상이</td><td>쇼핑 · 카페 · 게임센터 · 아트 오브제</td></tr>
+        <tr><td>웰니스 클럽 수영장</td><td data-l="위치">포레스트·선 타워 3층</td><td data-l="시간 · 이용">07:00–21:00 (입장 마감 20:30)</td><td data-l="메모"><b>13세 이상</b> 입장 · 12세 이하 이용 제한 · 투숙객 전용</td></tr>
+        <tr><td>피트니스 센터</td><td data-l="위치">웰니스 클럽</td><td data-l="시간 · 이용">투숙객 이용</td><td data-l="메모">16세 이상 · 운동복과 실내화 필요</td></tr>
+        <tr><td>V SPA</td><td data-l="위치">호텔 내</td><td data-l="시간 · 이용">예약제</td><td data-l="메모">트리트먼트 유료</td></tr>
+        <tr><td>디스커버리 파크</td><td data-l="위치">리조트 서편 야외</td><td data-l="시간 · 이용">상시 개방</td><td data-l="메모">3만 명 규모 잔디광장 · 반려견 동반 가능</td></tr>
+        <tr><td>인스파이어 몰</td><td data-l="위치">1층 중심</td><td data-l="시간 · 이용">매장별 상이</td><td data-l="메모">쇼핑 · 카페 · 게임센터 · 아트 오브제</td></tr>
       </tbody>
     </table>
 
