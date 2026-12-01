@@ -360,6 +360,13 @@
           raw: true
         },
 
+        /* 서울 장충동 (앰배서더 서울 풀만) — 대한민국 호텔 단축 링크 재사용 */
+        'tripcom-ambassador-pullman-hotel': {
+          label: '앰배서더 서울 풀만 (대한민국 호텔 단축 링크)',
+          url: 'https://www.trip.com/t/ZzUxGTB3NX2',
+          raw: true
+        },
+
         /* 도쿄 디즈니랜드 — 신주쿠 게이오 플라자 호텔 (블로그 원문 링크) */
         'tripcom-hotel-keio-plaza': {
           label: '게이오 플라자 호텔 도쿄 (트립닷컴 단축 링크)',

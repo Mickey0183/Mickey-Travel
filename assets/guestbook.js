@@ -53,6 +53,7 @@
     'tripcom-tokyo-hotel': 'https://www.trip.com/t/HHIBmS93NX2',
     'tripcom-sapporo-hotel': 'https://www.trip.com/t/AObVkk83NX2',
     'tripcom-lescape-hotel': 'https://www.trip.com/t/ZzUxGTB3NX2',
+    'tripcom-ambassador-pullman-hotel': 'https://www.trip.com/t/ZzUxGTB3NX2',
     'tripcom-inspire-hotel': 'https://www.trip.com/t/ZzUxGTB3NX2',
     'tripcom-hotel-keio-plaza': 'https://www.trip.com/t/d5MnqPi2zW2',
     'tripcom-shanghai-novotel': 'https://www.trip.com/t/F0unfoS7GX2',

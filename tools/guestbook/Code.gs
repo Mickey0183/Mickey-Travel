@@ -36,6 +36,7 @@ var PAGES = {
   'sapporo-2026': true,
   'lescape-hocance': true,
   'inspire-resort': true,
+  'ambassador-pullman': true,
   'tokyo-disney': true,
   'shanghai-disney': true
 };
