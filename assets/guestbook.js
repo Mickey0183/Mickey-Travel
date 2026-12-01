@@ -46,6 +46,7 @@
   };
 
   var FALLBACK = {
+    'tripcom-flights': 'https://www.trip.com/t/5RAP2z63NX2',
     'tripcom-flights-icn-hij': 'https://www.trip.com/t/aT7CTl43NX2',
     'tripcom-flights-icn-nrt': 'https://www.trip.com/t/TtYC0U53NX2',
     'tripcom-flights-icn-cts': 'https://www.trip.com/t/e6gGUJ63NX2',
