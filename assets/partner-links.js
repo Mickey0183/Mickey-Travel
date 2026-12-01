@@ -367,6 +367,13 @@
           raw: true
         },
 
+        /* 인천 영종도 (파라다이스시티) — 전용 단축 링크가 오면 url 한 줄만 교체 */
+        'tripcom-paradise-hotel': {
+          label: '파라다이스시티 (대한민국 호텔 단축 링크)',
+          url: 'https://www.trip.com/t/ZzUxGTB3NX2',
+          raw: true
+        },
+
         /* 도쿄 디즈니랜드 — 신주쿠 게이오 플라자 호텔 (블로그 원문 링크) */
         'tripcom-hotel-keio-plaza': {
           label: '게이오 플라자 호텔 도쿄 (트립닷컴 단축 링크)',

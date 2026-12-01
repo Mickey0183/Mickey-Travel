@@ -37,6 +37,7 @@ var PAGES = {
   'lescape-hocance': true,
   'inspire-resort': true,
   'ambassador-pullman': true,
+  'paradise-city': true,
   'tokyo-disney': true,
   'shanghai-disney': true
 };
