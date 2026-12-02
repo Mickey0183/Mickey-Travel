@@ -3,7 +3,7 @@
  * ---------------------------------------------------------------------------
  * 이 파일 하나만 고치면 대문(index.html)과 여행 가이드 일곱 편
  * (hiroshima-2026 · tokyo-2026 · sapporo-2026 · lescape-hocance · inspire-resort
- *  · tokyo-disney · shanghai-disney)의 예약 버튼 주소가 한꺼번에 바뀝니다.
+ *  · tokyo-disney · shanghai-disney · niagara-falls)의 예약 버튼 주소가 한꺼번에 바뀝니다.
  * HTML 은 건드릴 필요가 없습니다.
  *
  * ── 세 가지 버튼 ───────────────────────────────────────────────────────────
@@ -98,6 +98,20 @@
 
     /* ② 버튼별 목적지 (마이리얼트립) */
     targets: {
+      /* 나이아가라 — 2026년 8월 실제로 이용한 타미스 1박 2일 상품 */
+      'niagara-1n2d': {
+        label: '타미스 나이아가라 1박 2일 (마이리얼트립 3509784 · 스카이론 런치·폭포뷰 호텔)',
+        url: 'https://myrealt.rip/1A7rL6c',
+        raw: true
+      },
+      'niagara-hotel': {
+        label: '나이아가라 폭포 숙소 (마이리얼트립 해외 숙소 검색)',
+        url: 'https://accommodation.myrealtrip.com/union/products'
+          + '?keyword=' + encodeURIComponent('나이아가라 폭포')
+          + '&isDomestic=false&mrtKeyName=Niagara-Falls',
+        raw: true
+      },
+
       /* 디즈니 — 블로그 원문에 걸린 실제 파트너 링크 */
       'shanghai-disney-ticket': {
         label: '상하이 디즈니랜드 입장권 (마이리얼트립 체험 4454757)',

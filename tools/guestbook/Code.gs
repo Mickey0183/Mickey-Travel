@@ -39,7 +39,8 @@ var PAGES = {
   'ambassador-pullman': true,
   'paradise-city': true,
   'tokyo-disney': true,
-  'shanghai-disney': true
+  'shanghai-disney': true,
+  'niagara-falls': true
 };
 
 /* ========================================================================== */
