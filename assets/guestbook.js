@@ -57,6 +57,7 @@
     'tripcom-ambassador-pullman-hotel': 'https://www.trip.com/t/ZzUxGTB3NX2',
     'tripcom-inspire-hotel': 'https://www.trip.com/t/ZzUxGTB3NX2',
     'tripcom-paradise-hotel': 'https://www.trip.com/t/ZzUxGTB3NX2',
+    'niagara-hotel': 'https://accommodation.myrealtrip.com/union/products?keyword=%EB%82%98%EC%9D%B4%EC%95%84%EA%B0%80%EB%9D%BC%20%ED%8F%AD%ED%8F%AC&isDomestic=false&mrtKeyName=Niagara-Falls',
     'tripcom-hotel-keio-plaza': 'https://www.trip.com/t/d5MnqPi2zW2',
     'tripcom-shanghai-novotel': 'https://www.trip.com/t/F0unfoS7GX2',
     'tripcom-flights-icn-pvg': 'https://www.trip.com/t/5RAP2z63NX2'
@@ -69,7 +70,7 @@
     ICN: '인천', GMP: '김포', PUS: '부산',
     HIJ: '히로시마', NRT: '도쿄/나리타', HND: '도쿄/하네다',
     CTS: '삿포로/신치토세', KIX: '오사카', FUK: '후쿠오카',
-    PVG: '상하이/푸둥'
+    PVG: '상하이/푸둥', JFK: '뉴욕/JFK', EWR: '뉴욕/뉴저지'
   };
 
   /* ---------------- 작은 도움 함수 ---------------- */
