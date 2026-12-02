@@ -474,20 +474,21 @@
 
   /* 마이리얼트립 제휴 캐러셀 */
   .mrt-band{padding:clamp(46px,6.5vw,78px) 0;border-top:1px solid var(--line)}
-  .mrt-band .mrt-head{display:flex;align-items:flex-end;justify-content:space-between;gap:clamp(16px,3vw,40px);flex-wrap:wrap}
+  .mrt-band .mrt-head{max-width:46em}
   .mrt-band .mrt-kicker{font-size:11px;letter-spacing:.18em;color:var(--accent);font-weight:600;margin:0 0 8px;text-transform:uppercase}
   .mrt-band h2{font-family:var(--serif-ko);font-size:clamp(22px,2.6vw,30px);font-weight:400;letter-spacing:-.03em;line-height:1.38;color:var(--ink)}
   .mrt-band .mrt-lead{margin:10px 0 0;color:var(--ink-2);font-size:13.5px;line-height:1.9;max-width:46em}
+  .mrt-band .mrt-foot{display:flex;align-items:baseline;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;max-width:680px;margin:12px auto 0}
   .mrt-band .mrt-more{flex:0 0 auto;font-size:11.5px;letter-spacing:.02em;color:var(--accent);border-bottom:1px solid rgba(164,69,43,.3);padding-bottom:1px;white-space:nowrap}
   .mrt-band .mrt-more:hover{border-color:var(--accent)}
   .mrt-frame{max-width:680px;width:100%;margin:clamp(20px,3vw,28px) auto 0;border-radius:8px;overflow:hidden;background:#fff;line-height:0}
   .mrt-frame iframe{display:block;max-width:100%}
-  .mrt-band .mrt-notice{margin:12px auto 0;max-width:680px;font-size:11px;line-height:1.7;color:var(--muted);text-align:left}
+  .mrt-band .mrt-notice{margin:0;max-width:34em;font-size:11px;line-height:1.7;color:var(--muted);text-align:left}
   @media (max-width:640px){
     .mrt-band .shell{padding-left:20px;padding-right:20px}
-    .mrt-band .mrt-head{align-items:flex-start}
-    .mrt-band .mrt-notice{max-width:none}
+    .mrt-band .mrt-foot{align-items:flex-start}
   }
+  @media print{.mrt-band{display:none!important}}
   @media (max-width:640px){
     .hub-grid{grid-template-columns:1fr 1fr;gap:8px}
     .hub-card{padding:15px 13px 13px}
@@ -1088,12 +1089,9 @@
   <section class="mrt-band" aria-labelledby="mrt-band-title">
     <div class="shell">
       <div class="mrt-head">
-        <div>
-          <p class="mrt-kicker">Travel Partner · 마이리얼트립</p>
-          <h2 id="mrt-band-title">여행지에서 바로 쓰는 티켓과 투어</h2>
-          <p class="mrt-lead">입장권·교통 패스·현지 투어를 마이리얼트립에서 한 번에 살펴보세요. 여행 전에 미리 사 두면 현장에서 줄 서는 시간을 아낄 수 있습니다.</p>
-        </div>
-        <a class="mrt-more" href="https://www.myrealtrip.com/" data-mrt="mrt-banner-home">마이리얼트립 둘러보기 ↗</a>
+        <p class="mrt-kicker">Travel Partner · 마이리얼트립</p>
+        <h2 id="mrt-band-title">여행지에서 바로 쓰는 티켓과 투어</h2>
+        <p class="mrt-lead">입장권·교통 패스·현지 투어부터 숙소까지, 마이리얼트립에서 한 번에 살펴보세요. 여행 전에 미리 사 두면 현장에서 줄 서는 시간을 아낄 수 있습니다.</p>
       </div>
       <div class="mrt-frame">
         <script src="https://ads-partners.myrealtrip.com/g.js"></script>
@@ -1101,7 +1099,10 @@
           new MrtPartners.G({ id: 397, trackingCode: "MRTW-2f364f1027e946ceba1f70f213b1d17f", template: "carousel", width: 680, height: 200, bordered: true });
         </script>
       </div>
-      <p class="mrt-notice">제휴 광고 · 배너를 통해 예약하면 사이트 운영에 일정 수수료가 더해집니다. 상품·가격·예약 조건은 마이리얼트립에서 확인해 주세요.</p>
+      <div class="mrt-foot">
+        <p class="mrt-notice">제휴 광고 · 배너를 통해 예약하면 사이트 운영에 일정 수수료가 더해집니다. 상품·가격·예약 조건은 마이리얼트립에서 확인해 주세요.</p>
+        <a class="mrt-more" href="https://www.myrealtrip.com/" data-mrt="mrt-home">마이리얼트립 둘러보기 ↗</a>
+      </div>
     </div>
   </section>
 </main>
