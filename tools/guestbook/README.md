@@ -1,6 +1,6 @@
 # 방명록 운영 안내 (Mickey-Travel)
 
-여행 기록 페이지(히로시마·도쿄·삿포로·레스케이프·앰배서더 풀만·인스파이어·파라다이스시티·도쿄 디즈니랜드·상하이 디즈니랜드) 아래에 붙는 방명록입니다.
+여행 기록 페이지(나이아가라폭포·히로시마·도쿄·삿포로·레스케이프·앰배서더 풀만·인스파이어·파라다이스시티·도쿄 디즈니랜드·상하이 디즈니랜드) 아래에 붙는 방명록입니다.
 방문자는 로그인 없이 **닉네임 + 한 줄 소감(+ 한 줄 메모)** 을 남기고, 글은 미키 님의
 구글 스프레드시트에 쌓입니다. 사이트가 시트를 직접 읽고 쓰는 게 아니라
 `Code.gs`(Apps Script 웹앱)가 시트와 사이트 사이를 이어 줍니다. 서버·비용은 없습니다.
@@ -13,7 +13,7 @@
 | `assets/guestbook.css` | 방명록 모양 (페이지 색 변수를 물려받아 네 페이지 톤에 맞춤) |
 | `tools/guestbook/Code.gs` | Apps Script 웹앱 원본 — 시트 읽기·검증·저장 담당 |
 | `tools/guestbook/preview.html` | 배포 전 휴대폰 폭(390px) 미리보기 도구 |
-| `hiroshima-2026/index.html` 외 7곳 | `<div id="guestbook" data-page="…">` 한 줄 + 스크립트 한 줄 |
+| `hiroshima-2026/index.html` 외 9곳 | `<div id="guestbook" data-page="…">` 한 줄 + 스크립트 한 줄 |
 
 ## 연결된 것
 
@@ -29,7 +29,7 @@
 | 열 | 이름 | 설명 |
 | --- | --- | --- |
 | A | 접수번호 | 자동 생성 |
-| B | 페이지 | `hiroshima-2026` · `tokyo-2026` · `sapporo-2026` · `lescape-hocance` · `ambassador-pullman` · `inspire-resort` · `paradise-city` · `tokyo-disney` · `shanghai-disney` |
+| B | 페이지 | `niagara-falls` · `hiroshima-2026` · `tokyo-2026` · `sapporo-2026` · `lescape-hocance` · `ambassador-pullman` · `inspire-resort` · `paradise-city` · `tokyo-disney` · `shanghai-disney` |
 | C | 닉네임 | 방문자가 적은 이름 (최대 20자) |
 | D | 한 줄 소감 | 최대 200자 |
 | E | 메모 | 다녀온 시기·항공편 등 (선택, 최대 60자) |
@@ -55,6 +55,10 @@
 
 ## 웹앱을 다시 배포해야 할 때
 
+> **2026-12-02 배포 완료 (버전 6).** `PAGES` 10개(나이아가라폭포·히로시마·도쿄·삿포로·레스케이프·앰배서더 풀만·인스파이어·파라다이스시티·도쿄 디즈니·상하이 디즈니)로 새 버전을 배포했습니다.
+> `?action=ping` 이 10개 페이지를 모두 돌려주고, 나이아가라폭포(`/niagara-falls/`) 목록 조회(`{"ok":true,"items":[],"total":0}`)와 라이브 페이지 방명록 로딩이 정상입니다.
+> 웹앱 주소(`/exec`)와 배포 ID `AKfycbxGZOfa19j…Hqg` 는 그대로입니다.
+>
 > **2026-12-02 배포 완료 (버전 5).** `PAGES` 9개(히로시마·도쿄·삿포로·레스케이프·앰배서더 풀만·인스파이어·파라다이스시티·도쿄 디즈니·상하이 디즈니)로 새 버전을 배포했습니다.
 > `?action=ping` 이 9개 페이지를 모두 돌려주고, 파라다이스시티(`/paradise-city/`) 목록 조회(`{"ok":true,"items":[],"total":0}`)와 라이브 페이지 방명록 로딩이 정상입니다.
 > 웹앱 주소(`/exec`)는 그대로이고, 배포 ID `AKfycbxGZOfa19j…Hqg` 도 바뀌지 않았습니다.
