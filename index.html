@@ -158,21 +158,79 @@
   .btn.partner:hover{background:var(--accent);border-color:var(--accent);color:#fff}
   .btn .dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex:0 0 auto}
 
+  /* cover story — Christmas slider */
   .cover{position:relative}
   .cover-frame{
-    position:relative;border:1px solid var(--line-2);background:#e9e2d6;
-    box-shadow:0 34px 70px -46px rgba(23,19,15,.6);overflow:hidden
+    position:relative;border:1px solid var(--line-2);background:#14110e;
+    box-shadow:0 34px 70px -46px rgba(23,19,15,.6);overflow:hidden;
+    aspect-ratio:4/3.05;isolation:isolate;touch-action:pan-y;
+    -webkit-user-select:none;user-select:none
   }
   .cover-frame::after{
-    content:"";position:absolute;inset:0;pointer-events:none;
-    background:linear-gradient(180deg,rgba(20,17,14,0) 52%,rgba(20,17,14,.34) 100%)
+    content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+    background:linear-gradient(180deg,rgba(20,17,14,.26) 0%,rgba(20,17,14,0) 24%,rgba(20,17,14,0) 50%,rgba(20,17,14,.46) 100%)
   }
-  .cover-frame img{width:100%;height:auto;aspect-ratio:4/3.05;object-fit:cover;transition:transform 1.4s var(--ease)}
-  .cover:hover .cover-frame img{transform:scale(1.035)}
+  .cover-slides{position:absolute;inset:0;z-index:0}
+  .cover-slide{
+    position:absolute;inset:0;margin:0;overflow:hidden;
+    opacity:0;transition:opacity 1s var(--ease)
+  }
+  .cover-slide.is-active{opacity:1}
+  .cover-slide img{
+    width:100%;height:100%;object-fit:cover;display:block;
+    transform-origin:50% 44%;transform:scale(1.001);
+    -webkit-user-drag:none;pointer-events:none
+  }
+  .cover-slide.is-active img{animation:coverKen 6.2s cubic-bezier(.22,.61,.36,1) forwards}
+  @keyframes coverKen{
+    from{transform:scale(1.001)}
+    to{transform:scale(1.055)}
+  }
+  .cover-snow{
+    position:absolute;inset:0;z-index:3;display:block;
+    width:100%;height:100%;pointer-events:none
+  }
   .cover-frame .tag{
-    position:absolute;left:16px;top:16px;z-index:2;background:rgba(246,242,234,.94);
+    position:absolute;left:16px;top:16px;z-index:5;background:rgba(246,242,234,.94);
     font-size:9.5px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;
     padding:7px 12px;color:var(--ink)
+  }
+  .cover-nav{
+    position:absolute;top:50%;z-index:6;transform:translateY(-50%);
+    width:40px;height:40px;display:grid;place-items:center;padding:0 0 3px;
+    border-radius:50%;border:1px solid rgba(247,239,226,.26);
+    background:rgba(20,17,14,.34);color:rgba(247,239,226,.92);
+    -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
+    font-family:var(--serif);font-size:23px;line-height:1;cursor:pointer;
+    opacity:.5;
+    transition:opacity .4s var(--ease),background .3s var(--ease),border-color .3s var(--ease),color .3s var(--ease)
+  }
+  .cover:hover .cover-nav,.cover-frame:focus-within .cover-nav{opacity:1}
+  .cover-nav:hover{background:rgba(20,17,14,.66);border-color:rgba(227,184,120,.65);color:#fff}
+  .cover-nav.prev{left:14px}
+  .cover-nav.next{right:14px}
+  @media (hover:none){
+    .cover-nav{opacity:.72;width:36px;height:36px;font-size:21px}
+    .cover-nav.prev{left:10px}
+    .cover-nav.next{right:10px}
+  }
+  .cover-dots{
+    position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:6;
+    display:flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;
+    background:rgba(20,17,14,.3);border:1px solid rgba(247,239,226,.14);
+    -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)
+  }
+  .cover-dot{
+    width:16px;height:3px;padding:0;border:0;border-radius:999px;cursor:pointer;
+    background:rgba(247,239,226,.34);
+    transition:width .45s var(--ease),background .45s var(--ease)
+  }
+  .cover-dot:hover{background:rgba(247,239,226,.6)}
+  .cover-dot.is-active{width:30px;background:#e6bd82}
+  @media (max-width:900px){
+    .cover-dots{bottom:12px;padding:7px 11px;gap:6px}
+    .cover-dot{width:12px;height:2.5px}
+    .cover-dot.is-active{width:24px}
   }
   .cover-cap{
     display:flex;justify-content:space-between;align-items:flex-start;gap:16px;
@@ -180,6 +238,14 @@
   }
   .cover-cap .place{font-family:var(--serif-ko);font-style:normal;font-size:14.5px;color:var(--ink-2);letter-spacing:-.01em}
   .cover-cap .num{font-family:var(--serif);font-size:12.5px;letter-spacing:.16em;white-space:nowrap;padding-top:3px}
+  .cover-cap .place,.cover-cap .num{transition:opacity .42s var(--ease),transform .42s var(--ease)}
+  .cover-cap.is-swapping .place,.cover-cap.is-swapping .num{opacity:0;transform:translateY(7px)}
+  @media (prefers-reduced-motion:reduce){
+    .cover-slide{transition:none}
+    .cover-slide.is-active img{animation:none;transform:none}
+    .cover-cap .place,.cover-cap .num{transition:none}
+    .cover-cap.is-swapping .place,.cover-cap.is-swapping .num{opacity:1;transform:none}
+  }
 
   /* meta strip */
   .hero-meta{
@@ -196,7 +262,7 @@
   @media (max-width:900px){
     .hero .shell{grid-template-columns:1fr;gap:38px;padding-top:44px;padding-bottom:56px}
     .cover{order:-1}
-    .cover-frame img{aspect-ratio:16/11}
+    .cover-frame{aspect-ratio:16/11}
     .hero h1{margin-top:20px}
     .hero-actions{gap:10px}
     .btn{flex:1 1 auto;min-width:150px;padding:13px 18px;font-size:13px}
@@ -597,13 +663,35 @@
     </div>
 
     <figure class="cover">
-      <div class="cover-frame">
+      <div class="cover-frame" data-cover-slider>
         <span class="tag">Cover Story</span>
-        <img src="assets/hero-christmas-tree.jpg" alt="눈 내리는 광장 한가운데 선 금빛 크리스마스 트리" width="1600" height="900" fetchpriority="high">
+        <div class="cover-slides">
+          <figure class="cover-slide is-active" data-place="겨울 여행의 자리" data-num="Christmas 2026 · 01 / 04">
+            <img src="assets/hero-christmas-tree.jpg" alt="눈 내리는 유럽 광장 한가운데 선 금빛 크리스마스 트리" width="1600" height="900" fetchpriority="high" decoding="async">
+          </figure>
+          <figure class="cover-slide" data-place="빛으로 채운 겨울 밤" data-num="Christmas 2026 · 02 / 04">
+            <img src="assets/hero-christmas-street.jpg" alt="황금빛 일루미네이션이 이어진 겨울 밤 가로수길" width="1600" height="900" fetchpriority="low" decoding="async">
+          </figure>
+          <figure class="cover-slide" data-place="눈 내리는 마켓의 밤" data-num="Christmas 2026 · 03 / 04">
+            <img src="assets/hero-christmas-market.jpg" alt="눈이 소복이 내린 겨울 광장의 크리스마스 마켓과 따뜻한 전구 불빛" width="1600" height="900" fetchpriority="low" decoding="async">
+          </figure>
+          <figure class="cover-slide" data-place="머무는 겨울의 온기" data-num="Christmas 2026 · 04 / 04">
+            <img src="assets/hero-christmas-lounge.jpg" alt="통창 밖으로 눈이 내리는 럭셔리 호캉스 라운지" width="1600" height="900" fetchpriority="low" decoding="async">
+          </figure>
+        </div>
+        <canvas class="cover-snow" aria-hidden="true"></canvas>
+        <button class="cover-nav prev" type="button" aria-label="이전 장면">‹</button>
+        <button class="cover-nav next" type="button" aria-label="다음 장면">›</button>
+        <div class="cover-dots" role="group" aria-label="커버 장면 선택">
+          <button class="cover-dot is-active" type="button" aria-current="true" aria-label="1번 장면 · 겨울 여행의 자리"></button>
+          <button class="cover-dot" type="button" aria-current="false" aria-label="2번 장면 · 빛으로 채운 겨울 밤"></button>
+          <button class="cover-dot" type="button" aria-current="false" aria-label="3번 장면 · 눈 내리는 마켓의 밤"></button>
+          <button class="cover-dot" type="button" aria-current="false" aria-label="4번 장면 · 머무는 겨울의 온기"></button>
+        </div>
       </div>
       <figcaption class="cover-cap">
         <span class="place">겨울 여행의 자리</span>
-        <span class="num">Christmas 2026</span>
+        <span class="num">Christmas 2026 · 01 / 04</span>
       </figcaption>
     </figure>
   </div>
@@ -1195,6 +1283,7 @@
 </footer>
 
 <script src="assets/partner-links.js"></script>
+<script src="assets/cover-slider.js"></script>
 <script>
   (function () {
     var items = document.querySelectorAll('[data-reveal]');
