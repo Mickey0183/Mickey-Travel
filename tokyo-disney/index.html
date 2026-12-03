@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Serif+KR:wght@300;400;500;600;700&display=swap">
 <link rel="stylesheet" href="../assets/booking-cta.css">
 <link rel="stylesheet" href="../assets/guestbook.css">
+<link rel="stylesheet" href="../assets/share.css">
 <style>
   :root{
     --paper:#fbf9f3; --paper2:#ffffff; --ink:#171a24; --ink2:#3d4553; --sub:#5f6875; --faint:#8b94a0;
@@ -254,7 +255,10 @@
 
 <div class="homebar">
   <a class="home" href="../"><span class="ar">←</span> 미키 여행노트</a>
-  <a class="pdf" href="#" onclick="window.print();return false;">PDF 저장 ↓</a>
+  <div class="mt-share-topwrap">
+    <button class="mt-share-topbtn" type="button" data-mt-share-page data-share-url="https://mickey0183.github.io/Mickey-Travel/tokyo-disney/" aria-label="이 페이지 공유하기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5.5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="18.5" r="2.6"/><path d="M8.4 10.7 15.6 6.8M8.4 13.3l7.2 3.9"/></svg><span>공유</span></button>
+    <a class="pdf" href="#" onclick="window.print();return false;">PDF 저장 ↓</a>
+  </div>
 </div>
 
 <header class="hero">
@@ -844,6 +848,8 @@
     <p class="small" style="margin-top:22px">다음 페이지: <a class="inline" href="../shanghai-disney/">상하이 디즈니랜드 — DPA를 미리 사는 곳</a> · 도쿄와 상하이가 어떻게 다른지 비교해 두었습니다.</p>
 
     <!-- ===== 방명록 (여행 기록별) ===== -->
+    <section class="mt-share-story" data-mt-share-story data-share-url="https://mickey0183.github.io/Mickey-Travel/tokyo-disney/" aria-label="이 이야기 공유하기"></section>
+
     <div id="guestbook" data-page="tokyo-disney" data-place="도쿄 디즈니랜드" data-date="2025.01.29"
          data-flight="tripcom-flights-icn-nrt" data-flight-label="인천–도쿄 항공권 보기"
          data-hotel="tripcom-hotel-keio-plaza" data-hotel-label="게이오 플라자 호텔 요금 보기"
@@ -863,5 +869,6 @@
 </div>
 <script src="../assets/partner-links.js"></script>
 <script src="../assets/guestbook.js"></script>
+<script src="../assets/share.js"></script>
 </body>
 </html>

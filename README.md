@@ -24,6 +24,24 @@ GitHub Pages로 서비스되며, `.nojekyll`로 Jekyll 처리를 끄고 정적 �
 
 모든 페이지가 `<head>`에서 같은 웹폰트를 불러옵니다(레스케이프 호캉스 페이지는 Pretendard + Noto Serif KR).
 
+## 공유하기 (`assets/share.css` · `assets/share.js`)
+
+대문과 10개 가이드 페이지가 **같은 공유 모듈**을 씁니다. 모든 클래스가 `.mt-share-*` 로 격리되어
+페이지마다 다른 색·글꼴과 부딪히지 않습니다.
+
+- **대문**: 예약(`#plan`) 아래 · 푸터 위의 공유 밴드(`.mt-share-band`) — 왼쪽에 실제 공유 모습과 같은
+  미리보기 카드, 오른쪽에 [공유하기] · [링크 복사] · [X] · [네이버].
+- **대문 카드 10개**: 이미지 오른쪽 위 원형 버튼(`.mt-share-cardbtn`)을 누르면 그 이야기의 공유 모달이 열립니다.
+  카드마다 `data-share-title` · `data-share-desc` · `data-share-img` · `data-share-url`(실제 주소
+  `https://mickey0183.github.io/Mickey-Travel/{slug}/`)을 넣어 두었습니다.
+- **가이드 페이지**: 상단 `.homebar` 의 [공유] 버튼 + 방명록 위 `.mt-share-story` 카드.
+  카드는 비어 있는 섹션에 `share.js` 가 `og:title` · `og:description` · `og:image` 를 읽어 채웁니다.
+- **[공유하기]** 는 `navigator.share` 가 있으면 기기 공유 창, 없으면 공유 모달. **[링크 복사]** 는 클립보드 +
+  하단 토스트 + 버튼 체크 표시. X · 네이버는 공유 인텐트 주소로 새 창을 엽니다.
+- 모달은 `Esc` · 바깥 클릭 · 닫기 버튼으로 닫히고, 열려 있는 동안 배경 스크롤을 잠급니다.
+- **새 페이지 추가 시**: `<head>` 에 `share.css`, `</body>` 앞에 `share.js`, 방명록 바로 위에
+  `<section class="mt-share-story" data-mt-share-story data-share-url="https://…/{slug}/"></section>` 한 줄만 넣으면 됩니다.
+
 ## 예약 링크 — 트립닷컴 + 마이리얼트립
 
 본문 안의 항공권·호텔 예약 버튼은 **트립닷컴**, 투어·티켓 버튼은 **마이리얼트립**을 쓰고,

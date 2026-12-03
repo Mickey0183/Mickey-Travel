@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Serif+KR:wght@300;400;500;600;700&display=swap">
 <link rel="stylesheet" href="../assets/booking-cta.css">
 <link rel="stylesheet" href="../assets/guestbook.css">
+<link rel="stylesheet" href="../assets/share.css">
 <style>
   :root{
     --paper:#faf8f4; --paper2:#ffffff; --ink:#141821; --ink2:#3b4552; --sub:#5d6774; --faint:#8b95a1;
@@ -200,7 +201,10 @@
 
 <div class="homebar">
   <a class="home" href="../"><span class="ar">←</span> 미키 여행노트</a>
-  <a class="pdf" href="#" onclick="window.print();return false;">PDF 저장 ↓</a>
+  <div class="mt-share-topwrap">
+    <button class="mt-share-topbtn" type="button" data-mt-share-page data-share-url="https://mickey0183.github.io/Mickey-Travel/niagara-falls/" aria-label="이 페이지 공유하기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5.5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="18.5" r="2.6"/><path d="M8.4 10.7 15.6 6.8M8.4 13.3l7.2 3.9"/></svg><span>공유</span></button>
+    <a class="pdf" href="#" onclick="window.print();return false;">PDF 저장 ↓</a>
+  </div>
 </div>
 
 <header class="hero">
@@ -580,6 +584,8 @@
   </section>
 
   <!-- ===== 방명록 (여행 기록별) ===== -->
+  <section class="mt-share-story" data-mt-share-story data-share-url="https://mickey0183.github.io/Mickey-Travel/niagara-falls/" aria-label="이 이야기 공유하기"></section>
+
   <div id="guestbook" data-page="niagara-falls" data-place="나이아가라폭포" data-date="2026.08 · 1박 2일"
        data-flight="tripcom-flights" data-flight-label="뉴욕 오가는 항공권 보기"
        data-hotel="tripcom-flights" data-hotel-label="트립닷컴에서 나이아가라 숙소 검색"
@@ -598,5 +604,6 @@
 </div>
 <script src="../assets/partner-links.js"></script>
 <script src="../assets/guestbook.js"></script>
+<script src="../assets/share.js"></script>
 </body>
 </html>
