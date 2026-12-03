@@ -40,7 +40,8 @@ var PAGES = {
   'paradise-city': true,
   'tokyo-disney': true,
   'shanghai-disney': true,
-  'niagara-falls': true
+  'niagara-falls': true,
+  'hiroshima-friendship-2026': true
 };
 
 /* ========================================================================== */
