@@ -152,6 +152,42 @@
   .festive .fgo a .ar{font-size:13px;opacity:.85}
   .festive .fnote{position:relative;font-size:11px;color:rgba(255,255,255,.55);margin:14px 0 0}
 
+  /* ---------- 12월 빅딜 카드 (2026.12.7~12.13) ----------
+     기간 한정 프로모션. 12/13 마감 뒤에는 이 블록과
+     아래 <aside class="deal"> 를 함께 지우면 됩니다. */
+  .deal{margin:22px 0 4px;padding:20px 20px 18px;border:1px solid var(--line);
+    border-left:2px solid rgba(169,112,63,.55);border-radius:0 16px 16px 0;
+    background:linear-gradient(104deg,#fffdf8,#faf4e9)}
+  .deal .d-kicker{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 8px;
+    font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--copper);font-weight:600}
+  .deal .d-when{font-size:11px;font-weight:500;letter-spacing:.02em;text-transform:none;color:var(--faint)}
+  .deal .d-end{border:1px solid rgba(169,112,63,.36);border-radius:999px;padding:2px 8px;
+    font-size:10.5px;letter-spacing:.04em;text-transform:none;color:var(--copper)}
+  .deal h3{font-family:var(--serif);font-size:clamp(17px,3.2vw,20px);line-height:1.45;margin:0 0 6px}
+  .deal p.d-lead{margin:0;font-size:13px;line-height:1.78;color:var(--ink2);max-width:46em}
+  .deal p.d-lead b{color:var(--ink)}
+  .deal .d-facts{display:grid;grid-template-columns:repeat(3,minmax(0,auto));justify-content:start;gap:12px 36px;
+    margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--line)}
+  .deal .d-facts div{min-width:0}
+  .deal .d-facts dt{font-size:10.5px;color:var(--faint);letter-spacing:.02em;margin:0 0 2px}
+  .deal .d-facts dd{margin:0;font-size:12.2px;color:var(--ink2);line-height:1.55}
+  .deal .d-facts dd b{font-family:var(--serif);font-size:16px;font-weight:700;color:var(--copper);letter-spacing:-.01em}
+  .deal .d-go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin:16px 0 0}
+  .deal .d-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:11px 20px;border-radius:999px;
+    background:var(--deep);color:#f6efe3;font-weight:700;font-size:13px;transition:background .2s ease}
+  .deal .d-btn:hover{background:var(--copper);color:#fff}
+  .deal .d-btn .ar{font-size:13px;opacity:.9}
+  .deal .d-note{font-size:10.8px;line-height:1.7;color:var(--faint);margin:10px 0 0;max-width:46em}
+  @media(max-width:520px){
+    .deal{padding:18px 16px 16px;border-radius:0 14px 14px 0}
+    .deal .d-facts{grid-template-columns:1fr;gap:10px}
+    .deal .d-facts div{display:block}
+    .deal .d-facts dt{margin:0 0 1px}
+    .deal .d-go{gap:12px}
+    .deal .d-go .d-btn{width:100%;justify-content:center}
+  }
+  @media print{.deal{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
   /* ---------- tips list ---------- */
   .tips{list-style:none;margin:6px 0 0;padding:0;border-top:1px solid var(--line)}
   .tips li{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13.2px;line-height:1.62}
@@ -267,6 +303,28 @@
     <a class="chip" href="#s10">동선 짜기</a>
     <a class="chip" href="#s11">예약 체크리스트</a>
   </nav>
+
+  <!-- ▼ 인스파이어 리조트 12월 빅딜 · 마이리얼트립 (2026.12.7 11:00 ~ 12.13 마감) ▼
+       12/13 마감 후 이 블록과 위쪽 ".deal" CSS 를 함께 지우면 됩니다. -->
+  <aside class="deal" aria-labelledby="deal-title">
+    <p class="d-kicker">
+      <span>12월 빅딜 · 마이리얼트립</span>
+      <span class="d-when">2026.12.7(월) 11:00 오픈</span>
+      <span class="d-end">12.13(일) 마감</span>
+    </p>
+    <h3 id="deal-title">지금 열려 있는 인스파이어 12월 빅딜</h3>
+    <p class="d-lead">선착순 쿠폰과 결제 혜택을 합치면 <b>234,000원부터</b>(최대 82% 할인). 12월 7일(월) 19:00~20:00 라이브에서는 <b>221,900원부터</b>, 주말(금·토·일)은 100실 한정 조식 포함 <b>466,600원~/1박</b>입니다.</p>
+    <dl class="d-facts">
+      <div><dt>쿠폰·결제혜택 적용</dt><dd><b>234,000원</b>~ · 최대 82%</dd></div>
+      <div><dt>12/7 라이브 특가</dt><dd><b>221,900원</b>~ (19:00~20:00)</dd></div>
+      <div><dt>주말 100실 · 조식 포함</dt><dd><b>466,600원</b>~/1박</dd></div>
+    </dl>
+    <div class="d-go">
+      <a class="d-btn" href="https://myrealt.rip/1BlCLbf" target="_blank" rel="sponsored nofollow noopener" data-mrt="inspire-bigdeal-2026-12">빅딜 페이지 열기 <span class="ar" aria-hidden="true">↗</span></a>
+    </div>
+    <p class="d-note">라이브 시간에는 선착순 2만·4만 원 쿠폰과 스위트룸 업그레이드 추첨도 함께 열립니다. 제휴 광고로, 이 링크를 통해 예약하면 사이트 운영에 일정 수수료가 더해집니다. 요금과 예약 조건은 마이리얼트립 안내를 따릅니다.</p>
+  </aside>
+  <!-- ▲ 인스파이어 12월 빅딜 끝 ▲ -->
 
   <!-- ================= 01 ================= -->
   <section id="s01" class="sec first">
