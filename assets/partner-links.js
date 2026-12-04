@@ -14,7 +14,7 @@
  *   같은 상품에 링크가 여러 개(추적 코드만 다른 경우)면 페이지마다
  *   대표 링크 하나만 씁니다. 아래 aff.targets 주석 참고.
  *
- *   스크립트가 href 를 채우고 target="_blank" rel="noopener sponsored" 를 붙입니다.
+ *   스크립트가 href 를 채우고 target="_blank" rel="sponsored nofollow noopener" 를 붙입니다.
  *   자바스크립트가 막혀 있어도 HTML 에 적어 둔 기본 href 로 열리므로 버튼은
  *   그대로 동작합니다(기본 href 는 각 사이트 공식 홈).
  *
@@ -536,21 +536,21 @@
       var key = el.getAttribute('data-trip');
       el.setAttribute('href', tripUrl(key));
       el.setAttribute('target', '_blank');
-      el.setAttribute('rel', 'noopener sponsored');
+      el.setAttribute('rel', 'sponsored nofollow noopener');
     });
 
     Array.prototype.forEach.call(scope.querySelectorAll('[data-mrt]'), function (el) {
       var key = el.getAttribute('data-mrt');
       el.setAttribute('href', finalUrl(key));
       el.setAttribute('target', '_blank');
-      el.setAttribute('rel', 'noopener sponsored');
+      el.setAttribute('rel', 'sponsored nofollow noopener');
     });
 
     Array.prototype.forEach.call(scope.querySelectorAll('[data-aff]'), function (el) {
       var url = affUrl(el.getAttribute('data-aff'));
       if (url) el.setAttribute('href', url);
       el.setAttribute('target', '_blank');
-      el.setAttribute('rel', 'noopener sponsored');
+      el.setAttribute('rel', 'sponsored nofollow noopener');
     });
   }
 
