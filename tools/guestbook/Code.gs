@@ -31,6 +31,7 @@ var MAX_PER_HOUR_ALL = 80;    // 사이트 전체 한 시간 상한(도배 차�
 var DUP_WINDOW_SEC = 600;     // 같은 내용 중복 차단 시간
 
 var PAGES = {
+  'tripcom-discount-december-2026': true,
   'hiroshima-2026': true,
   'tokyo-2026': true,
   'sapporo-2026': true,

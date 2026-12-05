@@ -67,6 +67,25 @@
   }
   .skip:focus{left:12px;top:12px}
 
+  .trip-dec-slot{padding:clamp(14px,2vw,24px) 0 0}
+  .trip-dec-card{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,251px);align-items:center;gap:clamp(18px,4vw,50px);padding:clamp(22px,4.7vw,50px);background:var(--deep-2);color:var(--cream);border:1px solid var(--deep);border-radius:3px;isolation:isolate}
+  .trip-dec-card::before{content:"";position:absolute;inset:6px;border:1px solid var(--line-2);opacity:.24;pointer-events:none}
+  .trip-dec-card:hover .trip-dec-action{text-decoration:underline;text-underline-offset:4px}
+  .trip-dec-card:focus-visible{outline-offset:5px}
+  .trip-dec-kicker{display:block;color:var(--line-2);font-size:11px;letter-spacing:.12em;font-weight:650;margin-bottom:9px}
+  .trip-dec-card h2{font:600 clamp(25px,4.2vw,49px)/1.24 var(--serif-ko);letter-spacing:-.045em;color:var(--cream)}
+  .trip-dec-card p{margin:9px 0 15px;color:var(--line);font-size:clamp(13px,1.6vw,16px);line-height:1.55}
+  .trip-dec-action{display:inline-block;background:var(--cream);color:var(--ink);font-size:13px;font-weight:700;padding:8px 14px;border-radius:2px}
+  .trip-dec-code{min-width:0;border:1px dashed var(--line-2);border-radius:3px;padding:17px 16px;color:var(--cream)}
+  .trip-dec-code span{display:block;color:var(--line-2);font-size:12px}
+  .trip-dec-code strong{display:block;font:700 clamp(15px,2vw,21px)/1.45 var(--sans);letter-spacing:.03em;overflow-wrap:anywhere}
+  @media(max-width:650px){
+    .trip-dec-slot .shell{padding-inline:16px}
+    .trip-dec-card{grid-template-columns:minmax(0,1fr);gap:14px}
+    .trip-dec-code{padding:9px 11px}
+  }
+  @media print{.trip-dec-slot{display:none!important}}
+
   /* ---------- header ---------- */
   .site-head{
     position:sticky;top:0;z-index:60;
@@ -655,7 +674,7 @@
 </style>
 </head>
 <body>
-<a class="skip" href="#guides">본문으로 건너뛰기</a>
+<a class="skip" href="#trip-dec-title">본문으로 건너뛰기</a>
 
 <header class="site-head">
   <div class="shell">
@@ -684,6 +703,24 @@
   </div>
 </header>
 
+
+<section class="trip-dec-slot" aria-labelledby="trip-dec-title">
+  <div class="shell">
+    <a class="trip-dec-card" href="./tripcom-discount-december-2026/" aria-labelledby="trip-dec-title trip-dec-action">
+      <div>
+        <span class="trip-dec-kicker">2026.12 · BOOKING NOTE</span>
+        <h2 id="trip-dec-title">트립닷컴 12월 할인코드</h2>
+        <p>첫 항공권 최대 2만 2천 원 · 첫 호텔 예약은 앱 쿠폰</p>
+        <span class="trip-dec-action" id="trip-dec-action">코드와 적용 조건 보기 <span aria-hidden="true">→</span></span>
+      </div>
+      <div class="trip-dec-code">
+        <span>첫 항공권 할인코드</span>
+        <strong>TRIPFLIGHT26KR</strong>
+      </div>
+    </a>
+  </div>
+</section>
+
 <section class="hero">
   <div class="shell">
     <div class="hero-text">
@@ -695,7 +732,7 @@
         <a class="btn line" href="#domestic">국내 · 호캉스 <span class="ar">→</span></a>
       </div>
       <div class="hero-meta">
-        <div><b>11</b><small>Guides</small></div>
+        <div><b>12</b><small>Guides &amp; Notes</small></div>
         <div><b>183</b><small>Photos</small></div>
         <div><b>22</b><small>Days</small></div>
         <div><b>2025—26</b><small>Season</small></div>
@@ -739,6 +776,7 @@
 
 <div class="ticker" aria-hidden="true">
   <div class="shell">
+    <span><strong>예약 노트</strong> 트립닷컴 12월 할인코드</span>
     <span><strong>히로시마</strong> 2026.12.10 — 12.13 · 3박 4일</span>
     <span>미야지마 · 이쓰쿠시마</span>
     <span><strong>히로시마</strong> 남자 둘 · 밤의 10선</span>
@@ -1444,6 +1482,7 @@
       </div>
       <div class="foot-col">
         <h4>Archive</h4>
+        <a href="./tripcom-discount-december-2026/">트립닷컴 12월 할인코드</a>
         <a href="./hiroshima-2026/">히로시마 3박 4일</a>
         <a href="./niagara-falls/">나이아가라폭포 1박 2일</a>
         <a href="./tokyo-2026/">도쿄 3박 4일</a>
