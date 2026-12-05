@@ -16,6 +16,23 @@
 GitHub Pages로 서비스되며, `.nojekyll`로 Jekyll 처리를 끄고 정적 파일을 그대로 올립니다.
 새 여행 가이드는 `{지역}-{연도}/index.html` 형태의 폴더로 추가하고 `index.html`의 카드에 연결합니다.
 
+## 할인 허브 (`deals/`) — 2026.12
+
+대문 히어로 바로 아래에 **"🎁 이달의 여행 할인 · 제휴 특가 허브"**(`#deals-hub`) 카드 4장을 두고,
+`전체 할인 모아보기 →` 로 전용 페이지 `deals/` (https://mickey0183.github.io/Mickey-Travel/deals/) 를 연결합니다.
+
+- **필터**: `전체 · 일본 · 국내 호캉스 · 뉴욕 · 교통/액티비티`. 카드의 `data-cat` 값(공백 구분)으로 걸립니다.
+- **코드 복사**: `[data-copy="코드"]` 버튼 하나로 동작합니다(HTTPS·클립보드 권한 없으면 "길게 눌러 복사" 안내).
+- **제휴 고지**: 모든 상품 버튼은 `rel="sponsored nofollow noopener"` + `target="_blank"`. 페이지 하단과 카드 아래에 대가성 고지를 둡니다.
+- **링크 원칙**: 추적이 확인된 링크만 겁니다. 마이리얼트립은 `myrealt.rip`(또는 `mylink_id` 포함 주소), 클룩은 `affiliate.klook.com/sl/…`,
+  트립닷컴은 `trip.com/t/…`(Allianceid 11055675 · SID 337270900 포함). **타미스 고유 추적 링크·아고다 파트너 링크가 나오기 전에는 직링크를 걸지 않습니다**
+  (타미스는 추적되는 마이리얼트립 상품 링크로 연결, 아고다는 "준비 중" 카드만).
+- **할인코드**: 실제로 확인된 코드만. 지금은 트립닷컴 `TRIPFLIGHT26KR`(첫 항공권, 2026.12.31까지) 하나입니다.
+- **구조화 데이터**: 대문과 `deals/` 에 `Offer`(ItemList) · `FAQPage` JSON-LD. FAQ 답변은 페이지에 보이는 문장과 같게 유지합니다.
+- **AI·검색**: 루트 `llms.txt` 에 사이트·할인 허브·가이드 요약과 제휴 고지를 적었습니다. 링크나 기간이 바뀌면 같이 고칩니다.
+- **방명록**: `deals/` 는 `data-page="deals"`. `tools/guestbook/Code.gs` 의 `PAGES` 에 `deals: true` 를 넣어 두었지만,
+  Apps Script 웹앱을 다시 배포해야 실제로 글이 쌓입니다.
+
 ## 글꼴
 
 - 본문·UI: **Pretendard Variable** (jsDelivr CDN)
