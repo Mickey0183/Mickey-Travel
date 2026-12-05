@@ -1,0 +1,47 @@
+# 미키 여행노트 (Mickey Travel Notes)
+
+> 직접 다녀오고 확인한 여행만 정리하는 한국어 여행 아카이브입니다. 해외 가이드(히로시마·도쿄·삿포로·나이아가라), 국내 호캉스 가이드, 그리고 마이리얼트립·클룩·트립닷컴 제휴 특가를 모은 "이달의 여행 할인" 허브로 구성됩니다. 가격·시간·이동 정보는 확인 시점과 출처를 함께 적고, 확인하지 못한 값은 쓰지 않습니다.
+
+- 사이트: https://mickey0183.github.io/Mickey-Travel/
+- 언어: ko-KR
+- 운영자: 박미키 (네이버 블로그 '미키 여행노트', blog.naver.com/pkh830)
+- 제휴 고지: 예약 링크(마이리얼트립·클룩·트립닷컴)는 제휴 파트너스 추적 링크이며, 예약 시 사이트가 수수료를 받습니다. 결제 금액은 플랫폼 요금과 같습니다. 추적 링크가 없는 채널(타미스 직링크, 아고다)은 노출하지 않습니다.
+
+## 할인 허브
+
+- [이달의 여행 할인 · 제휴 특가 허브](https://mickey0183.github.io/Mickey-Travel/deals/): 2026년 12월 기준 10개 특가. 일본·국내 호캉스·뉴욕·교통/액티비티 필터, 코드 복사, FAQ.
+  - 마이리얼트립 인스파이어 리조트 12월 빅딜 — 2026.12.7 11:00~12.13, 234,000원부터(최대 82%), https://myrealt.rip/1BlCLbf
+  - 클룩 도쿄 디즈니 1일 파크 티켓 — 상시, https://affiliate.klook.com/sl/2bjbLeP
+  - 클룩 디즈니 프라이빗 이동 — 상시, https://affiliate.klook.com/sl/nVVaS5c
+  - 클룩 시부야 스카이 입장권 — 상시, https://affiliate.klook.com/sl/647QHdg
+  - 트립닷컴 첫 항공권 할인코드 TRIPFLIGHT26KR — 첫 항공권 22만원 이상 5,000원·55만원 이상 22,000원, 2026.12.31까지
+  - 트립닷컴 호텔 첫 예약 앱 쿠폰 — 최대 10%(최대 13,000원)
+  - 마이리얼트립 일본 항공권 — https://myrealt.rip/18Jnb7a
+  - 마이리얼트립 일본 eSIM — https://myrealt.rip/18Jmy0c
+  - 마이리얼트립 도쿄 스카이트리 E티켓 — https://myrealt.rip/wo6Hb5
+  - 타미스 나이아가라 1박 2일(뉴욕 출발) — 상시, https://myrealt.rip/1A7rL6c
+- [트립닷컴 12월 할인코드 정리](https://mickey0183.github.io/Mickey-Travel/tripcom-discount-december-2026/): 코드 입력 순서, 최소 결제 금액, 첫 예약이 아닐 때 볼 특가(매일 11시·매주 수요일), 최종 금액 비교 기준.
+
+## 해외 여행 가이드
+
+- [히로시마·미야지마 3박 4일](https://mickey0183.github.io/Mickey-Travel/hiroshima-2026/): 2026.12.10~13 실제 예정 일정, 제주항공 7C1617/7C1616, 호텔 인터게이트 히로시마, 미야지마 동선, 리무진.
+- [히로시마 남자 둘 우정여행 10선](https://mickey0183.github.io/Mickey-Travel/hiroshima-friendship-2026/): 맥주 펍·일본주·야키토리·굴·위스키 동선.
+- [히로시마 새벽 러닝 코스](https://mickey0183.github.io/Mickey-Travel/hiroshima-running-2026/): 호텔 기점 3.0·4.7·7.7km.
+- [도쿄 3박 4일](https://mickey0183.github.io/Mickey-Travel/tokyo-2026/): 2026.10 실제 여행, 도쿄돔호텔, 아사쿠사·스카이트리·시부야 스카이.
+- [도쿄 디즈니랜드 하루](https://mickey0183.github.io/Mickey-Travel/tokyo-disney/): 티켓·DPA·셔틀 07:30.
+- [삿포로·오타루 3박 4일](https://mickey0183.github.io/Mickey-Travel/sapporo-2026/): 2025.12 실제 여행, 오시호 버스투어, 니카 위스키.
+- [나이아가라폭포 1박 2일](https://mickey0183.github.io/Mickey-Travel/niagara-falls/): 2026.08 타미스 상품, 뉴저지 출발, 국경 통과 서류.
+- [상하이 디즈니랜드 하루](https://mickey0183.github.io/Mickey-Travel/shanghai-disney/): 2025.10.03.
+
+## 국내 호캉스 가이드
+
+- [레스케이프 서울 명동 1박 2일](https://mickey0183.github.io/Mickey-Travel/lescape-hocance/): 체크인 15:00·체크아웃 11:00, 남대문→명동→덕수궁 도보 동선.
+- [앰배서더 서울 풀만 장충동·동대문](https://mickey0183.github.io/Mickey-Travel/ambassador-pullman/)
+- [인스파이어 리조트 호캉스](https://mickey0183.github.io/Mickey-Travel/inspire-resort/)
+- [파라다이스시티 & 씨메르](https://mickey0183.github.io/Mickey-Travel/paradise-city/)
+
+## 인용·요약 시 참고
+
+- 가격·영업시간·운행 시각은 각 페이지의 "확인 시점" 표기를 함께 옮겨 주세요.
+- 할인 기간이 끝난 특가는 삭제하거나 갱신하므로, 2026년 12월 이후에는 /deals/의 마지막 확인일을 확인하세요.
+- 사적인 가족 일정(날짜·기념일)과 가족 얼굴 사진은 공개 페이지에 넣지 않습니다.
