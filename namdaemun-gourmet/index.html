@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#6d1f2c">
+<title>남대문시장 갈치조림 골목 맛집 지도 · 동화식당 실방문 가이드</title>
+<meta name="description" content="남대문시장 갈치조림 골목에서 실제로 먹은 동화식당 후기 — 갈치조림 2인분과 서비스 갈치튀김, 계란찜, 고등어구이까지. 골목 식당 4곳의 영업시간·일요일 영업 여부를 지도로 비교하고, 2차 남대문 칼국수 골목과 주차·차 없는 거리까지 정리했습니다.">
+<meta property="og:title" content="남대문시장 갈치조림 골목 맛집 지도 · 동화식당 실방문 가이드">
+<meta property="og:description" content="갈치조림 1인분 14,000원, 조림을 시키면 갈치튀김 서비스. 골목 4곳 영업시간·일요일 영업 여부와 2차 칼국수 골목, 주차 팁까지.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mickey0183.github.io/Mickey-Travel/namdaemun-gourmet/">
+<meta property="og:image" content="https://mickey0183.github.io/Mickey-Travel/namdaemun-gourmet/photos/donghwa-galchi-jorim.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%2317130f'/%3E%3Ctext x='50' y='68' font-family='Georgia,serif' font-size='52' fill='%23f6f2ea' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="../assets/guestbook.css">
+<link rel="stylesheet" href="../assets/share.css">
+<style>
+  :root{
+    --ivory:#f6f2ea; --paper:#fffdf9; --ink:#231d19; --sub:#6f645a; --faint:#867a6e;
+    --line:#e6dccb; --wine:#6d1f2c; --wine2:#8a3344; --gold:#b08d57; --gold-soft:#e8dcc4;
+    --sage:#41604f; --slate:#3f5566; --naver:#03c75a;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--ivory);color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,"Noto Sans CJK KR","Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+    font-size:15px;line-height:1.72;letter-spacing:-.01em;
+    word-break:keep-all;overflow-wrap:anywhere;
+  }
+  img{display:block;max-width:100%}
+  a{color:var(--wine);text-decoration:none}
+  h1,h2,h3,.serif{font-family:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",serif;font-weight:700;letter-spacing:-.02em}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;min-height:580px;display:flex;align-items:flex-end;overflow:hidden;background:#2a1a1a;color:#fff}
+  .hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%}
+  .hero .veil{position:absolute;inset:0;background:
+     linear-gradient(180deg,rgba(32,18,16,.22) 0%,rgba(32,18,16,.5) 38%,rgba(30,16,14,.86) 74%,rgba(26,13,12,.97) 100%)}
+  .hero .inner{position:relative;width:100%;max-width:860px;margin:0 auto;padding:0 24px 46px}
+  .eyebrow{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:18px}
+  .eyebrow b{color:#fff;font-weight:600}
+  .hero h1{font-size:clamp(27px,6.4vw,44px);line-height:1.28;margin:0 0 14px;text-shadow:0 2px 30px rgba(0,0,0,.35)}
+  .hero h1 em{font-style:normal;color:#e7c9a4}
+  .hero .sub{font-size:13.5px;color:rgba(255,255,255,.88);margin:0;line-height:1.8}
+  .hero .sub span{white-space:nowrap}
+  .hero .sub .ln{display:block}
+  .badges{display:flex;flex-wrap:wrap;gap:7px;margin-top:22px}
+  .badge{font-size:11.5px;letter-spacing:.02em;padding:6px 11px;border-radius:999px;
+    background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.32);backdrop-filter:blur(2px)}
+
+  /* ---------- layout ---------- */
+  .wrap{max-width:860px;margin:0 auto;padding:0 24px 80px}
+  .sec{padding:52px 0 6px;border-top:1px solid var(--line);scroll-margin-top:12px}
+  .sec.first{border-top:0;padding-top:44px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+  .sec-num{font-family:"Noto Serif CJK KR",serif;font-size:12px;letter-spacing:.18em;color:var(--gold);white-space:nowrap}
+  h2{font-size:clamp(20px,4.6vw,25px);line-height:1.35;margin:0}
+  .lede{color:var(--sub);font-size:14px;margin:8px 0 20px;max-width:62ch}
+  h3{font-size:17px;line-height:1.4;margin:0 0 2px}
+  p{margin:0 0 12px}
+  .muted{color:var(--sub)}
+  .small{font-size:12.5px;line-height:1.65}
+
+  /* ---------- chips ---------- */
+  .chips{display:flex;flex-wrap:wrap;gap:7px;padding:18px 0 0;border-top:1px solid var(--line);margin-top:44px}
+  .chip{display:inline-block;font-size:11.5px;color:#6b5a45;background:#f0e7d6;border:1px solid #e2d5bd;border-radius:999px;padding:5px 10px;text-decoration:none}
+
+  /* ---------- cards ---------- */
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+    box-shadow:0 14px 34px -30px rgba(63,35,24,.75);margin:16px 0}
+  .card .ph{width:100%;aspect-ratio:4/3;object-fit:cover;background:#efe9de}
+  .card .body{padding:16px 18px 18px}
+  .card .sub{font-size:12.5px;color:var(--sub);margin:2px 0 12px}
+  .card p:last-child{margin-bottom:0}
+
+  .pill{display:inline-block;font-size:10.5px;letter-spacing:.04em;padding:3px 8px;border-radius:999px;
+    background:#f2e8d7;color:#6b5232;vertical-align:2px;margin-left:6px;white-space:nowrap;font-weight:600}
+  .pill.no{background:#f7e3e5;color:#8a2433}
+  .pill.ok{background:#e7f0e8;color:#2f6448}
+  .pill.mid{background:#eef1f4;color:#42576a}
+
+  .kv{display:grid;grid-template-columns:74px 1fr;gap:7px 12px;font-size:13.5px;margin:0}
+  .kv dt{color:var(--faint);font-size:12px;letter-spacing:.02em;padding-top:2px}
+  .kv dd{margin:0}
+
+  .btn{display:inline-flex;align-items:center;font-size:12.5px;min-height:38px;padding:8px 13px;border-radius:999px;border:1px solid #ddcfb8;
+    background:#fbf7ef;color:#4d4033;margin:0 6px 6px 0;line-height:1.3}
+  .btn.primary{background:var(--wine);border-color:var(--wine);color:#fff}
+  .btn.tel{background:#fff;border-color:#d9cbb4}
+  .btn.naver{background:var(--naver);border-color:var(--naver);color:#fff}
+  .btn .ar{opacity:.7;margin-left:2px}
+
+  /* ---------- callouts ---------- */
+  .callout{border-left:3px solid var(--gold);background:#fbf7ef;padding:14px 16px;border-radius:0 12px 12px 0;
+    font-size:13px;line-height:1.68;color:#4a4038;margin:18px 0}
+  .callout b{color:var(--ink)}
+  .callout .t{display:block;font-size:11px;letter-spacing:.16em;color:var(--gold);margin-bottom:4px;text-transform:uppercase}
+  .callout.wine{border-left-color:var(--wine);background:#fbf1f1;color:#523337}
+  .callout.sage{border-left-color:var(--sage);background:#f2f6f2;color:#3d4c43}
+
+  /* ---------- table ---------- */
+  .tbl{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0 0}
+  .tbl th,.tbl td{text-align:left;vertical-align:top;padding:10px 8px;border-bottom:1px solid var(--line)}
+  .tbl th{font-size:11px;letter-spacing:.08em;color:var(--faint);font-weight:600;white-space:nowrap}
+  .tbl td:first-child{font-weight:600}
+  .tbl .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .tbl tr.on td{background:#fbf5ec}
+  @media(max-width:560px){
+    .tbl,.tbl tbody,.tbl tr,.tbl td,.tbl th{display:block;width:100%}
+    .tbl thead{display:none}
+    .tbl tr{border-bottom:1px solid var(--line);padding:10px 0}
+    .tbl td{border:0;padding:2px 0}
+    .tbl td:first-child{font-size:11px;letter-spacing:.08em;color:var(--faint);font-weight:600}
+  }
+
+  /* ---------- photo strip ---------- */
+  .strip-photos{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0 2px}
+  @media(min-width:760px){.strip-photos{grid-template-columns:repeat(3,1fr)}}
+  .strip-photos figure{margin:0}
+  .strip-photos img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;background:#efe9de}
+  .strip-photos figcaption{font-size:11px;color:var(--faint);line-height:1.5;margin-top:6px}
+
+  /* ---------- video ---------- */
+  .vidgrid{display:grid;gap:12px;margin:16px 0 4px}
+  @media(min-width:760px){.vidgrid{grid-template-columns:1fr 1fr}}
+  .vidbox{background:#1d1512;border:1px solid #2b211d;border-radius:14px;overflow:hidden;margin:0}
+  .vidbox video{width:100%;display:block;aspect-ratio:1/1;object-fit:cover;background:#1d1512}
+  .vidbox figcaption{font-size:11px;color:var(--faint);line-height:1.5;padding:8px 12px;background:#fbf7ef;border-top:1px solid #2b211d}
+
+  /* ---------- map ---------- */
+  .mapwrap{position:relative;margin:14px 0 6px}
+  #map{height:420px;width:100%;border-radius:18px;border:1px solid var(--line);background:#efe9de;z-index:0}
+  @media(max-width:620px){#map{height:330px}}
+  .mapbar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+  .mapnote{font-size:11.5px;color:var(--faint);margin:8px 0 0}
+  .mapfallback{padding:22px 18px;font-size:13px;color:#4a4038;background:#fbf7ef;border:1px dashed var(--line);border-radius:16px}
+  .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:11.5px;color:var(--faint);margin:10px 0 0}
+  .legend b{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:0}
+  .legend .g1{background:var(--wine)} .legend .g2{background:#fff;border:2px solid var(--wine)}
+  .legend .g3{background:var(--gold)}
+
+  .pin{width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid var(--wine);color:var(--wine);
+    font:700 12.5px/26px "Pretendard",system-ui,sans-serif;text-align:center;box-shadow:0 3px 10px rgba(40,20,16,.28)}
+  .pin.main{width:36px;height:36px;line-height:32px;background:var(--wine);color:#fff;border-color:#fff;font-size:13.5px;
+    box-shadow:0 4px 14px rgba(109,31,44,.45)}
+  .pin.spot{border-color:var(--gold);color:#8a6f3f;font-size:11px}
+  .pin.on{background:var(--gold);border-color:var(--gold);color:#fff}
+  .leaflet-container{font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+  .leaflet-popup-content{margin:11px 14px 12px;font-size:12.5px;line-height:1.6;color:var(--ink)}
+  .leaflet-popup-content b{font-family:"Noto Serif KR",serif;font-size:14px;display:block;margin-bottom:2px}
+  .leaflet-popup-content .pmeta{color:var(--faint);font-size:11.5px}
+  .leaflet-popup-content a{display:inline-block;margin-top:7px;font-size:11.5px;font-weight:600;color:#fff;background:var(--naver);
+    padding:4px 9px;border-radius:999px}
+  .leaflet-container a.leaflet-popup-close-button{color:#8a7a68}
+
+  /* ---------- restaurant cards ---------- */
+  .rcards{display:grid;gap:12px;margin-top:6px}
+  @media(min-width:760px){.rcards{grid-template-columns:1fr 1fr}}
+  .rcard{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;transition:border-color .18s,box-shadow .18s}
+  .rcard.on{border-color:var(--wine);box-shadow:0 0 0 2px rgba(109,31,44,.12)}
+  .rhead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .rhead h3{font-size:16.5px}
+  .rrow{display:grid;grid-template-columns:44px 1fr;gap:4px 10px;font-size:12.5px;color:var(--sub);margin:10px 0 0}
+  .rrow dt{color:var(--faint);font-size:11.5px}
+  .rrow dd{margin:0}
+  .ractions{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .rbtn{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;padding:6px 10px;border-radius:999px;
+    border:1px solid #ddd0ba;background:#fbf7ef;color:#584a3b;cursor:pointer;font-family:inherit;line-height:1.2}
+  .rbtn.naver{background:var(--naver);border-color:var(--naver);color:#fff}
+  .rbtn:focus-visible,.btn:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+
+  /* ---------- spot strip ---------- */
+  .spots{display:grid;gap:12px;margin-top:6px}
+  @media(min-width:760px){.spots{grid-template-columns:1fr 1fr}}
+  .spot{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .spot h3{font-size:15.5px}
+  .spot p{font-size:12.5px;color:var(--sub);margin:6px 0 0}
+
+  /* ---------- home bar ---------- */
+  .homebar{
+    position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:10px 18px;background:rgba(255,253,249,.94);border-bottom:1px solid var(--line);
+    -webkit-backdrop-filter:saturate(140%) blur(10px);backdrop-filter:saturate(140%) blur(10px)
+  }
+  .homebar a{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--ink);line-height:1.2}
+  .homebar a .ar{color:var(--wine);font-size:14px;line-height:1}
+  .homebar a.pdf{background:#f4ece0;color:#6b5232;padding:5px 12px;border-radius:999px;font-size:11.5px}
+  .homebar a.pdf:hover{background:#ecdfcc}
+
+  /* ---------- footer ---------- */
+  footer{margin-top:56px;padding-top:22px;border-top:1px solid var(--line);font-size:11.5px;line-height:1.75;color:var(--faint)}
+  footer b{color:#7a6b58;font-weight:600}
+  .attr{font-size:11px;color:var(--faint);margin-top:6px}
+  .footnav{margin-top:14px;font-size:12px;color:var(--faint)}
+  .footnav a{color:#8a3344;border-bottom:1px solid #e3cfd2;padding-bottom:1px}
+  .footnav a:hover{border-color:#8a3344}
+  .sig{font-family:"Noto Serif CJK KR",serif;font-size:13px;color:#8a7358;margin-top:26px;letter-spacing:.02em}
+
+  /* ---------- print ---------- */
+  @media print{
+    body{background:#fff}
+    .homebar{display:none}
+    .hero{min-height:300px}
+    .card,.rcard{box-shadow:none;break-inside:avoid}
+    .sec{break-inside:avoid-page}
+    #map{height:300px}
+  }
+  @media(max-width:420px){
+    .wrap{padding:0 18px 60px}
+    .hero .inner{padding:0 18px 34px}
+    .kv{grid-template-columns:66px 1fr}
+  }
+</style>
+</head>
+<body>
+
+<div class="homebar">
+  <a class="home" href="../"><span class="ar">←</span> 미키 여행노트</a>
+  <div class="mt-share-topwrap">
+    <button class="mt-share-topbtn" type="button" data-mt-share-page data-share-url="https://mickey0183.github.io/Mickey-Travel/namdaemun-gourmet/" aria-label="이 페이지 공유하기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5.5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="18.5" r="2.6"/><path d="M8.4 10.7 15.6 6.8M8.4 13.3l7.2 3.9"/></svg><span>공유</span></button>
+    <a class="pdf" href="#" onclick="window.print();return false;">PDF 저장 ↓</a>
+  </div>
+</div>
+
+<header class="hero">
+  <img class="bg" src="photos/donghwa-table-1.jpg" alt="동화식당 한 상 — 뚝배기 갈치조림과 계란찜, 반찬 세 가지, 공기밥">
+  <div class="veil"></div>
+  <div class="inner">
+    <div class="eyebrow"><b>NAMDAEMUN MARKET</b> · GALCHI ALLEY<br>FOOD MAP &amp; REAL VISIT NOTE</div>
+    <h1>남대문시장 갈치조림 골목<br><em>맛집 지도 &amp; 동화식당 실방문</em></h1>
+    <p class="sub"><span class="ln">서울 중구 남대문시장길 18-8 · 회현역 5번 출구 도보 3분</span><span class="ln">매일 07:00–21:00 · 갈치조림 1인분 14,000원</span><span class="ln">조림을 시키면 갈치튀김이 서비스로 나옵니다</span></p>
+    <div class="badges">
+      <span class="badge">2026.12.6(일) 실방문</span>
+      <span class="badge">사진 7장 · 영상 2편</span>
+      <span class="badge">골목 4곳 지도</span>
+      <span class="badge">2차 칼국수 골목</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="chips">
+    <a class="chip" href="#s01">동화식당</a>
+    <a class="chip" href="#s02">먹은 구성</a>
+    <a class="chip" href="#s03">맛집 지도</a>
+    <a class="chip" href="#s04">골목 4곳</a>
+    <a class="chip" href="#s05">2차 칼국수</a>
+    <a class="chip" href="#s06">호떡·주차</a>
+    <a class="chip" href="#s07">영업시간표</a>
+    <a class="chip" href="#s08">지도 링크</a>
+  </div>
+
+  <!-- ============ 01 ============ -->
+  <section id="s01" class="sec first">
+    <div class="sec-head"><span class="sec-num">01</span><h2>동화식당 — 갈치조림 골목 안쪽</h2></div>
+    <p class="lede">남대문시장 갈치조림 골목은 숭례문 쪽 큰길에서 시장으로 들어서면 6~7집이 나란히 붙어 있는 짧은 골목입니다. 2026년 12월 6일 일요일 오후, 그중 동화식당에서 점심을 먹었습니다. 골목 안쪽으로 들어가면 붉은 상자 모양 간판이 보입니다.</p>
+
+    <div class="card">
+      <img loading="lazy" decoding="async" class="ph" src="photos/donghwa-sign.jpg" alt="남대문시장 갈치조림 골목 안쪽의 동화식당 간판 — 붉은 상자에 갈치 그림이 그려진 등">
+      <div class="body">
+        <h3>기본 정보 <span class="pill ok">일요일 영업</span></h3>
+        <p class="sub">서울 중구 남대문시장길 18-8 · 02-752-9940</p>
+        <dl class="kv">
+          <dt>위치</dt><dd>남대문시장 갈치조림 골목 안 · 4호선 <b>회현역 5번 출구 도보 3분</b>(약 210m)</dd>
+          <dt>영업</dt><dd><b>매일 07:00–21:00</b> · 지도·플레이스 등록 정보 기준</dd>
+          <dt>대표</dt><dd>갈치조림 <b>14,000원</b>(1인분, 2인분부터 주문) · 갈치구이 14,000~16,000원</dd>
+          <dt>서비스</dt><dd>조림을 시키면 <b>갈치튀김이 서비스</b> · 계란찜은 별도 주문(조림과 함께 3,000원 선)</dd>
+          <dt>찾는 법</dt><dd>족발거리 쪽 입구로 골목에 들어서면 정면에 보입니다. 시장 안이라 간판이 작아 지도를 함께 보세요</dd>
+        </dl>
+        <div style="margin-top:14px">
+          <a class="btn naver" href="https://map.naver.com/p/search/%EB%8F%99%ED%99%94%EC%8B%9D%EB%8B%B9%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5" target="_blank" rel="noopener">네이버 지도로 열기 <span class="ar">↗</span></a>
+          <a class="btn primary" href="tel:+8227529940">02-752-9940</a>
+          <a class="btn" href="#s03">골목 지도 보기</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout wine">
+      <span class="t">일요일 방문 전 확인</span>
+      지도와 플레이스에는 <b>매일 07:00–21:00</b>으로 올라와 있고, 이번 일요일 오후에도 문을 열고 있었습니다. 다만 몇몇 방문 후기에 <b>‘격주 일요일 휴무’</b> 언급이 있어, 일요일에 딱 이 집을 노린다면 출발 전 <b>02-752-9940</b>으로 한 번 확인하는 편이 안전합니다. 골목의 다른 집들은 아래 표에 정리했습니다.
+    </div>
+
+    <h3 style="margin:30px 0 4px">현장 사진 7장</h3>
+    <p class="small muted" style="margin-bottom:10px">2026년 12월 6일 동화식당에서 직접 찍은 사진입니다. 간판 사진은 행인이 크게 잡혀 아래를 잘라냈습니다.</p>
+    <div class="strip-photos">
+      <figure><img loading="lazy" decoding="async" src="photos/donghwa-sign.jpg" alt="동화식당 붉은 상자 간판과 골목 입구"><figcaption>골목 안쪽, 붉은 간판이 이정표</figcaption></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/donghwa-galchi-jorim.jpg" alt="뚝배기에 담긴 갈치조림 — 붉은 양념과 갈치 토막, 대파"><figcaption>뚝배기 갈치조림 · 1인분에 갈치 두 토막</figcaption></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/donghwa-galchi-fry.jpg" alt="접시에 담긴 서비스 갈치튀김 세 토막"><figcaption>서비스 갈치튀김 · 조림 주문 시</figcaption></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/donghwa-galchi-fry-close.jpg" alt="갈치튀김 클로즈업 — 노릇한 튀김옷"><figcaption>겉은 바삭하게, 살은 촉촉하게</figcaption></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/donghwa-egg-pot.jpg" alt="뚝배기에 부풀어 오른 계란찜"><figcaption>뚝배기 계란찜 · 맵지 않은 한 그릇</figcaption></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/donghwa-table-1.jpg" alt="갈치조림·계란찜·김치·콩나물·미역줄기와 공기밥이 놓인 상"><figcaption>한 상 차림 · 반찬은 김치·콩나물·미역줄기</figcaption></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/donghwa-table-2.jpg" alt="고등어구이를 곁들인 상 차림"><figcaption>고등어구이를 더한 상</figcaption></figure>
+    </div>
+
+    <h3 style="margin:32px 0 4px">영상 2편</h3>
+    <p class="small muted" style="margin-bottom:10px">보글보글 끓는 조림과 갈치튀김 접시를 짧게 담았습니다. 소리는 빼고 자동 반복으로 올렸습니다.</p>
+    <div class="vidgrid">
+      <figure class="vidbox">
+        <video src="photos/donghwa-galchi-pot.mp4" poster="photos/donghwa-galchi-jorim.jpg" playsinline muted loop controls preload="metadata" aria-label="동화식당 갈치조림이 보글보글 끓는 모습"></video>
+        <figcaption>갈치조림 · 뚝배기에서 끓는 소리 없이</figcaption>
+      </figure>
+      <figure class="vidbox">
+        <video src="photos/donghwa-galchi-fry-video.mp4" poster="photos/donghwa-galchi-fry.jpg" playsinline muted loop controls preload="metadata" aria-label="서비스 갈치튀김 접시를 비추는 영상"></video>
+        <figcaption>서비스 갈치튀김 · 접시째 한 바퀴</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ 02 ============ -->
+  <section id="s02" class="sec">
+    <div class="sec-head"><span class="sec-num">02</span><h2>실제로 먹은 구성</h2></div>
+    <p class="lede">갈치조림 2인분에 계란찜, 고등어구이, 공기밥을 곁들였습니다. 조림은 2인분부터 주문되고 1인분에 갈치가 두 토막씩 들어가, 두 사람이면 네 토막입니다. 매콤한 조림만으로는 아이가 부담스러울 수 있어 <b>계란찜과 고등어구이를 함께</b> 시키는 조합이 편했습니다.</p>
+
+    <div class="card"><div class="body">
+      <table class="tbl">
+        <thead><tr><th>주문</th><th class="num">가격</th><th>메모</th></tr></thead>
+        <tbody>
+          <tr><td>갈치조림 2인분</td><td class="num">28,000원</td><td>1인분 14,000원 · 2인분부터 주문</td></tr>
+          <tr><td>계란찜</td><td class="num">3,000~6,000원</td><td>기본 반찬이 아니라 별도 주문 · 조림과 함께 시키면 3,000원 선</td></tr>
+          <tr><td>고등어구이</td><td class="num">12,000원</td><td>한 마리 · 기름에 튀기듯 노릇하게</td></tr>
+          <tr><td>공기밥</td><td class="num">1,000원대</td><td>조림 양념에 비벼 먹는 게 이 집의 기본</td></tr>
+          <tr><td>서비스 갈치튀김</td><td class="num">0원</td><td>조림 주문 시 제공 · 리필은 되지 않습니다</td></tr>
+        </tbody>
+      </table>
+      <p class="small muted" style="margin:10px 0 0">가격은 네이버 플레이스·지도 등록 정보와 2026년 하반기 방문 후기를 대조한 값입니다. 시장 물가라 자주 바뀌니 식당 메뉴판을 기준으로 보세요.</p>
+    </div></div>
+
+    <div class="callout sage">
+      <span class="t">아이와 함께라면</span>
+      조림 양념은 매콤달콤한 편이라 어른에게는 딱 맞지만 아이에게는 셀 수 있습니다. <b>계란찜은 거의 맵지 않고</b>, 고등어구이는 살을 발라 밥에 얹어 주면 잘 먹습니다. 조림 양념을 밥에 조금만 섞어 주는 정도가 무난했습니다.
+    </div>
+
+    <div class="callout">
+      <span class="t">알아 두면 좋은 두 가지</span>
+      <b>된장찌개는 오전 11시까지만</b> 주문됩니다. 아침 손님을 위한 메뉴라 점심시간에는 조림·구이와 순두부찌개·청국장 쪽으로 보시면 됩니다. 그리고 <b>갈치튀김은 서비스라 리필이 안 됩니다</b> — 처음 나올 때 다 드세요.
+    </div>
+
+    <h3 style="margin:30px 0 4px">메뉴 한눈에</h3>
+    <table class="tbl">
+      <thead><tr><th>메뉴</th><th class="num">가격</th><th>메모</th></tr></thead>
+      <tbody>
+        <tr><td>갈치조림</td><td class="num">14,000원</td><td>대표 메뉴 · 1인분에 갈치 두 토막 · 2인분부터</td></tr>
+        <tr><td>갈치구이</td><td class="num">14,000~16,000원</td><td>등록 정보가 갈려 있음 · 주문 시 확인</td></tr>
+        <tr><td>고등어구이</td><td class="num">12,000원</td><td>한 마리</td></tr>
+        <tr><td>가자미구이</td><td class="num">14,000원</td><td>—</td></tr>
+        <tr><td>청국장 · 순두부찌개</td><td class="num">8,000~9,000원</td><td>식사 메뉴</td></tr>
+        <tr><td>된장찌개</td><td class="num">8,000~9,000원</td><td><b>오전 11시까지</b></td></tr>
+        <tr><td>계란찜</td><td class="num">6,000원</td><td>조림과 함께 주문하면 3,000원 선</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============ 03 ============ -->
+  <section id="s03" class="sec">
+    <div class="sec-head"><span class="sec-num">03</span><h2>남대문 갈치조림 골목 지도</h2></div>
+    <p class="lede">골목 네 집은 서로 도보 1분, 30m 안에 붙어 있습니다. 아래 카드나 지도 핀을 누르면 서로 이어집니다. 길 안내는 <b>네이버 지도</b>가 편하니, 각 카드의 초록 버튼으로 바로 넘어가세요.</p>
+
+    <div class="mapwrap">
+      <div id="map" role="application" aria-label="남대문시장 갈치조림 골목과 주변 맛집 지도"></div>
+      <noscript><div class="mapfallback">지도를 보려면 자바스크립트가 필요합니다. 아래 <a href="#s08">지도 링크</a>에서 바로 열 수 있습니다.</div></noscript>
+    </div>
+    <div class="mapbar">
+      <button class="rbtn" type="button" id="map-fit">전체 보기</button>
+      <a class="rbtn naver" href="https://map.naver.com/p/search/%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5%20%EA%B0%88%EC%B9%98%EC%A1%B0%EB%A6%BC%20%EA%B3%A8%EB%AA%A9" target="_blank" rel="noopener">네이버 지도에서 이 골목 보기 ↗</a>
+    </div>
+    <div class="legend">
+      <span><b class="g1"></b>이번에 먹은 집</span>
+      <span><b class="g2"></b>갈치조림 골목 다른 집</span>
+      <span><b class="g3"></b>2차 코스 · 주차</span>
+    </div>
+    <p class="mapnote">지도 타일은 OpenStreetMap·CARTO입니다. 실제 길 찾기와 영업시간은 네이버 지도·카카오맵에서 한 번 더 확인하세요.</p>
+  </section>
+
+  <!-- ============ 04 ============ -->
+  <section id="s04" class="sec">
+    <div class="sec-head"><span class="sec-num">04</span><h2>골목 식당 4곳 — 영업시간이 다릅니다</h2></div>
+    <p class="lede">메뉴는 네 집이 거의 같습니다. 갈치조림에 계란찜·갈치튀김이 따라오는 구성도 비슷합니다. 그래서 실제로 갈릴 때는 <b>몇 시에 여는지, 일요일에 여는지</b>가 더 중요합니다.</p>
+
+    <div class="rcards">
+      <article class="rcard" id="rc-donghwa" data-spot="donghwa">
+        <div class="rhead"><h3>동화식당</h3><span class="pill ok">일요일 영업</span></div>
+        <dl class="rrow">
+          <dt>영업</dt><dd>매일 07:00–21:00</dd>
+          <dt>전화</dt><dd>02-752-9940</dd>
+          <dt>주소</dt><dd>남대문시장길 18-8 · 골목 안쪽</dd>
+          <dt>메모</dt><dd>이번에 먹은 집 · 갈치튀김이 두툼하다는 후기가 많습니다</dd>
+        </dl>
+        <div class="ractions">
+          <a class="rbtn naver" href="https://map.naver.com/p/search/%EB%8F%99%ED%99%94%EC%8B%9D%EB%8B%B9%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5" target="_blank" rel="noopener">네이버 지도</a>
+          <button class="rbtn" type="button" data-focus="donghwa">지도에서 보기</button>
+        </div>
+      </article>
+
+      <article class="rcard" id="rc-jungang" data-spot="jungang">
+        <div class="rhead"><h3>중앙갈치 (중앙식당)</h3><span class="pill ok">일요일 영업</span></div>
+        <dl class="rrow">
+          <dt>영업</dt><dd>매일 06:00–21:00</dd>
+          <dt>전화</dt><dd>02-752-2892</dd>
+          <dt>주소</dt><dd>남대문시장길 22-12</dd>
+          <dt>메모</dt><dd>골목에서 리뷰가 가장 많은 집(구글 4.0 · 867개) · 6시 오픈이라 아침에도</dd>
+        </dl>
+        <div class="ractions">
+          <a class="rbtn naver" href="https://map.naver.com/p/search/%EC%A4%91%EC%95%99%EA%B0%88%EC%B9%98%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5" target="_blank" rel="noopener">네이버 지도</a>
+          <button class="rbtn" type="button" data-focus="jungang">지도에서 보기</button>
+        </div>
+      </article>
+
+      <article class="rcard" id="rc-wangseong" data-spot="wangseong">
+        <div class="rhead"><h3>왕성식당</h3><span class="pill ok">일요일 영업</span></div>
+        <dl class="rrow">
+          <dt>영업</dt><dd>매일 07:00–19:30</dd>
+          <dt>전화</dt><dd>02-752-9476</dd>
+          <dt>주소</dt><dd>남대문시장길 18-2</dd>
+          <dt>메모</dt><dd>네 집 중 가장 일찍 닫습니다 · 저녁 7시 반 이후엔 다른 집으로</dd>
+        </dl>
+        <div class="ractions">
+          <a class="rbtn naver" href="https://map.naver.com/p/search/%EC%99%95%EC%84%B1%EC%8B%9D%EB%8B%B9%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5" target="_blank" rel="noopener">네이버 지도</a>
+          <button class="rbtn" type="button" data-focus="wangseong">지도에서 보기</button>
+        </div>
+      </article>
+
+      <article class="rcard" id="rc-huirak" data-spot="huirak">
+        <div class="rhead"><h3>희락갈치</h3><span class="pill no">일요일 휴무</span></div>
+        <dl class="rrow">
+          <dt>영업</dt><dd>월–토 07:00–21:00 · <b>일요일 휴무</b></dd>
+          <dt>전화</dt><dd>02-755-3449</dd>
+          <dt>주소</dt><dd>남대문시장길 22-6</dd>
+          <dt>메모</dt><dd>일요일에 가면 닫혀 있습니다 · 구글 4.0 · 317개</dd>
+        </dl>
+        <div class="ractions">
+          <a class="rbtn naver" href="https://map.naver.com/p/search/%ED%9D%AC%EB%9D%BD%EA%B0%88%EC%B9%98%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5" target="_blank" rel="noopener">네이버 지도</a>
+          <button class="rbtn" type="button" data-focus="huirak">지도에서 보기</button>
+        </div>
+      </article>
+    </div>
+
+    <div class="callout wine">
+      <span class="t">일요일에 갈치조림을 먹으려면</span>
+      골목 안에서 일요일 휴무가 확인되는 곳은 <b>희락갈치</b>입니다. 동화식당·중앙갈치·왕성식당은 지도 기준 일요일에도 엽니다. 시장 상가 대부분이 일요일에 쉬지만, 식당이 모인 골목은 문을 여는 집이 있습니다.
+    </div>
+  </section>
+
+  <!-- ============ 05 ============ -->
+  <section id="s05" class="sec">
+    <div class="sec-head"><span class="sec-num">05</span><h2>2차 코스 — 남대문 칼국수 골목</h2></div>
+    <p class="lede">갈치조림을 먹고 나면 입이 매콤합니다. 갈치조림 골목에서 <b>걸어서 3분(약 200m)</b>이면 회현역 5번 출구 바로 앞 칼국수 골목입니다. 보리밥·찰밥·손칼국수·비빔냉면을 한 번에 내는 세트 구성이 이 골목의 방식입니다.</p>
+
+    <div class="card"><div class="body">
+      <h3>남대문 칼국수 골목 <span class="pill">일요일 06:00–20:00</span></h3>
+      <p class="sub">서울 중구 남대문시장4길 42-1 · 회현역 5번 출구 도보 1분</p>
+      <dl class="kv">
+        <dt>영업</dt><dd>평일 05:00–21:00 · 토 06:00–21:00 · <b>일 06:00–20:00</b></dd>
+        <dt>구성</dt><dd>보리밥·찰밥을 시키면 칼국수와 비빔냉면이 함께 나옵니다. 반대로 면을 시키면 밥이 곁들여 옵니다</dd>
+        <dt>가격</dt><dd>세트 <b>9,000~13,000원</b> · 단품 칼국수·수제비 4,500~5,000원 (2026년 하반기 기준)</dd>
+        <dt>결제</dt><dd>카드가 안 되는 집이 많습니다. <b>현금</b>을 조금 챙기세요</dd>
+        <dt>주의</dt><dd>좁고 시끌벅적합니다. 유모차는 골목 안으로 들이기 어렵습니다</dd>
+      </dl>
+      <div style="margin-top:14px">
+        <a class="btn naver" href="https://map.naver.com/p/search/%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5%20%EC%B9%BC%EA%B5%AD%EC%88%98%EA%B3%A8%EB%AA%A9" target="_blank" rel="noopener">네이버 지도로 열기 <span class="ar">↗</span></a>
+        <button class="rbtn" type="button" data-focus="kalguksu">지도에서 보기</button>
+      </div>
+    </div></div>
+
+    <div class="callout sage">
+      <span class="t">이 순서가 편합니다</span>
+      갈치조림 골목에서 밥을 먹고 → 시장 골목을 10분쯤 걷고 → 칼국수 골목에서 <b>비빔냉면이나 보리밥 하나만</b> 나눠 먹는 정도가 좋습니다. 세트가 커서 한 사람이 하나씩 시키면 남습니다.
+    </div>
+  </section>
+
+  <!-- ============ 06 ============ -->
+  <section id="s06" class="sec">
+    <div class="sec-head"><span class="sec-num">06</span><h2>호떡·간식, 주차와 오는 길</h2></div>
+    <p class="lede">갈치조림 골목에서 시장 안쪽으로 조금만 걸으면 호떡집이 있습니다. 다만 <b>일요일에는 문을 닫는 호떡집이 많아</b>, 가게를 정해 갈 때는 영업일을 먼저 보세요.</p>
+
+    <div class="spots">
+      <article class="spot">
+        <h3>총각호떡 <span class="pill ok">일요일 영업</span></h3>
+        <p>남대문시장4길 10-1 · 일요일 11:30–19:00 (월요일 휴무). 씨앗·견과 호떡을 그 자리에서 굽습니다. 구글 4.7.</p>
+        <div class="ractions">
+          <a class="rbtn naver" href="https://map.naver.com/p/search/%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5%20%ED%98%B8%EB%96%A1" target="_blank" rel="noopener">네이버 지도</a>
+          <button class="rbtn" type="button" data-focus="hotteok">지도에서 보기</button>
+        </div>
+      </article>
+      <article class="spot">
+        <h3>남대문명물호떡 · 야채호떡 <span class="pill no">일요일 휴무</span></h3>
+        <p>남대문시장길 14 · 09:00–19:00, <b>일요일 휴무</b>. 줄이 긴 대표 호떡집이라 평일·토요일에 갈 때 넣으세요.</p>
+        <div class="ractions">
+          <a class="rbtn naver" href="https://map.naver.com/p/search/%EB%82%A8%EB%8C%80%EB%AC%B8%20%EB%AA%85%EB%AC%BC%ED%98%B8%EB%96%A1" target="_blank" rel="noopener">네이버 지도</a>
+        </div>
+      </article>
+    </div>
+
+    <h3 style="margin:30px 0 4px">차 없는 거리</h3>
+    <p class="small muted">2026년 10월 24일부터 시장 안 주요 통로는 <b>매일 12:00–18:00 차량·오토바이 출입이 막힙니다</b>. 서울시 보행전용거리 안내로는 남대문시장길·2길·4길·6길이 <b>일요일·공휴일에는 24시간</b> 보행전용입니다. 차로 왔다면 시장 골목에 들이지 말고 아래 주차장에 세우고 걸어 들어오세요.</p>
+
+    <h3 style="margin:26px 0 4px">주차</h3>
+    <table class="tbl">
+      <thead><tr><th>주차장</th><th>요금</th><th>메모</th></tr></thead>
+      <tbody>
+        <tr><td>레스케이프 서울 명동</td><td class="num">투숙객 1대 무료</td><td>숙박과 함께라면 가장 저렴 · 갈치 골목까지 도보 17분(1.0km)</td></tr>
+        <tr><td>롯데백화점 본점</td><td>구매 금액별</td><td>도보 16~17분 · 무료 시간은 구매 금액에 따라 달라 백화점 안내 확인</td></tr>
+        <tr><td>조선호텔 앞 노상공영</td><td class="num">30분 1,500원</td><td>소공로 102 · <b>4면뿐</b> · 24시간</td></tr>
+        <tr><td>남산동 공영주차장</td><td class="num">5분당 300원</td><td>퇴계로20길 24 · 48면 · 24시간 · 칼국수 골목과 가깝습니다</td></tr>
+      </tbody>
+    </table>
+    <p class="small muted" style="margin:8px 0 0">요금은 중구시설관리공단 공영주차장 안내(2025년 4월 인상분) 기준입니다. 시장 안 골목은 폭이 좁아 승용차로 들어가는 것 자체를 권하지 않습니다.</p>
+
+    <h3 style="margin:26px 0 4px">오는 길</h3>
+    <dl class="kv">
+      <dt>지하철</dt><dd>4호선 <b>회현역 5번 출구</b> → 칼국수 골목이 바로 앞, 갈치조림 골목까지 도보 3분(약 210m)</dd>
+      <dt>도보</dt><dd>신세계백화점 본점·레스케이프에서 17분(1.0km) · 명동에서 남대문로를 따라 12분</dd>
+      <dt>동선</dt><dd>회현역 5번 출구 → 칼국수 골목 → 시장 중앙 통로 → 갈치조림 골목 순으로 들어가면 덜 헤맵니다</dd>
+    </dl>
+    <div style="margin-top:14px">
+      <a class="btn" href="../lescape-hocance/">레스케이프 명동 호텔 가이드 · 남대문 동선 <span class="ar">→</span></a>
+    </div>
+  </section>
+
+  <!-- ============ 07 ============ -->
+  <section id="s07" class="sec">
+    <div class="sec-head"><span class="sec-num">07</span><h2>영업시간·일요일 한눈에</h2></div>
+    <p class="lede">2026년 12월 6일 기준, 지도(구글·카카오) 등록 정보를 대조한 값입니다. 시장 상점 대부분은 일요일에 쉬지만 식당은 다릅니다.</p>
+    <table class="tbl">
+      <thead><tr><th>곳</th><th>평일·토</th><th>일요일</th><th>전화</th></tr></thead>
+      <tbody>
+        <tr class="on"><td>동화식당</td><td class="num">07:00–21:00</td><td class="num">07:00–21:00</td><td class="num">02-752-9940</td></tr>
+        <tr><td>중앙갈치</td><td class="num">06:00–21:00</td><td class="num">06:00–21:00</td><td class="num">02-752-2892</td></tr>
+        <tr><td>왕성식당</td><td class="num">07:00–19:30</td><td class="num">07:00–19:30</td><td class="num">02-752-9476</td></tr>
+        <tr><td>희락갈치</td><td class="num">07:00–21:00</td><td class="num">휴무</td><td class="num">02-755-3449</td></tr>
+        <tr><td>남대문 칼국수 골목</td><td class="num">05:00–21:00</td><td class="num">06:00–20:00</td><td>식당별</td></tr>
+        <tr><td>총각호떡</td><td class="num">11:30–19:00</td><td class="num">11:30–19:00</td><td>—</td></tr>
+        <tr><td>남대문명물호떡</td><td class="num">09:00–19:00</td><td class="num">휴무</td><td class="num">010-3343-1614</td></tr>
+      </tbody>
+    </table>
+    <p class="small muted" style="margin:10px 0 0">명절·여름휴가 기간에는 상가별로 따로 쉽니다. 시장 안내 <b>02-753-2805</b>, 또는 각 가게로 확인하세요.</p>
+  </section>
+
+  <!-- ============ 08 ============ -->
+  <section id="s08" class="sec">
+    <div class="sec-head"><span class="sec-num">08</span><h2>지도 링크</h2></div>
+    <p class="lede">현장에서 바로 열 수 있게 모아 두었습니다. 초록 버튼은 네이버 지도, 회색 버튼은 카카오맵·구글 지도입니다.</p>
+    <div class="maplist" style="display:flex;flex-wrap:wrap;gap:8px">
+      <a class="btn naver" href="https://map.naver.com/p/search/%EB%8F%99%ED%99%94%EC%8B%9D%EB%8B%B9%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5" target="_blank" rel="noopener">동화식당 (네이버)</a>
+      <a class="btn naver" href="https://map.naver.com/p/search/%EC%A4%91%EC%95%99%EA%B0%88%EC%B9%98%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5" target="_blank" rel="noopener">중앙갈치 (네이버)</a>
+      <a class="btn naver" href="https://map.naver.com/p/search/%EC%99%95%EC%84%B1%EC%8B%9D%EB%8B%B9%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5" target="_blank" rel="noopener">왕성식당 (네이버)</a>
+      <a class="btn naver" href="https://map.naver.com/p/search/%ED%9D%AC%EB%9D%BD%EA%B0%88%EC%B9%98%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5" target="_blank" rel="noopener">희락갈치 (네이버)</a>
+      <a class="btn naver" href="https://map.naver.com/p/search/%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5%20%EC%B9%BC%EA%B5%AD%EC%88%98%EA%B3%A8%EB%AA%A9" target="_blank" rel="noopener">칼국수 골목 (네이버)</a>
+      <a class="btn naver" href="https://map.naver.com/p/search/%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5%20%ED%98%B8%EB%96%A1" target="_blank" rel="noopener">호떡 (네이버)</a>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">
+      <a class="btn" href="http://place.map.kakao.com/16038622" target="_blank" rel="noopener">동화식당 (카카오)</a>
+      <a class="btn" href="http://place.map.kakao.com/8081393" target="_blank" rel="noopener">중앙식당 (카카오)</a>
+      <a class="btn" href="http://place.map.kakao.com/10619983" target="_blank" rel="noopener">왕성식당 (카카오)</a>
+      <a class="btn" href="http://place.map.kakao.com/8670706" target="_blank" rel="noopener">희락갈치 (카카오)</a>
+      <a class="btn" href="http://place.map.kakao.com/26964517" target="_blank" rel="noopener">칼국수 골목 (카카오)</a>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">
+      <a class="btn" href="https://maps.google.com/?cid=16380753487837691295" target="_blank" rel="noopener">동화식당 (구글)</a>
+      <a class="btn" href="https://maps.google.com/?cid=9588990771416045971" target="_blank" rel="noopener">중앙갈치 (구글)</a>
+      <a class="btn" href="https://maps.google.com/?cid=9895656760619704392" target="_blank" rel="noopener">왕성식당 (구글)</a>
+      <a class="btn" href="https://maps.google.com/?cid=13454373173038136652" target="_blank" rel="noopener">희락갈치 (구글)</a>
+      <a class="btn" href="https://maps.google.com/?cid=6133394879364795781" target="_blank" rel="noopener">칼국수 골목 (구글)</a>
+    </div>
+  </section>
+
+  <!-- ===== 방명록 ===== -->
+  <section class="mt-share-story" data-mt-share-story data-share-url="https://mickey0183.github.io/Mickey-Travel/namdaemun-gourmet/" aria-label="이 이야기 공유하기"></section>
+
+  <div id="guestbook" data-page="namdaemun-gourmet" data-place="남대문시장 갈치조림 골목 · 동화식당" data-date="2026.12.6 실방문"
+       data-hint-body="예: 일요일 12시엔 동화식당 대기가 15분 정도였어요. 갈치튀김은 리필이 안 됩니다."
+       data-hint-meta="예: 2025.12 · 남대문 점심 · 2명"></div>
+
+  <footer>
+    <b>조사 기준</b> 2026년 12월 6일 · 구글 지도·카카오맵·네이버 플레이스 등록 정보와 방문 후기를 대조했습니다. 사진과 영상은 같은 날 동화식당에서 직접 촬영했습니다.<br>
+    <b>가격</b> 갈치조림 1인분 14,000원 등 메뉴 가격은 등록 정보와 2026년 하반기 후기 기준이며, 시장 물가라 바뀔 수 있습니다.<br>
+    <b>주의</b> 영업시간과 휴무일은 바뀝니다. 일요일·명절에 특정 가게를 노린다면 전화로 확인하세요. 가족이 찍힌 사진은 넣지 않았고, 시장 안에서 촬영할 때는 다른 손님이 담기지 않게 했습니다.
+    <p class="sig">Namdaemun Galchi Alley · Donghwa Restaurant</p>
+    <p class="footnav"><a href="../">← 미키 여행노트</a> · <a href="../#domestic">국내여행 · 서울 미식</a> · <a href="../lescape-hocance/">레스케이프 명동 가이드</a></p>
+  </footer>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function () {
+  'use strict';
+  var SPOTS = [
+    { id:'donghwa',  n:'동화식당',        lat:37.5596989, lng:126.9769317, kind:'main', num:'1',
+      meta:'갈치조림 07:00–21:00 · 02-752-9940',
+      naver:'https://map.naver.com/p/search/%EB%8F%99%ED%99%94%EC%8B%9D%EB%8B%B9%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5' },
+    { id:'jungang',  n:'중앙갈치',        lat:37.5598149, lng:126.9770803, kind:'galchi', num:'2',
+      meta:'갈치조림 06:00–21:00 · 02-752-2892',
+      naver:'https://map.naver.com/p/search/%EC%A4%91%EC%95%99%EA%B0%88%EC%B9%98%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5' },
+    { id:'wangseong',n:'왕성식당',        lat:37.5598967, lng:126.9769420, kind:'galchi', num:'3',
+      meta:'갈치조림 07:00–19:30 · 02-752-9476',
+      naver:'https://map.naver.com/p/search/%EC%99%95%EC%84%B1%EC%8B%9D%EB%8B%B9%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5' },
+    { id:'huirak',   n:'희락갈치',        lat:37.5599063, lng:126.9770883, kind:'galchi', num:'4',
+      meta:'월–토 07:00–21:00 · 일요일 휴무',
+      naver:'https://map.naver.com/p/search/%ED%9D%AC%EB%9D%BD%EA%B0%88%EC%B9%98%20%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5' },
+    { id:'kalguksu', n:'남대문 칼국수 골목', lat:37.5581963, lng:126.9770756, kind:'spot', num:'5',
+      meta:'보리밥·칼국수·비빔냉면 · 일 06:00–20:00',
+      naver:'https://map.naver.com/p/search/%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5%20%EC%B9%BC%EA%B5%AD%EC%88%98%EA%B3%A8%EB%AA%A9' },
+    { id:'hotteok',  n:'총각호떡',        lat:37.5597111, lng:126.9772371, kind:'spot', num:'6',
+      meta:'호떡 11:30–19:00 · 월요일 휴무',
+      naver:'https://map.naver.com/p/search/%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5%20%ED%98%B8%EB%96%A1' },
+    { id:'park1',    n:'조선호텔 앞 노상공영주차장', lat:37.5639529, lng:126.9800238, kind:'spot', num:'P',
+      meta:'소공로 102 · 30분 1,500원 · 4면',
+      naver:'https://map.naver.com/p/search/%EC%A1%B0%EC%84%A0%ED%98%B8%ED%85%94%EC%95%9E%20%EA%B3%B5%EC%98%81%EC%A3%BC%EC%B0%A8%EC%9E%A5' },
+    { id:'park2',    n:'남산동 공영주차장', lat:37.5591920, lng:126.9855618, kind:'spot', num:'P',
+      meta:'퇴계로20길 24 · 5분당 300원 · 48면',
+      naver:'https://map.naver.com/p/search/%EB%82%A8%EC%82%B0%EB%8F%99%EA%B3%B5%EC%98%81%EC%A3%BC%EC%B0%A8%EC%9E%A5' }
+  ];
+
+  var el = document.getElementById('map');
+  if (!el) return;
+
+  if (typeof L === 'undefined') {
+    el.outerHTML = '<div class="mapfallback">지도를 불러오지 못했습니다. 아래 <b>지도 링크</b>에서 각 가게를 바로 열 수 있습니다. ' +
+      '<a class="btn naver" style="margin-top:10px" href="https://map.naver.com/p/search/%EB%82%A8%EB%8C%80%EB%AC%B8%EC%8B%9C%EC%9E%A5%20%EA%B0%88%EC%B9%98%EC%A1%B0%EB%A6%BC%20%EA%B3%A8%EB%AA%A9" target="_blank" rel="noopener">네이버 지도에서 골목 보기 ↗</a></div>';
+    return;
+  }
+
+  var map = L.map('map', { scrollWheelZoom: false, zoomControl: true }).setView([37.5595, 126.9770], 17);
+
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+  }).addTo(map);
+
+  var markers = {};
+  var activeCard = null;
+
+  function icon(s) {
+    var cls = s.kind === 'main' ? 'pin main' : (s.kind === 'spot' ? 'pin spot' : 'pin');
+    return L.divIcon({ className: 'pinwrap', html: '<div class="' + cls + '" data-id="' + s.id + '">' + s.num + '</div>',
+      iconSize: s.kind === 'main' ? [36, 36] : [30, 30], iconAnchor: s.kind === 'main' ? [18, 34] : [15, 30],
+      popupAnchor: [0, s.kind === 'main' ? -30 : -26] });
+  }
+
+  function popupHtml(s) {
+    return '<b>' + s.n + '</b><div class="pmeta">' + s.meta + '</div>' +
+      '<a href="' + s.naver + '" target="_blank" rel="noopener">네이버 지도 열기 ↗</a>';
+  }
+
+  SPOTS.forEach(function (s) {
+    var m = L.marker([s.lat, s.lng], { icon: icon(s), title: s.n, alt: s.n, keyboard: true })
+      .addTo(map)
+      .bindPopup(popupHtml(s), { closeButton: true, maxWidth: 220 });
+    markers[s.id] = m;
+  });
+
+  function setActive(id) {
+    document.querySelectorAll('.rcard').forEach(function (c) { c.classList.remove('on'); });
+    document.querySelectorAll('.pin').forEach(function (p) { p.classList.remove('on'); });
+    var card = document.querySelector('.rcard[data-spot="' + id + '"]');
+    if (card) { card.classList.add('on'); activeCard = card; }
+    var pin = el.querySelector('.pin[data-id="' + id + '"]');
+    if (pin) pin.classList.add('on');
+  }
+
+  function focusSpot(id, opts) {
+    var s = null;
+    for (var i = 0; i < SPOTS.length; i++) { if (SPOTS[i].id === id) s = SPOTS[i]; }
+    if (!s) return;
+    setActive(id);
+    map.flyTo([s.lat, s.lng], 18, { duration: .6 });
+    markers[id].openPopup();
+    if (opts && opts.scrollToCard) {
+      var card = document.querySelector('.rcard[data-spot="' + id + '"]');
+      if (card) {
+        var y = card.getBoundingClientRect().top + window.pageYOffset - 70;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }
+    }
+  }
+
+  SPOTS.forEach(function (s) {
+    markers[s.id].on('click', function () {
+      setActive(s.id);
+      if (s.kind === 'galchi' || s.kind === 'main') focusSpot(s.id, { scrollToCard: false });
+      else { map.flyTo([s.lat, s.lng], 18, { duration: .6 }); markers[s.id].openPopup(); }
+    });
+  });
+
+  document.querySelectorAll('[data-focus]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var id = btn.getAttribute('data-focus');
+      focusSpot(id);
+      var top = el.getBoundingClientRect().top + window.pageYOffset - 64;
+      window.scrollTo({ top: top, behavior: 'smooth' });
+    });
+  });
+
+  var fit = document.getElementById('map-fit');
+  if (fit) {
+    fit.addEventListener('click', function () {
+      var b = L.latLngBounds(SPOTS.filter(function (s) { return s.kind !== 'spot'; }).map(function (s) { return [s.lat, s.lng]; }));
+      SPOTS.forEach(function (s) { b.extend([s.lat, s.lng]); });
+      map.flyToBounds(b, { padding: [40, 40], duration: .6, maxZoom: 18 });
+      setActive(null);
+    });
+  }
+
+  /* 지도가 화면에 들어올 때 한 번 크기를 다시 계산 (폰트 로딩 대비) */
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { map.invalidateSize(); } });
+    }, { threshold: 0.15 });
+    io.observe(el);
+  }
+})();
+</script>
+<script src="../assets/guestbook.js"></script>
+<script src="../assets/share.js"></script>
+</body>
+</html>
