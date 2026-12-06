@@ -292,19 +292,19 @@
     </div>
 
     <h3 style="margin:30px 0 4px">현장 사진 7장</h3>
-    <p class="small muted" style="margin-bottom:10px">2026년 12월 6일 동화식당에서 직접 찍은 사진입니다. 간판 사진은 행인이 크게 잡혀 아래를 잘라냈습니다.</p>
+    <p class="small muted" style="margin-bottom:10px">2026년 12월 6일 동화식당에서 직접 찍은 사진입니다. 간판은 잘 보이도록 동네 간판만 잘라 담았습니다.</p>
     <div class="strip-photos">
       <figure><img loading="lazy" decoding="async" src="photos/donghwa-sign.jpg" alt="동화식당 붉은 상자 간판과 골목 입구"><figcaption>골목 안쪽, 붉은 간판이 이정표</figcaption></figure>
       <figure><img loading="lazy" decoding="async" src="photos/donghwa-galchi-jorim.jpg" alt="뚝배기에 담긴 갈치조림 — 붉은 양념과 갈치 토막, 대파"><figcaption>뚝배기 갈치조림 · 1인분에 갈치 두 토막</figcaption></figure>
       <figure><img loading="lazy" decoding="async" src="photos/donghwa-galchi-fry.jpg" alt="접시에 담긴 서비스 갈치튀김 세 토막"><figcaption>서비스 갈치튀김 · 조림 주문 시</figcaption></figure>
       <figure><img loading="lazy" decoding="async" src="photos/donghwa-galchi-fry-close.jpg" alt="갈치튀김 클로즈업 — 노릇한 튀김옷"><figcaption>겉은 바삭하게, 살은 촉촉하게</figcaption></figure>
       <figure><img loading="lazy" decoding="async" src="photos/donghwa-egg-pot.jpg" alt="뚝배기에 부풀어 오른 계란찜"><figcaption>뚝배기 계란찜 · 맵지 않은 한 그릇</figcaption></figure>
-      <figure><img loading="lazy" decoding="async" src="photos/donghwa-table-1.jpg" alt="갈치조림·계란찜·김치·콩나물·미역줄기와 공기밥이 놓인 상"><figcaption>한 상 차림 · 반찬은 김치·콩나물·미역줄기</figcaption></figure>
-      <figure><img loading="lazy" decoding="async" src="photos/donghwa-table-2.jpg" alt="고등어구이를 곁들인 상 차림"><figcaption>고등어구이를 더한 상</figcaption></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/donghwa-table-1.jpg" alt="갈치조림·계란찜·김치·콩나물 반찬과 공기밥이 놓인 상"><figcaption>한 상 차림 · 조림·계란찜·반찬 셋</figcaption></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/donghwa-table-2.jpg" alt="갈치조림과 계란찜, 김치와 나물, 공기밥 세 그릇이 놓인 두 사람 상"><figcaption>두 사람 상 · 공기밥 세 그릇</figcaption></figure>
     </div>
 
     <h3 style="margin:32px 0 4px">영상 2편</h3>
-    <p class="small muted" style="margin-bottom:10px">보글보글 끓는 조림과 갈치튀김 접시를 짧게 담았습니다. 소리는 빼고 자동 반복으로 올렸습니다.</p>
+    <p class="small muted" style="margin-bottom:10px">보글보글 끓는 조림과 갈치튀김 접시를 3~4초로 담았습니다. 소리를 뺀 영상이라 재생을 누르면 반복 재생됩니다.</p>
     <div class="vidgrid">
       <figure class="vidbox">
         <video src="photos/donghwa-galchi-pot.mp4" poster="photos/donghwa-galchi-jorim.jpg" playsinline muted loop controls preload="metadata" aria-label="동화식당 갈치조림이 보글보글 끓는 모습"></video>
@@ -379,7 +379,7 @@
       <span><b class="g2"></b>갈치조림 골목 다른 집</span>
       <span><b class="g3"></b>2차 코스 · 주차</span>
     </div>
-    <p class="mapnote">지도 타일은 OpenStreetMap입니다. 실제 길 찾기와 영업시간은 네이버 지도·카카오맵에서 한 번 더 확인하세요.</p>
+    <p class="mapnote">지도는 갈치조림 골목을 중심으로 열립니다. 2차 코스·주차까지 한 번에 보려면 <b>전체 보기</b>를 누르세요. 타일은 OpenStreetMap입니다.</p>
   </section>
 
   <!-- ============ 04 ============ -->
@@ -579,7 +579,7 @@
 
   <div id="guestbook" data-page="namdaemun-gourmet" data-place="남대문시장 갈치조림 골목 · 동화식당" data-date="2026.12.6 실방문"
        data-hint-body="예: 일요일 12시엔 동화식당 대기가 15분 정도였어요. 갈치튀김은 리필이 안 됩니다."
-       data-hint-meta="예: 2025.12 · 남대문 점심 · 2명"></div>
+       data-hint-meta="예: 2026.12 · 남대문 점심 · 2명"></div>
 
   <footer>
     <b>조사 기준</b> 2026년 12월 6일 · 구글 지도·카카오맵·네이버 플레이스 등록 정보와 방문 후기를 대조했습니다. 사진과 영상은 같은 날 동화식당에서 직접 촬영했습니다.<br>
@@ -631,7 +631,8 @@
     return;
   }
 
-  var map = L.map('map', { scrollWheelZoom: false, zoomControl: true }).setView([37.5598, 126.9770], 18);
+  var narrow = window.innerWidth < 620;
+  var map = L.map('map', { scrollWheelZoom: false, zoomControl: true }).setView([37.5598, 126.9770], narrow ? 19 : 18);
 
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
