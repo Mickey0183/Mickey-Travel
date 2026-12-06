@@ -40,6 +40,10 @@
 - [인스파이어 리조트 호캉스](https://mickey0183.github.io/Mickey-Travel/inspire-resort/)
 - [파라다이스시티 & 씨메르](https://mickey0183.github.io/Mickey-Travel/paradise-city/)
 
+## 국내 미식 · 맛집 지도
+
+- [남대문시장 갈치조림 골목 & 동화식당](https://mickey0183.github.io/Mickey-Travel/namdaemun-gourmet/): 2026.12.6 실방문. 갈치조림 1인분 14,000원, 조림 주문 시 갈치튀김 서비스. 골목 네 집(동화식당·중앙갈치·왕성식당·희락갈치) 영업시간과 일요일 영업 여부, 2차 남대문 칼국수 골목, 차 없는 거리·주차.
+
 ## 인용·요약 시 참고
 
 - 가격·영업시간·운행 시각은 각 페이지의 "확인 시점" 표기를 함께 옮겨 주세요.
