@@ -163,6 +163,11 @@
 
   /* ---------- photo strip ---------- */
   .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 4px}
+  .strip-photos{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0 2px}
+  @media(min-width:760px){.strip-photos{grid-template-columns:repeat(3,1fr)}}
+  .strip-photos figure{margin:0}
+  .strip-photos img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;background:#efe9de}
+  .strip-photos figcaption{font-size:11px;color:var(--faint);line-height:1.5;margin-top:6px}
   .strip figure{margin:0}
   .strip img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:12px;background:#efe9de}
   .strip figcaption{font-size:11px;color:var(--faint);line-height:1.5;margin-top:6px}
@@ -273,6 +278,17 @@
       </div>
     </div>
 
+    <h3 style="margin:30px 0 4px">16층 객실 — 실제로 묵은 방</h3>
+    <p class="small muted" style="margin-bottom:10px">2026년 12월 5일 16층 트윈룸에서 찍은 사진입니다. 붉은 벽에 금빛 몰딩, 캐노피 침대와 체크 무늬 대리석 욕실 — 사진으로 미리 보던 그대로였습니다.</p>
+    <div class="strip-photos">
+      <figure><img loading="lazy" decoding="async" src="photos/lescape-room.jpg" alt="레스케이프 16층 트윈룸 — 붉은 벽과 캐노피 침대, 레드 소파"><figcaption>트윈룸 · 캐노피 침대와 레드 소파</figcaption></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/lescape-bathtub.jpg" alt="객실 욕실 — 독립 욕조와 검정·흰색 체크 대리석 바닥"><figcaption>욕실 · 독립 욕조와 체크 대리석</figcaption></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/lescape-gym.jpg" alt="8층 피트니스 — 러닝머신과 밤 창밖"><figcaption>8층 피트니스 · 24시간 개방</figcaption></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/lescape-corridor.jpg" alt="객실 복도 — 금빛 조명 아래 1614호 도어 사인"><figcaption>복도 · 1614호 사인</figcaption></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/lescape-wine-cellar.jpg" alt="호텔 와인 셀러 — 유리 진열장에 놓인 와인과 책"><figcaption>와인 셀러 · 로비 진열</figcaption></figure>
+      <figure><img loading="lazy" decoding="async" src="photos/lescape-library.jpg" alt="7층 라이브러리 — 책장과 샹들리에, 크리스마스 장식"><figcaption>7층 라이브러리 · 투숙객 전용</figcaption></figure>
+    </div>
+
     <h3 style="margin:30px 0 4px">층별로 이렇게 쓰면 좋습니다</h3>
     <p class="small muted" style="margin-bottom:10px">체크인과 조식은 7층, 식사는 6층, 전망은 26층으로 용도가 나뉘어 있습니다.</p>
 
@@ -283,7 +299,9 @@
         <p class="sub">팔레드신 11:30–15:00 / 17:30–22:00 · 티 살롱 11:00–18:00 · 02-317-4001</p>
         <p class="small">1930년대 상하이를 옮긴 모던 차이니즈 <b>팔레드신</b>은 전 연령이라 아이와 함께 앉기 좋습니다. 옆 <b>티 살롱</b>은 디저트와 차로 비를 피하기 좋은 자리 — 체크인 전후로 시간을 보내기 편합니다.</p>
       </div></div>
-      <div class="card"><div class="body">
+      <div class="card">
+        <img loading="lazy" decoding="async" class="ph" src="photos/lescape-library.jpg" alt="7층 라이브러리 — 책장과 크리스마스 장식">
+        <div class="body">
         <div class="kicker">7F · 체크인 · 라운지</div>
         <h3>라 메종 부티크 · 라이브러리</h3>
         <p class="sub">리셉션 7층 · 조식 07:00–10:30 · 라이브러리 투숙객 전용</p>
@@ -645,11 +663,14 @@
         <a class="btn" href="https://maps.google.com/?cid=4950632065917241491">지도</a>
       </div></div>
 
-      <div class="card"><div class="body">
+      <div class="card">
+        <img loading="lazy" decoding="async" class="ph wide" src="photos/lescape-facade.jpg" alt="신세계 본점 신세계스퀘어 미디어파사드 — 달과 고래가 흐르는 12월 밤">
+        <div class="body">
         <div class="kicker">21:10 · 마지막</div>
         <h3>신세계 본점 ‘신세계스퀘어’ 미디어파사드</h3>
         <p class="sub">소공로 63 · 호텔 길 건너 도보 3분 · 17:00–24:00 · 무료</p>
         <p class="small">3분 40초짜리 <b>3D 아나모픽 곰 영상</b>이 반복됩니다. 호텔 바로 앞이라 <b>마지막 코스로 딱</b> — 영상이 끝나면 그대로 숙소로 들어갑니다.</p>
+        <p class="small muted">12월 5일 밤에는 달과 고래, 북극곰 장면이 차례로 흘렀습니다. 광장은 우산 쓴 인파로 가득하니 <b>호텔 쪽에서 올려다보는 자리</b>가 덜 붐빕니다.</p>
         <a class="btn" href="https://maps.google.com/?cid=15514116798790100068">지도</a>
       </div></div>
     </div>
