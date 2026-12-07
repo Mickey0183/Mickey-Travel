@@ -1332,17 +1332,6 @@
     });
   });
 
-  document.querySelectorAll('.spot.near').forEach(function (card) {
-    card.addEventListener('click', function (e) {
-      if (e.target.closest('a,button')) return;
-      var id = card.getAttribute('data-nspot');
-      if (!id) return;
-      focusSpot(id);
-      var y = el.getBoundingClientRect().top + window.pageYOffset - 64;
-      window.scrollTo({ top: y, behavior: 'smooth' });
-    });
-  });
-
   var fit = document.getElementById('nmap-fit');
   if (fit) {
     fit.addEventListener('click', function () {
