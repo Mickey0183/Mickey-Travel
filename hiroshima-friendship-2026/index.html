@@ -14,9 +14,9 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#faf8f4">
 <title>히로시마 남자 둘 밤의 12선 · 3박 4일 우정여행 동선</title>
-<meta name="description" content="2026.12.10~12.12 히로시마 남자 둘, 밤 12곳. 호텔 인터게이트 히로시마에서 도보 7~19분권으로 잡은 브루펍·일본주·야키토리·굴·위스키·크래프트 맥주 동선과 요일별 영업시간, 호텔 기점 순환 동선, 예약 우선순위를 한 페이지에 정리했습니다.">
+<meta name="description" content="2026.12.10~12.12 히로시마 남자 둘, 밤 12곳. 호텔 인터게이트 히로시마에서 도보 7~19분권으로 잡은 브루펍·일본주·야키토리·굴·위스키·크래프트 맥주 동선과 요일별 영업시간, 호텔 기점 순환 동선, 예약 우선순위를 한 페이지에 정리했습니다. 호텔 문 앞 도보 1~3분 이자카야·바 5곳도 구글 지도로 연결했습니다.">
 <meta property="og:title" content="히로시마 남자 둘 · 밤의 12선">
-<meta property="og:description" content="2026.12.10~12.12 · 호텔 도보 7~19분권. 브루펍에서 일본주, 야키토리에서 굴, 마지막 밤은 위스키 바 두 곳이거나 크래프트 맥주 두 곳. 호텔로 돌아오는 순환 동선과 영업시간·예약 순서.">
+<meta property="og:description" content="2026.12.10~12.12 · 호텔 도보 7~19분권. 브루펍에서 일본주, 야키토리에서 굴, 마지막 밤은 위스키 바 두 곳이거나 크래프트 맥주 두 곳. 호텔로 돌아오는 순환 동선과 영업시간·예약 순서, 그리고 호텔 문 앞 도보 1~3분 이자카야·바 5곳.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://mickey0183.github.io/Mickey-Travel/hiroshima-friendship-2026/">
 <meta property="og:image" content="https://mickey0183.github.io/Mickey-Travel/hiroshima-friendship-2026/images/harebare.jpg">
@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="../assets/booking-cta.css">
 <link rel="stylesheet" href="../assets/guestbook.css">
 <link rel="stylesheet" href="../assets/share.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <style>
   :root{
     --bg:#faf8f4; --paper:#f6f2ea; --card:#fffdf9;
@@ -176,6 +177,51 @@
     border:1px solid var(--line2);border-radius:3px;padding:5px 9px;background:#fdfbf6}
   .mapbtn:hover{background:#f2ece0;color:var(--ink)}
   .mapbtn.food{border-color:rgba(180,81,58,.35);color:var(--coral-d)}
+  .mapbtn.solid{background:var(--coral);border-color:var(--coral);color:#fff}
+  .mapbtn.solid:hover{background:var(--coral-d);border-color:var(--coral-d);color:#fff}
+  .mapmini{display:inline-block;margin-left:5px;font-size:9.5px;font-weight:600;letter-spacing:0;color:var(--coral-d);
+    border:1px solid rgba(180,81,58,.3);border-radius:2px;padding:0 4px;line-height:1.65;white-space:nowrap;vertical-align:1px}
+  .mapmini:hover{background:var(--coral-t);color:var(--coral-d)}
+  .mapmini + .mapmini{margin-left:3px}
+  .tbl td.nw{white-space:nowrap}
+
+  /* ---------- nearby map (Leaflet) ---------- */
+  .mapwrap{position:relative;margin:14px 0 6px}
+  #nmap{height:420px;width:100%;border-radius:4px;border:1px solid var(--line);background:#efe9de;z-index:0}
+  @media(max-width:620px){#nmap{height:330px}}
+  #nmap .leaflet-tile-pane{filter:grayscale(.38) saturate(.78) brightness(1.03) contrast(.95)}
+  .mapbar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+  .mapnote{font-size:11.6px;color:var(--muted);line-height:1.65;margin:8px 0 0}
+  .mapfallback{padding:18px;font-size:12.6px;line-height:1.7;color:var(--ink2);background:var(--paper);border:1px dashed var(--line2);border-radius:3px}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:11.5px;color:var(--muted);margin:10px 0 0}
+  .legend b{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:0}
+  .legend .g1{background:var(--coral)} .legend .g2{background:#fff;border:2px solid var(--emerald)}
+  .legend .g3{background:var(--indigo)}
+  .npin{width:32px;height:32px;border-radius:50%;background:#fff;border:2px solid var(--emerald);color:var(--emerald);
+    font:700 10.5px/27px "Pretendard Variable",Pretendard,sans-serif;text-align:center;letter-spacing:-.02em;
+    box-shadow:0 3px 10px rgba(40,30,20,.26)}
+  .npin.bar{border-color:var(--indigo);color:var(--indigo)}
+  .npin.hotel{width:38px;height:38px;line-height:33px;background:var(--coral);border-color:#fff;color:#fff;font-size:13px;
+    box-shadow:0 4px 14px rgba(140,59,40,.45)}
+  .npin.on{background:var(--amber);border-color:var(--amber);color:#fff}
+  .leaflet-container{font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",system-ui,sans-serif}
+  .leaflet-popup-content{margin:11px 14px 12px;font-size:12.5px;line-height:1.6;color:var(--ink)}
+  .leaflet-popup-content b{font-family:var(--serif);font-size:14px;display:block;margin-bottom:2px}
+  .leaflet-popup-content .pmeta{color:var(--muted);font-size:11.5px}
+  .leaflet-popup-content a{display:inline-block;margin-top:7px;margin-right:5px;font-size:11px;font-weight:600;color:#fff;
+    background:var(--coral);padding:4px 9px;border-radius:2px}
+  .leaflet-popup-content a.alt{background:var(--paper);color:var(--ink2);border:1px solid var(--line2)}
+  .leaflet-container a.leaflet-popup-close-button{color:#8a7a68}
+
+  /* ---------- nearby spot card ---------- */
+  .spot.near .spot-no{background:rgba(47,125,99,.86)}
+  .spot.near.bar .spot-no{background:rgba(70,71,126,.86)}
+  .spot-media.plain{display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 32% 24%,#f5ecdb,#e6d9c2 72%)}
+  .spot-media.plain .plabel{position:relative;z-index:1;text-align:center;font-family:var(--serif);
+    font-size:34px;line-height:1.15;color:rgba(88,69,47,.62);letter-spacing:.06em}
+  .spot-media.plain .plabel small{display:block;margin-top:8px;font-family:"Pretendard Variable",Pretendard,sans-serif;
+    font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:rgba(88,69,47,.5)}
 
   @media(max-width:700px){
     .spot{grid-template-columns:1fr}
@@ -224,7 +270,7 @@
 
   @media print{
     body{background:#fff}
-    .homebar,.navchips,.bk,.mapbtn,.mt-share-story,#guestbook{display:none!important}
+    .homebar,.navchips,.bk,.mapbtn,.mapmini,.mapwrap,.mapbar,.legend,.mapnote,.mt-share-story,#guestbook{display:none!important}
     .hero{min-height:280px}
     .spot,.sec,.dayhead{break-inside:avoid;box-shadow:none}
     .sec{break-inside:auto}
@@ -257,6 +303,7 @@
       <span class="chip">💴 1인 하루 <b>8,000~15,000엔</b></span>
       <span class="chip">📞 예약 <b>3곳 먼저</b></span>
       <span class="chip">🏨 호텔 기점 <b>순환 동선</b></span>
+      <span class="chip">🏮 호텔 옆 <b>5곳</b> · 도보 1~3분</span>
     </div>
   </div>
 </header>
@@ -271,6 +318,7 @@
     <a href="#day2">2일차 금</a>
     <a href="#day3">3일차 토</a>
     <a href="#late">심야</a>
+    <a href="#nearby">호텔 옆 5곳</a>
     <a href="#hours">영업 확인표</a>
     <a href="#book">예약 순서</a>
     <a href="#cautions">주의</a>
@@ -328,9 +376,9 @@
     <table class="tbl multi">
       <thead><tr><th>시간</th><th>장소</th><th>장르</th><th>1인 예산</th></tr></thead>
       <tbody>
-        <tr><td>18:45</td><td data-l="장소">나가타야 <span class="muted">(기존 일정)</span></td><td data-l="장르">오코노미야키</td><td data-l="1인 예산">1,500~2,000엔</td></tr>
-        <tr><td>20:05</td><td data-l="장소">① HAREBARE</td><td data-l="장르">브루펍 · 숯불</td><td data-l="1인 예산">3,000~4,000엔</td></tr>
-        <tr><td>21:45</td><td data-l="장소">② SakeBank</td><td data-l="장르">일본주 바</td><td data-l="1인 예산">2,000~3,000엔</td></tr>
+        <tr><td>18:45</td><td data-l="장소">나가타야 <span class="muted">(기존 일정)</span><a class="mapmini" href="https://maps.google.com/?cid=6100093757112260581" target="_blank" rel="noopener" aria-label="나가타야 구글 지도">지도</a></td><td data-l="장르">오코노미야키</td><td data-l="1인 예산">1,500~2,000엔</td></tr>
+        <tr><td>20:05</td><td data-l="장소">① HAREBARE<a class="mapmini" href="https://maps.google.com/?cid=16473552546365294994" target="_blank" rel="noopener" aria-label="하레바레 구글 지도">지도</a></td><td data-l="장르">브루펍 · 숯불</td><td data-l="1인 예산">3,000~4,000엔</td></tr>
+        <tr><td>21:45</td><td data-l="장소">② SakeBank<a class="mapmini" href="https://maps.google.com/?cid=10252725487682371864" target="_blank" rel="noopener" aria-label="사케뱅크 구글 지도">지도</a></td><td data-l="장르">일본주 바</td><td data-l="1인 예산">2,000~3,000엔</td></tr>
       </tbody>
     </table>
 
@@ -338,9 +386,9 @@
     <table class="tbl multi">
       <thead><tr><th>시간</th><th>장소</th><th>장르</th><th>1인 예산</th></tr></thead>
       <tbody>
-        <tr><td>19:00</td><td data-l="장소">③ 鳥長</td><td data-l="장르">야키토리 노포</td><td data-l="1인 예산">5,000~6,000엔</td></tr>
-        <tr><td>20:45</td><td data-l="장소">④ 牡蠣ひよっこ商店</td><td data-l="장르">굴 · 해산물</td><td data-l="1인 예산">3,000~5,000엔</td></tr>
-        <tr><td>22:00</td><td data-l="장소">⑤ 半地下酒場じゃけえ</td><td data-l="장르">반지하 사카바</td><td data-l="1인 예산">3,500~4,500엔</td></tr>
+        <tr><td>19:00</td><td data-l="장소">③ 鳥長<a class="mapmini" href="https://maps.google.com/?cid=17896928906499871978" target="_blank" rel="noopener" aria-label="토리초 구글 지도">지도</a></td><td data-l="장르">야키토리 노포</td><td data-l="1인 예산">5,000~6,000엔</td></tr>
+        <tr><td>20:45</td><td data-l="장소">④ 牡蠣ひよっこ商店<a class="mapmini" href="https://maps.google.com/?cid=15388478439986760340" target="_blank" rel="noopener" aria-label="효옷코 구글 지도">지도</a></td><td data-l="장르">굴 · 해산물</td><td data-l="1인 예산">3,000~5,000엔</td></tr>
+        <tr><td>22:00</td><td data-l="장소">⑤ 半地下酒場じゃけえ<a class="mapmini" href="https://maps.google.com/?cid=12546065565444843251" target="_blank" rel="noopener" aria-label="자케에 구글 지도">지도</a></td><td data-l="장르">반지하 사카바</td><td data-l="1인 예산">3,500~4,500엔</td></tr>
       </tbody>
     </table>
 
@@ -348,9 +396,9 @@
     <table class="tbl multi">
       <thead><tr><th>시간</th><th>장소</th><th>장르</th><th>1인 예산</th></tr></thead>
       <tbody>
-        <tr><td>18:00</td><td data-l="장소">⑥ バケツ 紙屋町 <span class="muted">/ ⑦ 鶴乃や (택1)</span></td><td data-l="장르">오이스터바 / 와식</td><td data-l="1인 예산">4,000~5,000엔 / 6,000~8,000엔</td></tr>
-        <tr><td>20:00</td><td data-l="장소">⑧ NIKKA BAR 今市</td><td data-l="장르">니카 위스키바</td><td data-l="1인 예산">3,000~6,000엔</td></tr>
-        <tr><td>21:40</td><td data-l="장소">⑨ 酒肆 洋</td><td data-l="장르">재패니즈 위스키바</td><td data-l="1인 예산">3,000~7,000엔</td></tr>
+        <tr><td>18:00</td><td data-l="장소">⑥ バケツ 紙屋町 <span class="muted">/ ⑦ 鶴乃や (택1)</span><a class="mapmini" href="https://maps.google.com/?cid=4083815716482113196" target="_blank" rel="noopener" aria-label="바케쓰 구글 지도">지도</a><a class="mapmini" href="https://maps.google.com/?cid=15403191298061155478" target="_blank" rel="noopener" aria-label="쓰루노야 구글 지도">지도</a></td><td data-l="장르">오이스터바 / 와식</td><td data-l="1인 예산">4,000~5,000엔 / 6,000~8,000엔</td></tr>
+        <tr><td>20:00</td><td data-l="장소">⑧ NIKKA BAR 今市<a class="mapmini" href="https://maps.google.com/?cid=16038247149725410307" target="_blank" rel="noopener" aria-label="니카 이마이치 구글 지도">지도</a></td><td data-l="장르">니카 위스키바</td><td data-l="1인 예산">3,000~6,000엔</td></tr>
+        <tr><td>21:40</td><td data-l="장소">⑨ 酒肆 洋<a class="mapmini" href="https://maps.google.com/?cid=17286401519851529317" target="_blank" rel="noopener" aria-label="슈시 요 구글 지도">지도</a></td><td data-l="장르">재패니즈 위스키바</td><td data-l="1인 예산">3,000~7,000엔</td></tr>
       </tbody>
     </table>
 
@@ -358,9 +406,9 @@
     <table class="tbl multi">
       <thead><tr><th>시간</th><th>장소</th><th>장르</th><th>1인 예산</th></tr></thead>
       <tbody>
-        <tr><td>18:00</td><td data-l="장소">⑥ バケツ 紙屋町 <span class="muted">/ ⑦ 鶴乃や (택1)</span></td><td data-l="장르">오이스터바 / 와식</td><td data-l="1인 예산">4,000~5,000엔 / 6,000~8,000엔</td></tr>
-        <tr><td>20:00</td><td data-l="장소">⑪ KeMBY's Brew Pub</td><td data-l="장르">브루펍 · 자사 맥주</td><td data-l="1인 예산">2,000~3,000엔</td></tr>
-        <tr><td>22:15</td><td data-l="장소">⑫ THE SMITH</td><td data-l="장르">크래프트 맥주바</td><td data-l="1인 예산">3,000~4,000엔</td></tr>
+        <tr><td>18:00</td><td data-l="장소">⑥ バケツ 紙屋町 <span class="muted">/ ⑦ 鶴乃や (택1)</span><a class="mapmini" href="https://maps.google.com/?cid=4083815716482113196" target="_blank" rel="noopener" aria-label="바케쓰 구글 지도">지도</a><a class="mapmini" href="https://maps.google.com/?cid=15403191298061155478" target="_blank" rel="noopener" aria-label="쓰루노야 구글 지도">지도</a></td><td data-l="장르">오이스터바 / 와식</td><td data-l="1인 예산">4,000~5,000엔 / 6,000~8,000엔</td></tr>
+        <tr><td>20:00</td><td data-l="장소">⑪ KeMBY's Brew Pub<a class="mapmini" href="https://maps.google.com/?cid=17793798253989606952" target="_blank" rel="noopener" aria-label="켐비즈 구글 지도">지도</a></td><td data-l="장르">브루펍 · 자사 맥주</td><td data-l="1인 예산">2,000~3,000엔</td></tr>
+        <tr><td>22:15</td><td data-l="장소">⑫ THE SMITH<a class="mapmini" href="https://maps.google.com/?cid=6283995559731977210" target="_blank" rel="noopener" aria-label="더 스미스 구글 지도">지도</a></td><td data-l="장르">크래프트 맥주바</td><td data-l="1인 예산">3,000~4,000엔</td></tr>
       </tbody>
     </table>
 
@@ -368,7 +416,7 @@
     <table class="tbl multi">
       <thead><tr><th>시간</th><th>장소</th><th>장르</th><th>1인 예산</th></tr></thead>
       <tbody>
-        <tr><td>23:30~</td><td data-l="장소">⑩ 衝青天</td><td data-l="장르">굴 소금 라멘</td><td data-l="1인 예산">1,000~1,900엔</td></tr>
+        <tr><td>23:30~</td><td data-l="장소">⑩ 衝青天<a class="mapmini" href="https://maps.google.com/?cid=11387379862327954182" target="_blank" rel="noopener" aria-label="세이텐오 츠케 구글 지도">지도</a></td><td data-l="장르">굴 소금 라멘</td><td data-l="1인 예산">1,000~1,900엔</td></tr>
       </tbody>
     </table>
 
@@ -455,6 +503,7 @@
         <li><b>히로덴 막차</b>는 이 구간에서 <b>22시대 후반~23시 전</b>에 끊깁니다(1호선 広島駅 방면, 2026-12-05 조회). 23시가 넘으면 전차는 없다고 보고 호텔까지 <b>도보 7~14분</b>이나 택시를 잡으세요.</li>
         <li><b>24:00에 닫는 곳</b> — ⑧ NIKKA · ⑨ 洋 · ⑤ じゃけえ · ⑫ THE SMITH(L.O. 23:30). 마지막 잔은 23:30까지입니다.</li>
         <li><b>01:00까지</b> — ④ ひよっこ · ⑪ 켐비즈(금·토). <b>02:00까지</b> — ⑩ 衝青天(L.O. 01:30).</li>
+        <li><b>24시를 넘기면</b> — 호텔 앞 <a class="inline" href="#nearby">N3 FOUQUE(01:00)·N5 Pub&amp;Bar 9(03:00)</a>. 둘 다 호텔 80m·220m입니다.</li>
         <li>호텔에서 가장 먼 곳은 <b>⑪ 켐비즈 19분(1.4km)</b>, 그다음 ⑥ バケツ·① 하레바레 16분입니다. 이 셋은 낮에 지나가며 길을 익혀 두면 밤이 편합니다.</li>
       </ul>
     </div>
@@ -830,7 +879,7 @@
       <span class="tag">Late night · 23:30~</span>
       <h2>술 끝난 뒤, 굴 소금 라멘 한 그릇</h2>
     </div>
-    <p class="sec-desc">바 두 곳을 나오면 24시입니다. 그때 문을 여는 해장 자리가 ⑩입니다. 돼지고기를 쓰지 않고 소뼈 베이스라 다음 날 부담이 덜합니다.</p>
+    <p class="sec-desc">바 두 곳을 나오면 24시입니다. 그때 문을 여는 해장 자리가 ⑩입니다. 돼지고기를 쓰지 않고 소뼈 베이스라 다음 날 부담이 덜합니다. 술이 더 당기면 호텔 앞 다섯 곳 중 <a class="inline" href="#nearby">N3 FOUQUE(01:00)·N5 Pub&amp;Bar 9(03:00)</a>가 더 열어 둡니다.</p>
 
     <article class="spot" id="p10">
       <figure class="spot-media">
@@ -860,6 +909,179 @@
     <p class="note-inline">쓰케멘 쪽이 당기면 기존 가이드의 <b>爆弾屋</b>(신텐치, 매콤 쓰케멘)와 <b>國松</b>(핫초보리, 시루나시 탄탄멘)을 그대로 쓰면 됩니다. 두 집 모두 <a class="inline" href="../hiroshima-2026/#food">히로시마 3박 4일 가이드</a>에 정리해 두었습니다.</p>
   </section>
 
+  <!-- ================= 호텔 바로 옆 5곳 ================= -->
+  <section id="nearby" class="sec">
+    <div class="sec-head">
+      <span class="tag">Next door · 1–3 min</span>
+      <h2>호텔 문을 나서면 바로 — 도보 1~3분 이자카야 &amp; 바 5곳</h2>
+    </div>
+    <p class="sec-desc">위의 열두 곳은 하루 세 곳씩 돌아 호텔로 돌아오는 동선입니다. 이 다섯 곳은 그 동선 밖에서 쓰는 카드입니다 — ① 하레바레가 부정휴로 닫았을 때, ② 사케뱅크나 ⑨ 酒肆 洋이 만석일 때, 24시에 닫는 바에서 나왔는데 한 잔이 더 당길 때. 모두 호텔 인터게이트와 같은 텟포초 블록이나 한 블록 안, <b>80~220m·도보 1~3분</b>이고 12/10(목)~12/12(토) 사흘 다 문을 엽니다. 영업시간과 평점은 2026-12-08 구글 지도 장소 데이터 기준입니다.</p>
+
+    <div class="callout">
+      <span class="t">다섯 곳을 쓰는 세 가지 순간</span>
+      <ul>
+        <li><b>12선이 끝난 뒤 한 잔 더</b> — N3 FOUQUE(01:00까지)와 N5 Pub&amp;Bar 9(03:00까지). 호텔까지 80m·220m라 마지막 잔 뒤에도 걸어 들어갑니다.</li>
+        <li><b>부정휴·만석 대안</b> — ① 하레바레가 닫았으면 N2 七宝丸(24:00까지), ② 사케뱅크가 붐비면 N4 小人(사케 바), ⑨ 酒肆 洋이 만석이면 N3.</li>
+        <li><b>호텔에 짐 풀고 바로</b> — N1 出道는 120m·1~2분. 사시미 모둠을 안주로 가볍게 시작하기 좋습니다.</li>
+      </ul>
+    </div>
+
+    <div class="tcap"><b>호텔 옆 5곳</b><span class="d">1–3 MIN</span><span>전부 鉄砲町 · 목~토 영업</span></div>
+    <table class="tbl multi">
+      <thead><tr><th>장소</th><th>장르</th><th>도보</th><th>영업 (목~토)</th><th>평점</th></tr></thead>
+      <tbody>
+        <tr><td>N1 出道 鉄砲町店 <a class="mapmini" href="https://maps.google.com/?cid=3467198548066015972" target="_blank" rel="noopener" aria-label="출도 텟포초점 구글 지도">지도↗</a></td><td data-l="장르">이자카야 · 해산물</td><td data-l="도보">1~2분 · 120m</td><td data-l="영업">목·토 17:00–23:00 · 금 17:00–23:30 · 일 휴무</td><td data-l="평점" class="nw">4.4 (363)</td></tr>
+        <tr><td>N2 番屋 七宝丸 八丁堀店 <a class="mapmini" href="https://maps.google.com/?cid=15039452347234769067" target="_blank" rel="noopener" aria-label="반야 시치호마루 핫초보리점 구글 지도">지도↗</a></td><td data-l="장르">이자카야 · 활어·로바타야키</td><td data-l="도보">1~2분 · 120m <span class="muted">(N1과 같은 건물 2F)</span></td><td data-l="영업">18:00–24:00 · 일 휴무</td><td data-l="평점" class="nw">4.4 (185)</td></tr>
+        <tr><td>N3 FOUQUE <a class="mapmini" href="https://maps.google.com/?cid=11961671166799018288" target="_blank" rel="noopener" aria-label="푸크 구글 지도">지도↗</a></td><td data-l="장르">다이닝 바 · 칵테일·와인</td><td data-l="도보">1분 · 80m <span class="muted">(호텔 대각선)</span></td><td data-l="영업">17:00–01:00 · 일 휴무</td><td data-l="평점" class="nw">4.7 (167)</td></tr>
+        <tr><td>N4 小人 Kobito <a class="mapmini" href="https://maps.google.com/?cid=5978060718399319650" target="_blank" rel="noopener" aria-label="고비토 구글 지도">지도↗</a></td><td data-l="장르">사케 바 · 일본주 전문</td><td data-l="도보">2분 · 140m</td><td data-l="영업">목·금 17:00–22:00 · 토 14:00–22:00 · 일·월 휴무</td><td data-l="평점" class="nw">4.6 (108)</td></tr>
+        <tr><td>N5 Pub&amp;Bar 9 <a class="mapmini" href="https://maps.google.com/?cid=5243509818271446161" target="_blank" rel="noopener" aria-label="펍 앤 바 나인 구글 지도">지도↗</a></td><td data-l="장르">위스키 바 · 3F</td><td data-l="도보">3분 · 220m</td><td data-l="영업">18:00–03:00 · 일 휴무</td><td data-l="평점" class="nw">3.9 (39)</td></tr>
+      </tbody>
+    </table>
+
+    <div class="mapwrap">
+      <div id="nmap" role="application" aria-label="호텔 인터게이트 히로시마 주변 도보 1~3분 이자카야·바 지도"></div>
+      <noscript><div class="mapfallback">지도를 보려면 자바스크립트가 필요합니다. 위 표의 <b>지도</b> 링크에서 각 가게를 바로 열 수 있습니다.</div></noscript>
+    </div>
+    <div class="mapbar">
+      <button class="mapbtn" type="button" id="nmap-fit">전체 보기</button>
+      <a class="mapbtn solid" href="https://www.google.com/maps/@34.39560,132.46450,18z" target="_blank" rel="noopener">구글 지도에서 이 골목 보기 ↗</a>
+      <a class="mapbtn" href="https://maps.google.com/?cid=10032108468975298456" target="_blank" rel="noopener">호텔 위치 열기 ↗</a>
+    </div>
+    <div class="legend">
+      <span><b class="g1"></b>호텔 인터게이트</span>
+      <span><b class="g2"></b>이자카야 · 해산물</span>
+      <span><b class="g3"></b>사케 · 위스키 · 다이닝 바</span>
+    </div>
+    <p class="mapnote">핀을 누르면 영업시간과 <b>구글 지도로 열기</b>·<b>호텔에서 도보 길찾기</b> 링크가 뜹니다. 타일은 OpenStreetMap입니다.</p>
+
+    <article class="spot near" id="n1" data-nspot="bldg">
+      <figure class="spot-media">
+        <img src="images/izumichi.jpg" alt="출도 텟포초점 내부, 긴 나무 카운터와 네온 조명, 안쪽 테이블석" width="799" height="532" loading="lazy">
+        <figcaption>카운터 안쪽 · Google Maps 2026-12-08</figcaption>
+        <span class="spot-no">N1</span>
+      </figure>
+      <div class="spot-body">
+        <div class="spot-meta"><span class="tag2">이자카야 · 세토우치 해산물</span><span class="when">호텔 120m · 도보 1~2분</span></div>
+        <h4>出道 鉄砲町店<span class="jp">이즈미치 텟포초점 · シュテン</span></h4>
+        <dl class="kv">
+          <dt>주소</dt><dd>中区 鉄砲町7-13</dd>
+          <dt>도보</dt><dd>호텔 <b>1~2분 · 120m</b></dd>
+          <dt>영업</dt><dd><span class="open">목·토 17:00–23:00</span> · 금 17:00–23:30 · 일요일 휴무</dd>
+          <dt>평점</dt><dd>구글 4.4 (리뷰 363)</dd>
+          <dt>대표</dt><dd>세토우치 신선 해산물, 사시미 모둠</dd>
+        </dl>
+        <p class="why"><b>왜 여기:</b> 호텔에서 120m, 문을 나서 두 블록도 걸리지 않습니다. 12선에서 굴·야키토리로 채운 뒤 사시미가 아쉬울 때, 사시미 모둠 한 접시에 잔을 곁들이기 좋은 대중 이자카야입니다.</p>
+        <p class="warn"><b>주의:</b> 월~수 스케줄은 이번 일정(목~토)과 무관해 확인하지 않았습니다. 당일 영업 여부는 구글 지도에서 한 번 더 보세요.</p>
+        <div class="spot-acts">
+          <a class="mapbtn food" href="https://maps.google.com/?cid=3467198548066015972" target="_blank" rel="noopener">지도 열기 ↗</a>
+          <a class="mapbtn" href="https://www.google.com/maps/dir/?api=1&amp;origin=34.3961525,132.4646098&amp;destination=34.3950826,132.4643024&amp;travelmode=walking" target="_blank" rel="noopener">호텔에서 도보 길찾기 ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="spot near" id="n2" data-nspot="bldg">
+      <figure class="spot-media">
+        <img src="images/shippomaru.jpg" alt="반야 시치호마루 입구, 七宝丸 2F 현수막과 목조 파사드" width="800" height="1067" loading="lazy">
+        <figcaption>건물 입구와 2F 현수막 · Google Maps 2026-12-08</figcaption>
+        <span class="spot-no">N2</span>
+      </figure>
+      <div class="spot-body">
+        <div class="spot-meta"><span class="tag2 warm">이자카야 · 활어·로바타야키</span><span class="when">호텔 120m · 도보 1~2분</span></div>
+        <h4>番屋 七宝丸 八丁堀店<span class="jp">반야 시치호마루 · 핫초보리</span></h4>
+        <dl class="kv">
+          <dt>주소</dt><dd>中区 鉄砲町7-13 · <b>N1과 같은 건물 2F</b></dd>
+          <dt>도보</dt><dd>호텔 <b>1~2분 · 120m</b></dd>
+          <dt>영업</dt><dd><span class="open">목~토 18:00–24:00</span> · 일요일 휴무</dd>
+          <dt>평점</dt><dd>구글 4.4 (리뷰 185)</dd>
+          <dt>대표</dt><dd>활어 해산물, 로바타야키</dd>
+        </dl>
+        <p class="why"><b>왜 여기:</b> N1과 한 건물입니다. 1층에서 사시미로 시작해 2층에서 로바타야키로 넘어가는 두 집 코스도 가능하고, 24시까지 해서 ⑧·⑨·⑫가 닫은 뒤의 대안이 됩니다.</p>
+        <p class="warn"><b>주의:</b> 2층이라 계단 입구의 <b>七宝丸 2F</b> 현수막을 보고 올라가야 합니다. 18시 개점이라 그 전에 도착하면 N1에서 기다리는 편이 낫습니다.</p>
+        <div class="spot-acts">
+          <a class="mapbtn food" href="https://maps.google.com/?cid=15039452347234769067" target="_blank" rel="noopener">지도 열기 ↗</a>
+          <a class="mapbtn" href="https://www.google.com/maps/dir/?api=1&amp;origin=34.3961525,132.4646098&amp;destination=34.3950989,132.464369&amp;travelmode=walking" target="_blank" rel="noopener">호텔에서 도보 길찾기 ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="spot near bar" id="n3" data-nspot="fouque">
+      <figure class="spot-media">
+        <img src="images/fouque.jpg" alt="푸크 외관, 덩굴이 덮인 창과 철제 문, 따뜻한 조명의 다이닝 바" width="800" height="600" loading="lazy">
+        <figcaption>입구와 창 · Google Maps 2026-12-08</figcaption>
+        <span class="spot-no">N3</span>
+      </figure>
+      <div class="spot-body">
+        <div class="spot-meta"><span class="tag2 dark">다이닝 바 · 칵테일·와인</span><span class="when">호텔 80m · 도보 1분</span></div>
+        <h4>FOUQUE<span class="jp">푸크 · 鉄砲町4-7</span></h4>
+        <dl class="kv">
+          <dt>주소</dt><dd>中区 鉄砲町4-7</dd>
+          <dt>도보</dt><dd>호텔 <b>1분 · 80m</b> · 대각선 맞은편</dd>
+          <dt>영업</dt><dd><span class="open">목~토 17:00–01:00</span> · 일요일 휴무</dd>
+          <dt>평점</dt><dd>구글 4.7 (리뷰 167)</dd>
+          <dt>대표</dt><dd>칵테일·와인, 조용한 분위기의 다이닝 바</dd>
+        </dl>
+        <p class="why"><b>왜 여기:</b> 호텔 대각선 80m, 이 페이지에서 가장 가까운 바입니다. 01:00까지 해서 ⑧·⑨·⑫가 24:00에 닫은 날의 마지막 잔을 여기서 이어 갈 수 있고, 다섯 곳 중 평점이 가장 높습니다(4.7).</p>
+        <p class="warn"><b>주의:</b> 일요일 휴무. 예약·테이블 차지 여부는 공개 자료에 없어 당일 구글 지도나 매장 문의로 확인하세요.</p>
+        <div class="spot-acts">
+          <a class="mapbtn food" href="https://maps.google.com/?cid=11961671166799018288" target="_blank" rel="noopener">지도 열기 ↗</a>
+          <a class="mapbtn" href="https://www.google.com/maps/dir/?api=1&amp;origin=34.3961525,132.4646098&amp;destination=34.3957153,132.4653199&amp;travelmode=walking" target="_blank" rel="noopener">호텔에서 도보 길찾기 ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="spot near bar" id="n4" data-nspot="kobito">
+      <figure class="spot-media plain">
+        <span class="plabel">小人<small>Kobito · Sake</small></span>
+        <span class="spot-no">N4</span>
+      </figure>
+      <div class="spot-body">
+        <div class="spot-meta"><span class="tag2 dark">사케 바 · 일본주 전문</span><span class="when">호텔 140m · 도보 2분</span></div>
+        <h4>小人 Kobito<span class="jp">고비토 · 鉄砲町8-24</span></h4>
+        <dl class="kv">
+          <dt>주소</dt><dd>中区 鉄砲町8-24</dd>
+          <dt>도보</dt><dd>호텔 <b>2분 · 140m</b></dd>
+          <dt>영업</dt><dd><span class="open">목·금 17:00–22:00</span> · 토 14:00–22:00 · 일·월 휴무</dd>
+          <dt>평점</dt><dd>구글 4.6 (리뷰 108)</dd>
+          <dt>대표</dt><dd>일본주 중심, 작은 사케 바</dd>
+        </dl>
+        <p class="why"><b>왜 여기:</b> ② 사케뱅크가 만석이거나 立町까지 갈 시간이 없을 때 쓰는 사케 대안입니다. 토요일은 14:00부터 열어 낮에 한 잔 하고 들어와도 됩니다.</p>
+        <p class="warn"><b>주의:</b> 도보 2분이지만 22:00에 닫아 12선 뒤 마지막 잔으로는 늦습니다. 일·월 휴무라 이번 일정(목~토)에는 문을 엽니다.</p>
+        <div class="spot-acts">
+          <a class="mapbtn food" href="https://maps.google.com/?cid=5978060718399319650" target="_blank" rel="noopener">지도 열기 ↗</a>
+          <a class="mapbtn" href="https://www.google.com/maps/dir/?api=1&amp;origin=34.3961525,132.4646098&amp;destination=34.3949378,132.4641911&amp;travelmode=walking" target="_blank" rel="noopener">호텔에서 도보 길찾기 ↗</a>
+        </div>
+        <p class="note-inline">구글 지도 장소 사진에 얼굴이 크게 잡힌 컷뿐이라 이 카드에는 사진을 싣지 않았습니다.</p>
+      </div>
+    </article>
+
+    <article class="spot near bar" id="n5" data-nspot="pubbar9">
+      <figure class="spot-media">
+        <img src="images/pubbar9.jpg" alt="펍 앤 바 나인의 위스키 선반, 캘런·글렌피딕 등 병이 늘어선 모습" width="800" height="450" loading="lazy">
+        <figcaption>위스키 선반 · Google Maps 2026-12-08</figcaption>
+        <span class="spot-no">N5</span>
+      </figure>
+      <div class="spot-body">
+        <div class="spot-meta"><span class="tag2 dark">위스키 바 · 3F</span><span class="when">호텔 220m · 도보 3분</span></div>
+        <h4>Pub&amp;Bar 9<span class="jp">펍 앤 바 나인 · 鉄砲町10-18 3F</span></h4>
+        <dl class="kv">
+          <dt>주소</dt><dd>中区 鉄砲町10-18 3F</dd>
+          <dt>도보</dt><dd>호텔 <b>3분 · 220m</b></dd>
+          <dt>영업</dt><dd><span class="open">목~토 18:00–03:00</span> · 일요일 휴무</dd>
+          <dt>평점</dt><dd>구글 3.9 (리뷰 39)</dd>
+          <dt>대표</dt><dd>카운터 위주의 위스키, 숨은 바</dd>
+        </dl>
+        <p class="why"><b>왜 여기:</b> 이 페이지에서 <b>03:00까지</b> 여는 유일한 곳입니다. ⑧·⑨·⑫가 24:00에 닫아도 여기서 이어 갈 수 있고, 호텔까지 220m라 새벽에도 택시가 필요 없습니다.</p>
+        <p class="warn"><b>주의:</b> 리뷰 39건으로 표본이 적고 평점 3.9라 취향 차가 큰 집입니다. 3층이라 간판을 확인하고 올라가세요.</p>
+        <div class="spot-acts">
+          <a class="mapbtn food" href="https://maps.google.com/?cid=5243509818271446161" target="_blank" rel="noopener">지도 열기 ↗</a>
+          <a class="mapbtn" href="https://www.google.com/maps/dir/?api=1&amp;origin=34.3961525,132.4646098&amp;destination=34.3942364,132.4638933&amp;travelmode=walking" target="_blank" rel="noopener">호텔에서 도보 길찾기 ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <p class="note-inline">N1·N2는 같은 건물(鉄砲町7-13)이라 지도에서는 핀 하나(<b>1·2</b>)로 묶어 두었습니다. 다섯 곳 모두 사진은 구글 지도 장소 사진이며, 직접 촬영한 것이 아닙니다.</p>
+  </section>
+
   <!-- ================= 영업 확인표 ================= -->
   <section id="hours" class="sec">
     <div class="sec-head">
@@ -871,18 +1093,18 @@
     <table class="tbl multi">
       <thead><tr><th>장소</th><th>목 12/10</th><th>금 12/11</th><th>토 12/12</th></tr></thead>
       <tbody>
-        <tr><td>① HAREBARE</td><td data-l="목 12/10">12:00–22:00 <span class="muted">(부정휴)</span></td><td data-l="금 12/11">12:00–22:00</td><td data-l="토 12/12">12:00–22:00</td></tr>
-        <tr><td>② SakeBank</td><td data-l="목 12/10">15:00–23:30</td><td data-l="금 12/11">15:00–23:30</td><td data-l="토 12/12"><b>12:00–23:30</b></td></tr>
-        <tr><td>③ 鳥長</td><td data-l="목 12/10">18:00–21:30</td><td data-l="금 12/11"><b>18:00–22:00</b></td><td data-l="토 12/12">18:00–22:00</td></tr>
-        <tr><td>④ ひよっこ</td><td data-l="목 12/10">17:00–01:00</td><td data-l="금 12/11">17:00–01:00</td><td data-l="토 12/12">17:00–01:00</td></tr>
-        <tr><td>⑤ じゃけえ</td><td data-l="목 12/10">17:00–23:00</td><td data-l="금 12/11"><b>17:00–24:00</b></td><td data-l="토 12/12"><b>17:00–24:00</b></td></tr>
-        <tr><td>⑥ バケツ</td><td data-l="목 12/10"><span class="shut">휴무</span></td><td data-l="금 12/11">17:00–22:30</td><td data-l="토 12/12"><b>12:00–14:00 / 17:00–22:30</b></td></tr>
-        <tr><td>⑦ 鶴乃や</td><td data-l="목 12/10">17:00–23:00</td><td data-l="금 12/11">17:00–23:00</td><td data-l="토 12/12"><b>11:30–23:00</b></td></tr>
-        <tr><td>⑧ NIKKA 今市</td><td data-l="목 12/10">19:00–24:00</td><td data-l="금 12/11">19:00–24:00</td><td data-l="토 12/12">19:00–24:00</td></tr>
-        <tr><td>⑨ 酒肆 洋</td><td data-l="목 12/10"><span class="shut">휴무</span></td><td data-l="금 12/11"><b>19:00–24:00</b></td><td data-l="토 12/12"><b>19:00–24:00</b></td></tr>
-        <tr><td>⑩ 衝青天</td><td data-l="목 12/10">18:00–02:00</td><td data-l="금 12/11">18:00–02:00</td><td data-l="토 12/12">18:00–02:00</td></tr>
-        <tr><td>⑪ ケンビーズ</td><td data-l="목 12/10">17:00–00:30</td><td data-l="금 12/11"><b>17:00–01:00</b></td><td data-l="토 12/12"><b>17:00–01:00</b></td></tr>
-        <tr><td>⑫ ザ・スミス</td><td data-l="목 12/10">15:00–24:00</td><td data-l="금 12/11">15:00–24:00</td><td data-l="토 12/12">15:00–24:00</td></tr>
+        <tr><td>① HAREBARE<a class="mapmini" href="https://maps.google.com/?cid=16473552546365294994" target="_blank" rel="noopener" aria-label="하레바레 구글 지도">지도</a></td><td data-l="목 12/10">12:00–22:00 <span class="muted">(부정휴)</span></td><td data-l="금 12/11">12:00–22:00</td><td data-l="토 12/12">12:00–22:00</td></tr>
+        <tr><td>② SakeBank<a class="mapmini" href="https://maps.google.com/?cid=10252725487682371864" target="_blank" rel="noopener" aria-label="사케뱅크 구글 지도">지도</a></td><td data-l="목 12/10">15:00–23:30</td><td data-l="금 12/11">15:00–23:30</td><td data-l="토 12/12"><b>12:00–23:30</b></td></tr>
+        <tr><td>③ 鳥長<a class="mapmini" href="https://maps.google.com/?cid=17896928906499871978" target="_blank" rel="noopener" aria-label="토리초 구글 지도">지도</a></td><td data-l="목 12/10">18:00–21:30</td><td data-l="금 12/11"><b>18:00–22:00</b></td><td data-l="토 12/12">18:00–22:00</td></tr>
+        <tr><td>④ ひよっこ<a class="mapmini" href="https://maps.google.com/?cid=15388478439986760340" target="_blank" rel="noopener" aria-label="효옷코 구글 지도">지도</a></td><td data-l="목 12/10">17:00–01:00</td><td data-l="금 12/11">17:00–01:00</td><td data-l="토 12/12">17:00–01:00</td></tr>
+        <tr><td>⑤ じゃけえ<a class="mapmini" href="https://maps.google.com/?cid=12546065565444843251" target="_blank" rel="noopener" aria-label="자케에 구글 지도">지도</a></td><td data-l="목 12/10">17:00–23:00</td><td data-l="금 12/11"><b>17:00–24:00</b></td><td data-l="토 12/12"><b>17:00–24:00</b></td></tr>
+        <tr><td>⑥ バケツ<a class="mapmini" href="https://maps.google.com/?cid=4083815716482113196" target="_blank" rel="noopener" aria-label="바케쓰 구글 지도">지도</a></td><td data-l="목 12/10"><span class="shut">휴무</span></td><td data-l="금 12/11">17:00–22:30</td><td data-l="토 12/12"><b>12:00–14:00 / 17:00–22:30</b></td></tr>
+        <tr><td>⑦ 鶴乃や<a class="mapmini" href="https://maps.google.com/?cid=15403191298061155478" target="_blank" rel="noopener" aria-label="쓰루노야 구글 지도">지도</a></td><td data-l="목 12/10">17:00–23:00</td><td data-l="금 12/11">17:00–23:00</td><td data-l="토 12/12"><b>11:30–23:00</b></td></tr>
+        <tr><td>⑧ NIKKA 今市<a class="mapmini" href="https://maps.google.com/?cid=16038247149725410307" target="_blank" rel="noopener" aria-label="니카 이마이치 구글 지도">지도</a></td><td data-l="목 12/10">19:00–24:00</td><td data-l="금 12/11">19:00–24:00</td><td data-l="토 12/12">19:00–24:00</td></tr>
+        <tr><td>⑨ 酒肆 洋<a class="mapmini" href="https://maps.google.com/?cid=17286401519851529317" target="_blank" rel="noopener" aria-label="슈시 요 구글 지도">지도</a></td><td data-l="목 12/10"><span class="shut">휴무</span></td><td data-l="금 12/11"><b>19:00–24:00</b></td><td data-l="토 12/12"><b>19:00–24:00</b></td></tr>
+        <tr><td>⑩ 衝青天<a class="mapmini" href="https://maps.google.com/?cid=11387379862327954182" target="_blank" rel="noopener" aria-label="세이텐오 츠케 구글 지도">지도</a></td><td data-l="목 12/10">18:00–02:00</td><td data-l="금 12/11">18:00–02:00</td><td data-l="토 12/12">18:00–02:00</td></tr>
+        <tr><td>⑪ ケンビーズ<a class="mapmini" href="https://maps.google.com/?cid=17793798253989606952" target="_blank" rel="noopener" aria-label="켐비즈 구글 지도">지도</a></td><td data-l="목 12/10">17:00–00:30</td><td data-l="금 12/11"><b>17:00–01:00</b></td><td data-l="토 12/12"><b>17:00–01:00</b></td></tr>
+        <tr><td>⑫ ザ・スミス<a class="mapmini" href="https://maps.google.com/?cid=6283995559731977210" target="_blank" rel="noopener" aria-label="더 스미스 구글 지도">지도</a></td><td data-l="목 12/10">15:00–24:00</td><td data-l="금 12/11">15:00–24:00</td><td data-l="토 12/12">15:00–24:00</td></tr>
       </tbody>
     </table>
     <p class="note-inline">⑥ バケツ는 목요일 휴무, ⑨ 酒肆 洋은 일·화·목 휴무입니다. 두 곳 다 이번 일정(금·토)에는 문을 엽니다. ⑫ THE SMITH는 화요일 휴무라 이번 일정과 무관하고, ⑪ 켐비즈는 정기휴무가 매월 마지막 월요일이라 12/10(목)~12/12(토) 사흘 다 엽니다. ⑪은 Google Maps 기준 월~목·일 00:30, 금·토 01:00이고, 공식 사이트는 일요일도 01:00로 적어 30분 차이가 있습니다(이번 일정은 금·토뿐).</p>
@@ -985,7 +1207,7 @@
 
     <div class="callout">
       <span class="t">이 페이지의 사진</span>
-      열 장은 구글 지도 장소 사진(2026-11-29), ⑪·⑫ 두 장은 2026-12-05에 다시 조회한 장소 사진입니다. 직접 촬영한 사진이 아닙니다. 가게 안팎의 지금 모습을 보여 주는 용도로만 실었고, 사람이 크게 잡힌 컷은 쓰지 않았습니다.
+      열두 곳의 사진은 구글 지도 장소 사진(2026-11-29, ⑪·⑫는 12-05 재조회), 호텔 옆 다섯 곳 중 네 장은 2026-12-08에 조회한 장소 사진입니다. 직접 촬영한 사진이 아닙니다. 가게 안팎의 지금 모습을 보여 주는 용도로만 실었고, 사람이 크게 잡힌 컷은 쓰지 않았습니다 — N4 小人은 장소 사진에 얼굴이 크게 잡혀 있어 카드에 사진 없이 이름만 실었습니다.
     </div>
   </section>
 
@@ -1001,15 +1223,152 @@
        data-hint-meta="예: 2026.12 · 히로시마 3박 · 남자 둘"></div>
 
   <footer>
-    <b>확인 기준</b> 2026-11-29(⑪·⑫는 2026-12-05 재확인). 영업시간·주소·평점·사진은 Google Maps 장소 데이터(각 점포 place 페이지)를 조회했고, 예약·코스·가격·휴무는 食べログ·ホットペッパーグルメ·ぐるなび·BAR-NAVI(산토리)·각 점포 공식 사이트와 교차 확인했습니다. 12/10~12/12는 일본 공휴일이 없어 공휴일 시간 변동은 반영하지 않았습니다. 도보 시간은 Google Maps 도보 경로 기준입니다.<br>
-    <b>사진</b> Google Maps 장소 사진 12장(2026-11-29~12-05). 직접 촬영한 사진은 없습니다.<br>
-    <b>주의</b> 영업시간·요금·코스 구성은 바뀔 수 있습니다. 不定休인 집이 있고, 예약은 전화가 확실합니다. 이 페이지는 2026년 11월 29일, ⑪·⑫는 12월 5일 확인 기준입니다.
+    <b>확인 기준</b> 2026-11-29(⑪·⑫는 2026-12-05 재확인, 호텔 옆 5곳은 2026-12-08). 영업시간·주소·평점·사진은 Google Maps 장소 데이터(각 점포 place 페이지)를 조회했고, 예약·코스·가격·휴무는 食べログ·ホットペッパーグルメ·ぐるなび·BAR-NAVI(산토리)·각 점포 공식 사이트와 교차 확인했습니다. 12/10~12/12는 일본 공휴일이 없어 공휴일 시간 변동은 반영하지 않았습니다. 도보 시간은 Google Maps 도보 경로 기준입니다.<br>
+    <b>사진</b> Google Maps 장소 사진 16장(2026-11-29~12-08). 직접 촬영한 사진은 없습니다.<br>
+    <b>주의</b> 영업시간·요금·코스 구성은 바뀔 수 있습니다. 不定休인 집이 있고, 예약은 전화가 확실합니다. 이 페이지는 2026년 11월 29일, ⑪·⑫는 12월 5일, 호텔 옆 다섯 곳은 12월 8일 확인 기준입니다.
     <p class="attr">마이리얼트립·트립닷컴 링크는 파트너스 링크로, 예약 시 사이트 운영에 일부 도움이 됩니다. 요금과 조건은 예약처 안내 그대로입니다.</p>
     <p class="sig">Ten nights in Hiroshima · for two</p>
     <p class="footnav"><a href="../">← 미키 여행노트</a> · <a href="../#overseas">해외여행</a> · <a href="../hiroshima-2026/">히로시마 3박 4일 가이드</a></p>
   </footer>
 
 </div>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function () {
+  'use strict';
+  var HOTEL = { lat: 34.3961525, lng: 132.4646098 };
+  var SPOTS = [
+    { id: 'hotel', num: 'H', kind: 'hotel', n: '호텔 인터게이트 히로시마',
+      meta: '鉄砲町 5-16 · 이 페이지 도보 시간의 기준점',
+      lat: 34.3961525, lng: 132.4646098,
+      map: 'https://maps.google.com/?cid=10032108468975298456' },
+    { id: 'bldg', num: '1·2', kind: 'izakaya', n: '出道 鉄砲町店 · 番屋 七宝丸',
+      meta: '鉄砲町7-13 · 1F 出道 / 2F 七宝丸 · 17:00–24:00',
+      lat: 34.39509, lng: 132.46433,
+      map: 'https://maps.google.com/?cid=3467198548066015972',
+      map2: 'https://maps.google.com/?cid=15039452347234769067',
+      map2label: '七宝丸 지도' },
+    { id: 'fouque', num: '3', kind: 'bar', n: 'FOUQUE 푸크',
+      meta: '鉄砲町4-7 · 목~토 17:00–01:00 · 구글 4.7',
+      lat: 34.3957153, lng: 132.4653199,
+      map: 'https://maps.google.com/?cid=11961671166799018288' },
+    { id: 'kobito', num: '4', kind: 'bar', n: '小人 Kobito',
+      meta: '鉄砲町8-24 · 목·금 17:00–22:00 / 토 14:00–22:00 · 구글 4.6',
+      lat: 34.3949378, lng: 132.4641911,
+      map: 'https://maps.google.com/?cid=5978060718399319650' },
+    { id: 'pubbar9', num: '5', kind: 'bar', n: 'Pub&Bar 9',
+      meta: '鉄砲町10-18 3F · 목~토 18:00–03:00 · 구글 3.9',
+      lat: 34.3942364, lng: 132.4638933,
+      map: 'https://maps.google.com/?cid=5243509818271446161' }
+  ];
+
+  var el = document.getElementById('nmap');
+  if (!el) return;
+
+  if (typeof L === 'undefined') {
+    el.outerHTML = '<div class="mapfallback">지도를 불러오지 못했습니다. 위 표의 <b>지도</b> 링크나 ' +
+      '<a href="https://www.google.com/maps/@34.39560,132.46450,18z" target="_blank" rel="noopener">구글 지도에서 이 골목 보기</a>로 바로 열 수 있습니다.</div>';
+    return;
+  }
+
+  var narrow = window.innerWidth < 620;
+  var map = L.map(el, { scrollWheelZoom: false, zoomControl: true })
+    .setView([34.3953, 132.4644], narrow ? 17 : 17);
+
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+  }).addTo(map);
+
+  function walkLink(s) {
+    return 'https://www.google.com/maps/dir/?api=1&origin=' + HOTEL.lat + ',' + HOTEL.lng +
+      '&destination=' + s.lat + ',' + s.lng + '&travelmode=walking';
+  }
+
+  function icon(s) {
+    var cls = 'npin' + (s.kind === 'bar' ? ' bar' : (s.kind === 'hotel' ? ' hotel' : ''));
+    var size = s.kind === 'hotel' ? [38, 38] : [32, 32];
+    return L.divIcon({
+      className: 'pinwrap',
+      html: '<div class="' + cls + '" data-id="' + s.id + '">' + s.num + '</div>',
+      iconSize: size,
+      iconAnchor: [size[0] / 2, size[1] - 4],
+      popupAnchor: [0, -size[1] + 6]
+    });
+  }
+
+  function popupHtml(s) {
+    var h = '<b>' + s.n + '</b><div class="pmeta">' + s.meta + '</div>' +
+      '<a href="' + s.map + '" target="_blank" rel="noopener">구글 지도로 열기 ↗</a>';
+    if (s.map2) {
+      h += '<a class="alt" href="' + s.map2 + '" target="_blank" rel="noopener">' + s.map2label + ' ↗</a>';
+    }
+    if (s.kind !== 'hotel') {
+      h += '<a class="alt" href="' + walkLink(s) + '" target="_blank" rel="noopener">호텔에서 걷기 ↗</a>';
+    }
+    return h;
+  }
+
+  var markers = {};
+  SPOTS.forEach(function (s) {
+    markers[s.id] = L.marker([s.lat, s.lng], { icon: icon(s), title: s.n, alt: s.n })
+      .addTo(map)
+      .bindPopup(popupHtml(s), { closeButton: true, maxWidth: 260 });
+  });
+
+  function clearOn() {
+    var pins = el.querySelectorAll('.npin');
+    for (var i = 0; i < pins.length; i++) pins[i].classList.remove('on');
+  }
+
+  function focusSpot(id) {
+    var s = null;
+    for (var i = 0; i < SPOTS.length; i++) { if (SPOTS[i].id === id) s = SPOTS[i]; }
+    if (!s || !markers[id]) return;
+    clearOn();
+    var pin = el.querySelector('.npin[data-id="' + id + '"]');
+    if (pin) pin.classList.add('on');
+    map.flyTo([s.lat, s.lng], 18, { duration: .55 });
+    markers[id].openPopup();
+  }
+
+  SPOTS.forEach(function (s) {
+    markers[s.id].on('click', function () {
+      clearOn();
+      var pin = el.querySelector('.npin[data-id="' + s.id + '"]');
+      if (pin) pin.classList.add('on');
+    });
+  });
+
+  document.querySelectorAll('.spot.near').forEach(function (card) {
+    card.addEventListener('click', function (e) {
+      if (e.target.closest('a,button')) return;
+      var id = card.getAttribute('data-nspot');
+      if (!id) return;
+      focusSpot(id);
+      var y = el.getBoundingClientRect().top + window.pageYOffset - 64;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    });
+  });
+
+  var fit = document.getElementById('nmap-fit');
+  if (fit) {
+    fit.addEventListener('click', function () {
+      var b = L.latLngBounds(SPOTS.map(function (s) { return [s.lat, s.lng]; }));
+      map.flyToBounds(b, { padding: [44, 44], duration: .55, maxZoom: 18 });
+      clearOn();
+      map.closePopup();
+    });
+  }
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) map.invalidateSize(); });
+    }, { threshold: 0.12 });
+    io.observe(el);
+  }
+})();
+</script>
 <script src="../assets/partner-links.js"></script>
 <script src="../assets/guestbook.js"></script>
 <script src="../assets/share.js"></script>
