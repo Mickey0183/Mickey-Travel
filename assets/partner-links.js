@@ -373,6 +373,13 @@
           raw: true
         },
 
+        /* 서울 용산 (노보텔 앰배서더 서울 용산) — 대한민국 호텔 단축 링크 재사용 */
+        'tripcom-novotel-yongsan-hotel': {
+          label: '노보텔 앰배서더 서울 용산 (대한민국 호텔 단축 링크)',
+          url: 'https://www.trip.com/t/ZzUxGTB3NX2',
+          raw: true
+        },
+
         /* 인천 영종도 (인스파이어 리조트) — 전용 단축 링크가 오면 url 한 줄만 교체 */
         'tripcom-inspire-hotel': {
           label: '인스파이어 엔터테인먼트 리조트 (대한민국 호텔 단축 링크)',
