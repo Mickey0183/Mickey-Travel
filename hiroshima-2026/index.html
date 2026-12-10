@@ -308,6 +308,34 @@
   .hsrow .hsbody b{color:var(--ink)}
   .hsrow .hsbody small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
 
+  /* ---------- 공항 리무진 현장 사진 · 시간표 그리드 ---------- */
+  .limogal{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .limogal figure{margin:0;border-radius:3px;overflow:hidden;background:#e9edf3;border:1px solid var(--line)}
+  .limogal figure.wide{grid-column:1 / -1}
+  .limogal img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+  .limogal figure.wide img{aspect-ratio:16/9}
+  .limogal figcaption{padding:6px 8px 7px;font-size:11px;line-height:1.55;color:var(--muted)}
+  .limogal.g3,.limogal.g4{grid-template-columns:1fr 1fr}
+  @media(min-width:700px){ .limogal.g3{grid-template-columns:repeat(3,1fr)} .limogal.g4{grid-template-columns:repeat(4,1fr)} }
+  .galhead{display:flex;align-items:center;gap:7px;margin:14px 2px 0;font-size:12.6px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+  .galhead small{font-weight:600;font-size:11px;color:var(--muted);letter-spacing:0}
+  .galno{flex:0 0 auto;width:20px;height:20px;border-radius:3px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#fff;background:var(--muted)}
+  .galno.one{background:#d2362b} .galno.two{background:#1c64c8}
+  table.hh{font-size:12.6px}
+  table.hh th{padding:6px}
+  table.hh td{padding:3px 6px;line-height:1.55;border-bottom:1px solid #eef1f6}
+  table.hh tbody tr:nth-child(even) td{background:transparent}
+  table.hh td.h{width:34px;font-weight:900;color:var(--muted);font-variant-numeric:tabular-nums}
+  table.hh td.m{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink);letter-spacing:.02em}
+  table.hh .star{color:var(--coral-d);font-weight:900}
+  .hhnote{font-size:11.5px;color:var(--muted);margin:8px 0 0;line-height:1.7}
+  @media (max-width:520px){
+    table.hh{min-width:0 !important}
+    table.hh td.m{white-space:normal}
+    table.cmp{min-width:0 !important;font-size:11.6px}
+    table.cmp th,table.cmp td{padding:6px 4px}
+  }
+
   /* ============================================================
      Premium editorial layer
      Pretendard Variable(본문) + Noto Serif KR(제목) + Instrument Serif(숫자·라틴)
@@ -651,6 +679,12 @@
     .strip figure{break-inside:avoid}
     .steps li{border-left:0;margin-left:0;padding-left:38px}
     .steps li:before{left:0;width:24px;height:24px;font-size:10.5pt}
+    .limogal{gap:4px}
+    .limogal img{height:58px;aspect-ratio:auto}
+    .limogal figure.wide img{height:72px}
+    .limogal figcaption{font-size:6.6pt;padding:3px 4px 4px;line-height:1.4}
+    .galhead{font-size:8.4pt;margin-top:8px} .galhead small{font-size:7pt}
+    table.hh{font-size:8.4pt} table.hh td{padding:1px 4px}
   }
 
 /* Trip.com partner banners */
@@ -711,6 +745,7 @@
     <a class="n3" href="#day3">3일차 12.12</a>
     <a class="n4" href="#day4">4일차 12.13</a>
     <a class="nx" href="#airport">공항→호텔</a>
+    <a class="nx" href="#limo">리무진 1·2번</a>
     <a class="nx" href="#stay">숙소</a>
     <a class="nx" href="#move">이동</a>
     <a class="nx" href="#food">맛집</a>
@@ -722,6 +757,13 @@
     <div class="updnote-in">
       <span class="updnote-k">2026.12.07 업데이트</span>
       <p><b>히로덴 ICOCA 승차·하차 2회 태그</b>(2026.07.01~) · 전 노선 <b>240엔 균일</b> · 미야지마 <b>왕복 980엔</b> 기준으로 본문을 바로잡았습니다.<span class="upd-note">차내 충전 불가 · 1인 성인은 모든 문 하차 가능 · 자세한 내용은 아래 <b>이동 방법</b>에 정리했습니다.</span></p>
+    </div>
+  </aside>
+
+  <aside class="updnote" aria-label="2026.12.10 공항 리무진 현장 실사 반영">
+    <div class="updnote-in">
+      <span class="updnote-k">2026.12.10 현장 실사 반영</span>
+      <p><b>공항 리무진 승강장 1·2번</b>과 도착 출구에서 가는 길을 현장 사진·게시 시간표(2026.10.25 기준)로 확인해 다시 썼습니다. <b>1번=히로시마 버스센터(나카스지 경유) · 2번=히로시마역 신칸센구치</b>, 요금은 둘 다 1,500엔.<span class="upd-note">발권기 줄 대신 탑승할 때 카드 터치로 결제합니다 — 2026.12.10 트래블월렛 터치로 실제 탑승 확인. 1번 승강장 앞 유리문 안쪽에는 세븐일레븐과 버스 매표소가 있습니다.</span></p>
     </div>
   </aside>
 
@@ -776,9 +818,9 @@
         <li>
           <span class="t">15:55</span><span class="dot"></span>
           <div class="ttl">공항 → 히로시마 버스센터 <small>리무진버스</small></div>
-          <p class="desc">도착 로비 1층을 나가면 <b>바로 앞 1번 홈(空港 (1)番ホーム)</b>에서 ‘히로시마 버스센터’행 리무진버스. 약 55분, 16:50 버스센터 도착. <b>사전예약 없이 선착순 자유석</b>이고, 표는 도착 로비 자판기에서 사거나 <b>가지고 있는 ICOCA를 차내 리더기에 태그</b>하면 됩니다.</p>
-          <div class="ride"><span class="badge bus">BUS</span> 공항 1번 홈 → 버스센터 (2)번 홈 <span class="sep">|</span> <span class="fare">1,500엔</span> <span class="sep">|</span> 약 55분 · 전좌석 자유석</div>
-          <span class="board"><span class="lbl">타는 곳</span>도착 로비 1층 나와 바로 앞 <b>1번 홈</b> · ICOCA 태그 또는 자판기에서 승차권(1,500엔) · 큰 짐은 트렁크</span>
+          <p class="desc">1층 국제선 출구로 나와 <b>파란 ‘버스·택시(Bus/Taxi)’ 표지</b>를 따라 국내선 도착 방향으로 직진하면 <b>1번 승강장(広島バスセンター行)</b>이 나옵니다. 약 55분, 16:50 버스센터 도착. <b>사전예약 없이 선착순 자유석</b>이고, 발권기 줄에 설 필요 없이 <b>카드·ICOCA를 차 문 앞 단말기에 대면</b> 끝입니다.<span class="note">1번 승강장 바로 앞 유리문 안쪽에 세븐일레븐과 버스 매표소가 있어 음료·간식을 사며 기다릴 수 있습니다.</span></p>
+          <div class="ride"><span class="badge bus">BUS</span> 공항 1번 승강장 → 버스센터 (2)번 홈 <span class="sep">|</span> <span class="fare">1,500엔</span> <span class="sep">|</span> 약 55분 · 전좌석 자유석</div>
+          <span class="board"><span class="lbl">타는 곳</span>국제선 출구 → 파란 Bus/Taxi 표지 → 국내선 방향 직진 <b>1번 승강장</b> · 탑승 시 터치 결제(카드·ICOCA) 또는 현금 · 큰 짐은 트렁크</span>
           <p class="desc"><span class="note">15:55를 놓쳤다면 <b>16:05 → 17:00</b>, <b>16:15 → 17:10</b>이 바로 뒤에 있습니다.</span></p>
           <a class="mapbtn ghost" href="https://maps.google.com/?cid=11446563014474813844">📍 히로시마 공항 지도</a>
         </li>
@@ -841,12 +883,157 @@
       <h4><span class="ico">🛬</span>1단계 — 착륙부터 리무진 탑승까지</h4>
       <ol class="steps">
         <li><b>15:15 착륙 → 입국심사 → 수하물 → 세관</b><br>보통 20~30분. Visit Japan Web에 입국·세관 QR을 미리 만들어 두면 종이 신고서를 쓰지 않아도 됩니다.</li>
-        <li><b>도착 로비 1층 나와 바로 앞 리무진 승강장(1번 홈)</b><br>‘広島バスセンター’ 표지가 붙은 자리. 공항 리무진은 <b>사전예약이 없는 선착순</b>이라 줄을 서서 타면 되고, 좌석은 전부 자유석입니다.</li>
-        <li><b>요금 1,500엔 — ICOCA 태그 또는 자판기</b><br>도착 로비 쪽 <b>자동판매기</b>에서 승차권을 사거나, <b>ICOCA를 차내 리더기에 태그</b>. 현금은 차에 타서 내도 됩니다. ICOCA 한 장으로 리무진·전차·JR·페리까지 전부 결제됩니다.</li>
+        <li><b>1층 국제선 도착 출구로 나옵니다</b><br>출구 앞 유리문 안쪽에 <b>세븐일레븐</b>과 <b>버스 매표소(バスきっぷうりば)</b>가 있습니다. 짐이 많으면 여기서 잠깐 정리해도 좋습니다.</li>
+        <li><b>파란 ‘버스·택시(Bus/Taxi)’ 표지를 따라 국내선 도착 방향으로 직진</b><br>건물을 오른쪽에 두고 지붕 덮인 통로를 따라갑니다. 위쪽 검은 안내판의 <b>国内線 到着 / Domestic Arrival</b> 화살표가 직진 방향이고, 왼쪽 파란 기둥 표지가 버스·택시입니다.</li>
+        <li><b>통로 끝에 리무진 승강장 1번·2번</b><br>기둥에 붙은 빨간 <b>‘1’</b> 표지가 히로시마 버스센터행(나카스지 경유). 바로 옆이 <b>2번</b>(히로시마역 신칸센구치행)입니다. 둘 다 지붕이 있어 비가 와도 젖지 않습니다.</li>
+        <li><b>요금 1,500엔 — 탑승할 때 한 번 터치</b><br>발권기 줄에 설 필요 없이 <b>터치 결제 카드(트래블월렛 등)·ICOCA</b>를 차 문 앞 단말기에 대면 끝. 2026.12.10 <b>트래블월렛 카드 터치로 그대로 탑승</b>해 확인했습니다. 표가 필요하면 승강장 옆 발권기·매표소에서. 현금은 차 안에서 내도 됩니다.</li>
         <li><b>큰 캐리어는 트렁크에</b><br>운전기사가 넣어 주고, 내릴 때 다시 꺼내 줍니다. 버스센터 도착 안내방송에서 내리면 됩니다.</li>
         <li><b>약 55분 승차 → 히로시마 버스센터 도착</b><br>15:55 출발이면 <b>16:50</b> 도착. 다음 차는 16:05 → 17:00, 16:15 → 17:10.</li>
         <li><b>버스센터(소고 3층) → 호텔 도보 12분</b><br>3층 터미널에서 에스컬레이터로 1층, 소고를 등지고 핫초보리 방향으로 0.8km. ‘鉄砲町5番’ 교차점에서 왼쪽으로 꺾으면 호텔입니다.</li>
       </ol>
+    </div>
+
+    <div class="limogal">
+      <figure class="wide">
+        <img src="images/limo-walk.jpg" alt="히로시마 공항 도착 출구 밖 통로, 위쪽 국내선 도착 안내판과 왼쪽 파란 버스·택시 표지" width="1100" height="824" loading="lazy">
+        <figcaption>도착 출구를 나와 ‘国内線 到着 / Domestic Arrival’ 방향으로 직진 — 왼쪽 파란 표지가 버스·택시</figcaption>
+      </figure>
+    </div>
+
+    <p class="galhead"><span class="galno one">1</span>1번 승강장 — 히로시마 버스센터행 <small>약 55분 · 1,500엔</small></p>
+    <div class="limogal g3">
+      <figure>
+        <img src="images/limo-berth1.jpg" alt="히로시마 공항 1번 승강장 빨간 표지, 히로시마 버스센터행 중근역 경유와 구레행" width="820" height="615" loading="lazy">
+        <figcaption>1번 — 빨간 표지에 広島バスセンター行(中筋駅経由). 구레(呉)행도 같은 자리</figcaption>
+      </figure>
+      <figure>
+        <img src="images/limo-timetable.jpg" alt="히로시마 공항 1번 승강장에 붙은 발차 시간표, 2026년 10월 25일 현재" width="820" height="614" loading="lazy">
+        <figcaption>1번 게시 시간표(2026.10.25 현재) — 오른쪽 패널이 2번 승강장 안내</figcaption>
+      </figure>
+      <figure>
+        <img src="images/limo-busticket.jpg" alt="버스 매표소 안내판, バスきっぷうりば Bus Tickets" width="820" height="615" loading="lazy">
+        <figcaption>1번 앞 유리문 안쪽 ‘バスきっぷうりば / Bus Tickets’ — 바로 옆이 세븐일레븐</figcaption>
+      </figure>
+    </div>
+
+    <p class="galhead"><span class="galno two">2</span>2번 승강장 — 히로시마역·미야지마구치행 <small>45~50분 · 1,500엔</small></p>
+    <div class="limogal g4">
+      <figure>
+        <img src="images/limo-berth2.jpg" alt="히로시마 공항 2번 승강장 파란 표지, 히로시마역행과 미야지마구치행" width="820" height="862" loading="lazy">
+        <figcaption>2번 — 파란 표지에 広島駅行과 宮島口行이 함께</figcaption>
+      </figure>
+      <figure>
+        <img src="images/limo-berth2-pole.jpg" alt="히로시마 공항 2번 승강장 기둥과 파란 2번 표지, 뒤로 국내선·국제선 출구" width="820" height="998" loading="lazy">
+        <figcaption>1번 기둥 바로 옆 2번 기둥 — 1번에서 몇 걸음</figcaption>
+      </figure>
+      <figure>
+        <img src="images/limo-berth2-tt.jpg" alt="2번 승강장 게시판, 히로시마역 신칸센구치행 시간표와 승차 시 터치 결제 안내" width="820" height="738" loading="lazy">
+        <figcaption>2번 게시판 — 역행 시간표 아래 ‘승차할 때 운임함에 카드 터치’ 안내</figcaption>
+      </figure>
+      <figure>
+        <img src="images/limo-bus2.jpg" alt="히로시마 공항 리무진버스 앞면, 보라색 차체와 히로시마역 행선 표시" width="820" height="594" loading="lazy">
+        <figcaption>공항 리무진 실물 — 앞면 LED에 행선(히로시마역) 표시</figcaption>
+      </figure>
+    </div>
+
+    <div class="panel" id="limo">
+      <h4><span class="ico">🚏</span>1번과 2번 — 어느 승강장에서 타나</h4>
+      <div class="scroll">
+        <table class="cmp">
+          <thead><tr><th>승강장</th><th>행선 (경유)</th><th class="num">소요</th><th class="num">요금</th></tr></thead>
+          <tbody>
+            <tr><td><b>1번</b></td><td>히로시마 버스센터 <span style="color:#78879a;font-size:11.5px">나카스지 경유</span></td><td class="num">약 55분</td><td class="num">1,500엔</td></tr>
+            <tr><td><b>2번</b></td><td>히로시마역 신칸센구치 <span style="color:#78879a;font-size:11.5px">중간 정차 없이</span></td><td class="num">45~50분</td><td class="num">1,500엔</td></tr>
+            <tr><td>1번</td><td>구레(呉)역 앞 <span style="color:#78879a;font-size:11.5px">다른 노선</span></td><td class="num">약 58분</td><td class="num">1,500엔</td></tr>
+            <tr><td>2번</td><td>미야지마구치 <span style="color:#78879a;font-size:11.5px">9인승 승합택시·30분 전 예약</span></td><td class="num">약 60분</td><td class="num">3,900~4,000엔</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout" style="margin-top:10px;background:linear-gradient(135deg,#fff1ef,#ffe8e3);border-color:#ffc9be;color:#8a2f1d">
+        <b>주의 — 히로시마 시내로 갈 때는 1번·2번만.</b> <b>3번 승강장</b>은 같은 히로시마현이지만 시내가 아닌 <b>동부(후쿠야마·미하라·오노미치)</b> 방면, <b>4번</b>은 <b>시라이치·사이조</b> 방면입니다. 3·4번을 타면 시내가 아니라 다른 도시로 갑니다.
+      </div>
+      <div class="hsrow">
+        <div class="hstime">1번</div>
+        <div class="hsbody"><b>시내 서쪽 — 버스센터·소고</b><small>핫초보리·가미야초·평화공원·원폭 돔·혼도리, 그리고 이번 숙소인 호텔 인터게이트(소고에서 도보 12분). 배차가 촘촘하고 내려서 걸어가면 끝입니다.</small></div>
+      </div>
+      <div class="hsrow">
+        <div class="hstime">2번</div>
+        <div class="hsbody"><b>히로시마역 — JR·신칸센 갈아타기</b><small>역 북쪽(신칸센구치) 숙소, 미야지마구치·이와쿠니·오카야마 방면 JR 환승. 시내 서쪽 호텔이라면 역에서 전차로 다시 15분이라 1번이 낫습니다.</small></div>
+      </div>
+      <div class="callout" style="margin-top:10px">
+        <b>이번 여행은 1번 승강장.</b> 15:15 착륙 → 15:55 리무진 → 16:50 버스센터 → 도보 12분 → 17:10 체크인. 2번(역)을 타면 16:15에 역 도착 후 전차로 다시 15분이라, 캐리어가 두 번 움직입니다.
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="panel">
+        <h4><span class="ico">1️⃣</span>1번 승강장 — 공항 출발</h4>
+        <table class="hh">
+          <thead><tr><th>시</th><th>분</th></tr></thead>
+          <tbody>
+            <tr><td class="h">08</td><td class="m">35</td></tr>
+            <tr><td class="h">09</td><td class="m">00 35 55</td></tr>
+            <tr><td class="h">10</td><td class="m">05 35</td></tr>
+            <tr><td class="h">11</td><td class="m">00 15 55</td></tr>
+            <tr><td class="h">12</td><td class="m">05 15 25</td></tr>
+            <tr><td class="h">13</td><td class="m">25</td></tr>
+            <tr><td class="h">14</td><td class="m">20 35</td></tr>
+            <tr><td class="h">15</td><td class="m">30 55</td></tr>
+            <tr><td class="h">16</td><td class="m">05 15 55</td></tr>
+            <tr><td class="h">17</td><td class="m">40</td></tr>
+            <tr><td class="h">18</td><td class="m">50</td></tr>
+            <tr><td class="h">19</td><td class="m">05</td></tr>
+            <tr><td class="h">20</td><td class="m">05 20</td></tr>
+            <tr><td class="h">21</td><td class="m">20 35 50</td></tr>
+          </tbody>
+        </table>
+        <p class="hhnote">버스센터까지 약 55분 · 2026.10.25~12.22 다이어. 15:55 → 16:50. <b>13:05·18:15는 2번 승강장</b>에서 출발합니다.</p>
+      </div>
+      <div class="panel">
+        <h4><span class="ico">2️⃣</span>2번 승강장 — 공항 출발</h4>
+        <table class="hh">
+          <thead><tr><th>시</th><th>분</th></tr></thead>
+          <tbody>
+            <tr><td class="h">07</td><td class="m">20</td></tr>
+            <tr><td class="h">08</td><td class="m">30 45 55</td></tr>
+            <tr><td class="h">09</td><td class="m">05 30 50</td></tr>
+            <tr><td class="h">10</td><td class="m">00 10 30 40 55</td></tr>
+            <tr><td class="h">11</td><td class="m">10 20 50</td></tr>
+            <tr><td class="h">12</td><td class="m">00 10 20 30</td></tr>
+            <tr><td class="h">13</td><td class="m">05<span class="star">*</span> 20 30</td></tr>
+            <tr><td class="h">14</td><td class="m">15 30</td></tr>
+            <tr><td class="h">15</td><td class="m">10 25 50</td></tr>
+            <tr><td class="h">16</td><td class="m">00 10 20 50</td></tr>
+            <tr><td class="h">17</td><td class="m">00 15 35 45</td></tr>
+            <tr><td class="h">18</td><td class="m">15<span class="star">*</span> 45</td></tr>
+            <tr><td class="h">19</td><td class="m">00 10</td></tr>
+            <tr><td class="h">20</td><td class="m">00 15 25</td></tr>
+            <tr><td class="h">21</td><td class="m">15 30 45 55</td></tr>
+          </tbody>
+        </table>
+        <p class="hhnote">신칸센구치까지 45~50분. 첫차 07:20 · 막차 21:55. <span class="star">*</span>는 신칸센구치를 거쳐 <b>버스센터까지</b>(14:10·19:20 도착, 나카스지 미경유).</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h4><span class="ico">🚉</span>2번 승강장 자세히 — 히로시마역 신칸센구치</h4>
+      <ul class="tips">
+        <li><b>낮에는 10~30분 간격</b>이라 1번보다 기다림이 짧고, 역까지 <b>중간 정차 없이</b> 달립니다. 1번보다 5~10분 빠릅니다.</li>
+        <li><b>13:05·18:15 두 편만</b> 신칸센구치를 거쳐 <b>버스센터(소고 3층)까지</b> 이어서 갑니다(14:10·19:20 도착). 역에서 누군가를 만나거나 짐을 맡기고 시내로 들어올 때 이 두 편이 편합니다. 나머지 편은 신칸센구치가 종점. <span class="upd-tag">2026.12.10 확인</span></li>
+        <li><b>돌아갈 때</b>는 히로시마역 <b>신칸센구치 (5)번 승강장</b>에서 공항행을 탑니다. 이번 여행은 버스센터 (2)번 홈이라 그대로 쓰지 않습니다.</li>
+        <li>요금·결제는 1번과 같습니다 — 편도 <b>1,500엔</b>(어린이 750엔), 터치 카드·IC카드·현금 모두 가능. 승강장 게시판에도 ‘역·버스센터행은 승차할 때 운임함에서 터치 결제’가 붙어 있습니다. <span class="upd-tag">2026.12.10 현장 실사</span></li>
+        <li><b>헷갈리기 쉬운 함정</b> — 옆의 <b>3번</b>(후쿠야마·미하라·오노미치)과 <b>4번</b>(시라이치·사이조)은 시내행이 아닙니다. 표지의 행선(히로시마역·버스센터)을 한 번 더 보고 타세요.</li>
+      </ul>
+    </div>
+
+    <div class="panel">
+      <h4><span class="ico">💳</span>결제 — 발권기 줄 대신, 탑승할 때 한 번 터치</h4>
+      <p style="margin:0 0 9px;font-size:13px;color:var(--ink2)">승강장 옆 발권기에서 표를 사지 않아도 됩니다. <b>터치 결제가 되는 신용·체크·선불카드</b>(트래블월렛 등)나 <b>ICOCA·Suica 같은 교통카드</b>를 차 문 앞 단말기에 대고 타면 끝. 2026.12.10 <b>트래블월렛 터치 한 번으로 발권기 없이 탑승</b>했습니다. 요금은 1·2번 모두 편도 <b>1,500엔</b>(어린이 750엔), 현금은 차 안에서 내도 됩니다.</p>
+      <ul class="tips">
+        <li><b>표가 필요할 때</b>는 1번 승강장 바로 앞 유리문 안쪽 <b>バスきっぷうりば(Bus Tickets)</b> 창구·발권기에서. 같은 자리에 <b>세븐일레븐</b>이 있어 음료·간식·우산을 바로 살 수 있습니다. <span class="upd-tag">2026.12.10 현장 실사</span></li>
+        <li>교통카드 잔액이 부족해도 카드 터치로 탈 수 있으니 충전하러 되돌아갈 일이 없습니다. 트래블월렛은 <b>충전 잔액만 있으면 해외결제 설정 없이 그대로 통과</b>했습니다. <span class="upd-tag">2026.12.10 실제 탑승</span></li>
+        <li>큰 캐리어는 운전기사가 트렁크에 넣고 내릴 때 꺼내 줍니다. 버스센터·신칸센구치 도착 안내방송에서 내리면 됩니다.</li>
+      </ul>
     </div>
 
     <div class="panel">
@@ -855,7 +1042,7 @@
         <table>
           <thead><tr><th>날짜</th><th>타는 곳</th><th>행선</th><th>예약</th></tr></thead>
           <tbody>
-            <tr><td>12.10 목</td><td>히로시마 공항 <b>1번 홈</b><br><span style="color:#78879a;font-size:11.5px">도착 로비 1층 나와 바로 앞</span></td><td>히로시마 버스센터</td><td><b>불필요</b>·선착순</td></tr>
+            <tr><td>12.10 목</td><td>히로시마 공항 <b>1번 승강장</b><br><span style="color:#78879a;font-size:11.5px">국제선 출구 → 파란 Bus/Taxi 표지 → 국내선 방향 직진</span></td><td>히로시마 버스센터</td><td><b>불필요</b>·선착순</td></tr>
             <tr><td>12.13 일</td><td>소고 3층 <b>버스센터 (2)번 홈</b></td><td>히로시마 공항</td><td><b>불필요</b>·선착순</td></tr>
           </tbody>
         </table>
@@ -878,7 +1065,7 @@
     </div>
 
     <div class="callout">
-      <b>돌아오는 날은 반대 순서.</b> 호텔 06:55 출발 → 도보 13분(세븐일레븐 경유) → 버스센터 3층 (2)번 홈 07:10 도착 → 07:30 출발 → 08:25 공항. 아침 창구가 닫혀 있으면 차 안에서 ICOCA·현금으로 지불하면 됩니다.
+      <b>돌아오는 날은 반대 순서.</b> 호텔 06:55 출발 → 도보 13분(세븐일레븐 경유) → 버스센터 3층 (2)번 홈 07:10 도착 → 07:30 출발 → 08:25 공항. 이른 시각에도 발권기 없이 <b>카드·ICOCA 터치</b>로 탑승할 수 있습니다.
     </div>
   </section>
 
@@ -1170,7 +1357,7 @@
         <li>
           <span class="t">07:15</span><span class="dot"></span>
           <div class="ttl">버스센터 (2)번 홈 도착 <small>07:30 차 기준 10~15분 전</small></div>
-          <p class="desc">소고 백화점 3층 터미널. 창구가 열기 전이면 <b>ICOCA를 차내 리더기에 태그</b>하거나 현금으로. 예약 없는 선착순 자유석이라 홈에 일찍 서 있는 게 안전합니다.</p>
+          <p class="desc">소고 백화점 3층 터미널. 이른 아침에도 창구에 갈 필요 없이 <b>카드·ICOCA를 차 문 앞 단말기에 대면</b> 됩니다(현금은 차 안에서). 예약 없는 선착순 자유석이라 홈에 일찍 서 있는 게 안전합니다.</p>
           <a class="mapbtn ghost" href="https://maps.google.com/?cid=13989165183259117274">📍 히로시마 버스센터</a>
         </li>
         <li>
@@ -1178,7 +1365,7 @@
           <div class="ttl">리무진버스 → 공항 <small>08:25 도착</small></div>
           <p class="desc">07:30 출발이면 08:25 공항 도착, 10:30 출발편까지 2시간 5분. <b>07:50 차(08:45 도착)</b>도 가능하지만 주말 아침 만석 위험이 있어 07:30을 권합니다.</p>
           <div class="ride"><span class="badge bus">BUS</span> 버스센터 07:30 → 공항 08:25 · <span class="fare">1,500엔</span> · 약 55분</div>
-          <span class="board"><span class="lbl">타는 곳</span><b>소고 3층 버스센터 (2)번 홈</b> · ICOCA 태그 또는 차내 현금(1,500엔) · 전좌석 자유석이라 일찍 줄 서기</span>
+          <span class="board"><span class="lbl">타는 곳</span><b>소고 3층 버스센터 (2)번 홈</b> · 카드·ICOCA 터치 또는 차내 현금(1,500엔) · 전좌석 자유석이라 일찍 줄 서기</span>
           <p class="desc"><span class="note">앞뒤 배차: 07:00 → 07:55 / 07:15 → 08:10 / 07:50 → 08:45. 모두 (2)번 홈.</span></p>
         </li>
         <li>
@@ -1208,16 +1395,20 @@
         <table>
           <thead><tr><th>구간</th><th>승강장</th><th class="num">요금</th><th class="num">소요</th></tr></thead>
           <tbody>
-            <tr><td>공항 → 버스센터</td><td>공항 <b>1번 홈</b> (도착 로비 1층 자판기)</td><td class="num">1,500엔</td><td class="num">약 55분</td></tr>
+            <tr><td>공항 → 버스센터</td><td>공항 <b>1번 승강장</b> (국제선 출구 → 파란 Bus/Taxi 표지 → 국내선 방향)</td><td class="num">1,500엔</td><td class="num">약 55분</td></tr>
+            <tr><td>공항 → 히로시마역</td><td>공항 <b>2번 승강장</b> (1번 바로 옆)</td><td class="num">1,500엔</td><td class="num">45~50분</td></tr>
             <tr><td>버스센터 → 공항</td><td>소고 3층 <b>(2)번 홈</b></td><td class="num">1,500엔</td><td class="num">약 55분</td></tr>
+            <tr><td>히로시마역 → 공항</td><td>신칸센구치 <b>(5)번 승강장</b></td><td class="num">1,500엔</td><td class="num">45~50분</td></tr>
           </tbody>
         </table>
       </div>
       <ul class="tips">
+        <li><b>1번=버스센터(나카스지 경유) 약 55분 · 2번=히로시마역 신칸센구치 45~50분</b>, 요금은 둘 다 1,500엔. 리무진은 <b>1번 승강장이 정답</b>(숙소 도보 12분)입니다. <span class="upd-tag">2026.12.10 현장 실사</span></li>
         <li>전좌석 자유석, <b>예약 없음</b>. 만석이면 다음 차를 타야 하니 여유 있게.</li>
-        <li>ICOCA·Suica·PASMO 등 교통계 IC카드, 현금 모두 가능(차내 지불 OK).</li>
-        <li>12.10 공항→시내: <b>15:30 / 15:55 / 16:05 / 16:15</b> (도착 16:25 / 16:50 / 17:00 / 17:10)</li>
-        <li>12.13 시내→공항: <b>07:00 / 07:15 / 07:30 / 07:50</b> (도착 07:55 / 08:10 / 08:25 / 08:45)</li>
+        <li>발권기에서 표를 사지 않아도 <b>터치 결제 카드(트래블월렛 등)·ICOCA</b>를 차 문 앞 단말기에 대면 됩니다(2026.12.10 트래블월렛 터치로 탑승 확인). 현금은 차 안에서.</li>
+        <li>12.10 공항→시내(1번): <b>15:30 / 15:55 / 16:05 / 16:15</b> (도착 16:25 / 16:50 / 17:00 / 17:10)</li>
+        <li>12.13 시내→공항(버스센터 2번 홈): <b>07:00 / 07:15 / 07:30 / 07:50</b> (도착 07:55 / 08:10 / 08:25 / 08:45)</li>
+        <li>2번 승강장에서는 <b>13:05·18:15</b>편만 역을 거쳐 버스센터까지 갑니다(14:10·19:20 도착). 나머지는 신칸센구치 종점.</li>
       </ul>
     </div>
 
@@ -1228,7 +1419,7 @@
         <table>
           <thead><tr><th>구간</th><th>사용법</th><th class="num">요금</th></tr></thead>
           <tbody>
-            <tr><td>공항 리무진버스</td><td>차내 리더기에 태그(또는 자판기 구매)</td><td class="num">1,500엔</td></tr>
+            <tr><td>공항 리무진버스</td><td>차내 단말기에 카드·IC 태그(또는 발권기 구매)</td><td class="num">1,500엔</td></tr>
             <tr><td>노면전차(히로덴)</td><td>승차·하차 각 1회 태그(전 문, 2026.07.01~)</td><td class="num">240엔</td></tr>
             <tr><td>JR 산요본선</td><td>개찰구 태그(히로시마↔미야지마구치)</td><td class="num">420엔</td></tr>
             <tr><td>미야지마 페리</td><td>자동개찰 태그 — 운임+방문세 100엔이 함께 빠져나감</td><td class="num">300엔</td></tr>
@@ -1236,6 +1427,7 @@
         </table>
       </div>
       <ul class="tips">
+        <li><b>ICOCA가 없어도</b> 리무진은 터치 결제되는 신용·체크카드(트래블월렛 등)로 바로 탑니다. 다만 전차·JR·페리는 ICOCA가 편하니 한 장은 챙기세요.</li>
         <li>충전은 <b>공항·JR역 자동발매기</b>, <b>편의점(세븐일레븐 등)</b>에서. <b>히로덴 전차·버스 차내 충전은 불가</b>하니 타기 전에 채워 두세요. 출국 전 잔액이 5,000엔 이상인지 확인하면 하루가 편합니다.</li>
         <li>히로덴은 <b>2025년 3월 30일</b>부터 교통계 IC카드를 받았고, <b>2026년 7월 1일</b>부터 MOBIRY DAYS 리더로 방식이 바뀌어 전차·버스 모두 <b>승차·하차 각 1회, 총 2회 태그</b>입니다. 1인 성인은 모든 문에서 내릴 수 있고, 소인·할인·여러 명은 승무원에게 먼저 말해야 합니다. <span class="upd-tag">2026.12.07 업데이트</span></li>
         <li>미야지마 페리는 자동개찰에서 <b>200엔 + 방문세 100엔</b>이 한 번에 빠져나갑니다. 따로 표를 살 필요는 없지만, 잔액이 부족하면 개찰에서 막히니 미리 충전.</li>
@@ -1714,15 +1906,16 @@
        data-hotel="tripcom-hiroshima-hotel" data-hotel-label="히로시마 숙소 보기"></div>
 
   <div class="foot">
-    <b>확인 기준</b> 2026-11-29 · <b>2026-12-07 업데이트</b>(히로덴 ICOCA 이용 방식) · <b>2026-12-08 정정</b>(핫초보리 정류장 도보 시간 2분→4분·0.3km). 교통·요금·영업시간은 아래 원본으로 확인했습니다.<br>
+    <b>확인 기준</b> 2026-11-29 · <b>2026-12-07 업데이트</b>(히로덴 ICOCA 이용 방식) · <b>2026-12-08 정정</b>(핫초보리 정류장 도보 시간 2분→4분·0.3km) · <b>2026-12-10 현장 실사</b>(공항 리무진 1·2번 승강장·결제·매표소·세븐일레븐). 교통·요금·영업시간은 아래 원본으로 확인했습니다.<br>
     · 공항 리무진 시간·요금: 히로시마 공항 공식(2026.10.25~2027.1.31 다이어), 히로시마 버스센터<br>
+    · 승강장 1·2번 위치·행선·결제 방식: 2026-12-10 공항 1층 현장 실사(게시 시간표 2026.10.25 기준 사진) + 히로시마 공항 공식 승강장 안내(1번 버스센터·2번 신칸센구치·히로시마역 5번)<br>
     · 전차 요금·타는 법: 히로시마 전철 공식(전 노선 240엔 균일, 2025.2.1 개정 / 2026.7.1부터 MOBIRY DAYS 리더로 승차·하차 2회 태그)<br>
     · JR 시간·요금: Yahoo! 乗換案内 2026-12-11 조회<br>
     · 페리·방문세: JR 서일본 미야지마 페리, 미야지마 마쓰다이 기선 / 로프웨이: 미야지마 로프웨이 공식(2026-11-29 운행 안내)<br>
     · 이쓰쿠시마 신사: 공식(12월 6:30–17:00, 300엔), 조위는 미야지마 관광협회 2026년 12월 조석표<br>
     · 평화기념자료관·히로시마성: 각 공식 사이트 / 맛집 영업시간: Google Maps 2026-11-29 조회<br>
     · 면세 한도: 일본 세관(관세청) ‘해외여행자의 면세범위’ — 술 3본(1본 760ml 기준)<br>
-    사진: Google Maps 장소 사진(2026-11-29). 영업시간·운행은 현장 사정으로 바뀔 수 있습니다. 출발 전 날짜의 최신 정보를 한 번 더 확인하세요.<br>
+    사진: Google Maps 장소 사진(2026-11-29) · 공항 리무진 승강장(1·2번)과 리무진 차량 현장 사진 2026-12-10 촬영. 영업시간·운행은 현장 사정으로 바뀔 수 있습니다. 출발 전 날짜의 최신 정보를 한 번 더 확인하세요.<br>
     <b>함께 보기</b> 같은 숙소를 기준으로 짠 밤 동선 열두 곳은 <a href="../hiroshima-friendship-2026/" style="color:var(--coral-d);border-bottom:1px solid rgba(180,81,58,.35)">히로시마 남자 둘 · 밤의 12선</a>에 따로 정리했습니다.<br>
     · 이 페이지에는 마이리얼트립 및 Trip.com 제휴 링크가 포함되어 있으며, 예약 시 일정 수수료를 제공받을 수 있습니다. 예약 가격과 조건은 각 예약처 안내를 확인해 주세요.
   </div>
