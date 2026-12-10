@@ -57,6 +57,7 @@
     'tripcom-ambassador-pullman-hotel': 'https://www.trip.com/t/ZzUxGTB3NX2',
     'tripcom-inspire-hotel': 'https://www.trip.com/t/ZzUxGTB3NX2',
     'tripcom-paradise-hotel': 'https://www.trip.com/t/ZzUxGTB3NX2',
+    'tripcom-novotel-yongsan-hotel': 'https://www.trip.com/t/ZzUxGTB3NX2',
     'niagara-hotel': 'https://accommodation.myrealtrip.com/union/products?keyword=%EB%82%98%EC%9D%B4%EC%95%84%EA%B0%80%EB%9D%BC%20%ED%8F%AD%ED%8F%AC&isDomestic=false&mrtKeyName=Niagara-Falls',
     'tripcom-hotel-keio-plaza': 'https://www.trip.com/t/d5MnqPi2zW2',
     'tripcom-shanghai-novotel': 'https://www.trip.com/t/F0unfoS7GX2',
