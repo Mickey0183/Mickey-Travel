@@ -79,6 +79,24 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://mickey0183.github.io/Mickey-Travel/hiroshima-fukufuku-2026/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mickey0183.github.io/Mickey-Travel/hiroshima-miyajima-2026/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mickey0183.github.io/Mickey-Travel/hiroshima-miyahama-onsen-2026/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://mickey0183.github.io/Mickey-Travel/deals/</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
