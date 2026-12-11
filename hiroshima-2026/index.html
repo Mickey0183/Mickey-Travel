@@ -16,7 +16,7 @@
 <meta name="description" content="2026.12.10~13 히로시마 3박 4일. 공항에서 호텔까지 이동, 미야지마 관광과 천연온천, 요일별 영업시간을 확인한 맛집까지 한 페이지.">
 <meta property="og:title" content="히로시마 3박 4일 · 동선·이동·맛집 가이드">
 <meta property="og:description" content="2026.12.10~13 · 미야지마 관광 + 천연온천. 시간대별 동선, 전차·페리 타는 법, 맛집 지도 링크.">
-<meta property="og:image" content="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Itsukushima_shrine_01.jpg/1280px-Itsukushima_shrine_01.jpg">
+<meta property="og:image" content="https://mickey0183.github.io/Mickey-Travel/hiroshima-2026/images/miyajima-torii.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -49,7 +49,7 @@
 
   /* ---------- hero ---------- */
   .hero{position:relative;color:#fff;padding:28px 20px 24px;overflow:hidden}
-  .hero .bg{position:absolute;inset:0;background:url("https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Itsukushima_shrine_01.jpg/1280px-Itsukushima_shrine_01.jpg") center 40%/cover no-repeat}
+  .hero .bg{position:absolute;inset:0;background:url("images/miyajima-hero.jpg") center 55%/cover no-repeat}
   .hero .veil{
     position:absolute;inset:0;
     background:linear-gradient(125deg,rgba(255,107,90,.92) 0%,rgba(226,69,58,.85) 26%,rgba(91,91,214,.86) 62%,rgba(18,163,127,.9) 100%);
@@ -685,6 +685,14 @@
     .limogal figcaption{font-size:6.6pt;padding:3px 4px 4px;line-height:1.4}
     .galhead{font-size:8.4pt;margin-top:8px} .galhead small{font-size:7pt}
     table.hh{font-size:8.4pt} table.hh td{padding:1px 4px}
+    /* 미야지마 현장 실사 — 인쇄에서 한 페이지 안에 들어오도록 압축 */
+    #miyajima .panel{padding:10px}
+    #miyajima ul.tips li{margin:3px 0}
+    #miyajima .limogal img{height:48px}
+    #miyajima .limogal figure.wide img{height:72px}
+    #miyajima .limogal figcaption{font-size:6pt;padding:2px 4px 3px;line-height:1.35}
+    #miyajima .galhead{margin-top:7px}
+    #miyajima .callout{padding:9px 11px}
   }
 
 /* Trip.com partner banners */
@@ -732,7 +740,7 @@
 
   <div class="strip">
     <figure><img src="images/atomic-dome.jpg" alt="원폭 돔"><figcaption>원폭 돔</figcaption></figure>
-    <figure><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Itsukushima_shrine_01.jpg/1280px-Itsukushima_shrine_01.jpg" alt="이쓰쿠시마 신사"><figcaption>이쓰쿠시마 신사</figcaption></figure>
+    <figure><img src="images/miyajima-torii.jpg" alt="만조의 대도리이" width="1200" height="675" loading="lazy"><figcaption>대도리이</figcaption></figure>
     <figure><img src="images/ropeway.jpg" alt="미야지마 로프웨이"><figcaption>로프웨이</figcaption></figure>
     <figure><img src="images/livemax.jpg" alt="리브맥스 아키 미야지마"><figcaption>천연온천</figcaption></figure>
     <figure><img src="images/nagataya.jpg" alt="나가타야"><figcaption>오코노미야키</figcaption></figure>
@@ -742,6 +750,7 @@
     <a class="nx" href="#overview">한눈에</a>
     <a class="n1" href="#day1">1일차 12.10</a>
     <a class="n2" href="#day2">2일차 12.11</a>
+    <a class="nx" href="#miyajima">미야지마 실사</a>
     <a class="n3" href="#day3">3일차 12.12</a>
     <a class="n4" href="#day4">4일차 12.13</a>
     <a class="nx" href="#airport">공항→호텔</a>
@@ -764,6 +773,13 @@
     <div class="updnote-in">
       <span class="updnote-k">2026.12.10 현장 실사 반영</span>
       <p><b>공항 리무진 승강장 1·2번</b>과 도착 출구에서 가는 길을 현장 사진·게시 시간표(2026.10.25 기준)로 확인해 다시 썼습니다. <b>1번=히로시마 버스센터(나카스지 경유) · 2번=히로시마역 신칸센구치</b>, 요금은 둘 다 1,500엔.<span class="upd-note">발권기 줄 대신 탑승할 때 카드 터치로 결제합니다 — 2026.12.10 트래블월렛 터치로 실제 탑승 확인. 1번 승강장 앞 유리문 안쪽에는 세븐일레븐과 버스 매표소가 있습니다.</span></p>
+    </div>
+  </aside>
+
+  <aside class="updnote" aria-label="2026.12.11 미야지마 현장 실사 반영">
+    <div class="updnote-in">
+      <span class="updnote-k">2026.12.11 현장 실사 반영</span>
+      <p><b>미야지마</b>에서 직접 확인한 <b>페리 왕복 500엔</b>(갈 때 200엔+방문세 100엔, 올 때 200엔) · <b>이쓰쿠시마 신사 06:30–17:00·어른 300엔</b> · 당일 <b>만조 11:10</b> · <b>오모테산도 먹거리 값</b>을 사진과 함께 <b>미야지마 현장 실사</b>에 정리했습니다.<span class="upd-note">구글 지도에는 신사 폐문이 18:00로 나오지만 12월은 17:00입니다(현장 게시판·공식 12.1~12.31 기준).</span></p>
     </div>
   </aside>
 
@@ -1123,7 +1139,7 @@
 
   <!-- ============ DAY 2 ============ -->
   <div class="day d2" id="day2">
-    <div class="day-head" style="background-image:url('https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Itsukushima_shrine_01.jpg/1280px-Itsukushima_shrine_01.jpg')">
+    <div class="day-head" style="background-image:url('images/miyajima-torii.jpg')">
       <div class="veil"></div>
       <div class="no">DAY 2 · 12.11 금 · 메인</div>
       <h3>미야지마 관광 + 천연온천</h3>
@@ -1171,15 +1187,15 @@
           <p class="desc">JR 미야지마 페리와 마쓰다이 기선이 같은 요금·같은 10분. <b>JR 페리</b>는 09:10–16:10 사이 <b>대도리이 앞으로 붙는 항로</b>로 운항해서 배 위에서 도리이를 정면으로 봅니다.</p>
           <div class="ride"><span class="badge ferry">FERRY</span> 미야지마구치 → 미야지마 · 10분 · <span class="fare">200엔 + 방문세 100엔</span> · 10~15분 간격</div>
           <span class="board"><span class="lbl">타는 곳</span><b>JR宮島口역 개찰구</b> → 지하도 → <b>宮島口旅客ターミナル</b> → JR페리 개찰구(IC는 그대로 태그) → 승선<br>마쓰다이를 타려면 <b>広電宮島口 정류장 바로 앞 왼쪽 파란 간판</b>(도보 1분). JR역 쪽에서도 도보 6분</span>
-          <div class="shot sm"><img src="images/miyajima-pier.jpg" alt="미야지마 페리"></div>
+          <div class="shot sm"><img src="images/miyajima-ferry.jpg" alt="페리 갑판에서 정면으로 보이는 미야지마 대도리이" width="900" height="675" loading="lazy"></div>
           <a class="mapbtn ghost" href="https://maps.google.com/?cid=10911956541344154066">📍 미야지마구치 페리 터미널</a>
         </li>
         <li>
           <span class="t">10:45</span><span class="dot"></span>
           <div class="ttl">이쓰쿠시마 신사 <small>6:30–17:00 · 300엔</small></div>
           <p class="desc">배에서 내려 오모테산도 상점가를 지나 도보 14분(1.0km). 12월 개문 06:30 / 폐문 17:00, 입장 300엔. <b>만조 11:10이라 회랑이 물 위에 뜬 모습</b>을 봅니다.</p>
-          <div class="shot"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Itsukushima_shrine_01.jpg/1280px-Itsukushima_shrine_01.jpg" alt="이쓰쿠시마 신사"></div>
-          <details style="margin:5px 0 8px;font-size:11px;line-height:1.5;color:inherit;text-align:right"><summary style="cursor:pointer;display:inline-block;color:#82786d">출처 : Wikimedia</summary><div style="margin-top:4px">사진: <a href="https://commons.wikimedia.org/wiki/File:Itsukushima_shrine_01.jpg" target="_blank" rel="noopener noreferrer">Butch / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> (화면 비율에 맞춰 표시)</div></details>
+          <div class="shot"><img src="images/miyajima-torii.jpg" alt="만조 11:10, 물 위에 떠 있는 미야지마 대도리이" width="1200" height="675" loading="lazy"></div>
+          <p class="desc"><span class="note">사진: 2026.12.11 현장 촬영. 매표소 요금판(어른 300·고등학생 200·초중학생 100엔)과 당일 물때는 아래 <b>미야지마 현장 실사</b>에 사진과 함께 정리했습니다.</span></p>
           <a class="mapbtn" href="https://maps.google.com/?cid=3851185676178806160">📍 이쓰쿠시마 신사</a>
         </li>
         <li>
@@ -1188,6 +1204,7 @@
           <p class="desc">상점가에서 <b>카키야</b> 굴구이(10:00–18:00)와 <b>모미지도 본점</b> 아게모미지(09:00–17:30). 점심을 가볍게 먹었으니 간식이 딱.</p>
           <span class="why"><b>왜 이 순서:</b> 신사 관람이 끝나는 11:50이 상점가가 가장 붐비기 시작하는 때. 굴구이와 아게모미지는 서서 먹는 메뉴라 자리를 기다리지 않고 20분이면 정리됩니다.</span>
           <div class="ride"><span class="badge time">10:00–18:00</span> 카키야 매일 <span class="sep">|</span> <span class="badge time">09:00–17:30</span> 모미지도 매일</div>
+          <p class="desc"><span class="note">2026.12.11 상점가 게시판 — 굴 튀김 꼬치 2개 500·3개 700·5개 1,100엔, 아나고메시 봉 1본 600엔, 굴구이 1개 600엔. 스타벅스 미야지마점(09:00–20:00, 2층 40석)도 상점가 안에 있습니다.</span></p>
           <a class="mapbtn food" href="https://maps.google.com/?cid=14654651940468593869">📍 카키야</a>
           <a class="mapbtn food" href="https://maps.google.com/?cid=13157866032962561716">📍 모미지도 본점</a>
         </li>
@@ -1195,6 +1212,7 @@
           <span class="t">12:20</span><span class="dot"></span>
           <div class="ttl">센조카쿠 · 오층탑 <small>선택</small></div>
           <p class="desc">신사 옆 언덕. 08:30–16:30, 100엔. 로프웨이 가는 길에 있어 15분이면 충분합니다.</p>
+          <div class="shot sm"><img src="images/miyajima-noh-stage.jpg" alt="센조카쿠 옆 노가쿠덴 능 무대와 오중탑" width="900" height="675" loading="lazy"></div>
         </li>
         <li>
           <span class="t">12:50</span><span class="dot"></span>
@@ -1240,6 +1258,117 @@
       </ul>
     </div>
   </div>
+
+  <!-- ============ MIYAJIMA FIELD NOTES ============ -->
+  <section id="miyajima">
+    <div class="sec-head"><span class="tag">Field notes · 2026.12.11</span><h2>미야지마 현장 실사 — 만조 11:10의 섬</h2></div>
+    <p class="sec-desc">12.11 금요일 오전, 만조 시간에 맞춰 섬에 들어가서 직접 확인한 값입니다. 사진은 그날 찍은 것, 가격은 매표소·가게 게시판에 붙어 있던 값 그대로입니다.</p>
+
+    <div class="limogal">
+      <figure class="wide">
+        <img src="images/miyajima-torii.jpg" alt="만조 11:10, 물 위에 떠 있는 미야지마 대도리이" width="1200" height="675" loading="lazy">
+        <figcaption>11:10 만조 — 대도리이(높이 16.6m)가 물 위에 떠 있고, 신사 회랑도 물에 잠깁니다. 2026.12.11 현장 촬영</figcaption>
+      </figure>
+    </div>
+
+    <div class="grid2">
+      <div class="panel">
+        <h4><span class="ico">⛴</span>페리 &amp; 입도 — 왕복 500엔</h4>
+        <ul class="tips">
+          <li><b>갈 때</b> — JR 미야지마 페리 미야지마구치 → 미야지마 <b>200엔 + 미야지마 방문세(입도세) 100엔 = 300엔</b></li>
+          <li><b>올 때</b> — 미야지마 → 미야지마구치 <b>200엔</b>. 방문세는 들어올 때 한 번만 냅니다.</li>
+          <li><b>왕복 합계</b> — 성인 1인 <b>500엔</b></li>
+          <li><b>결제</b> — ICOCA·Suica 등 IC카드 태그 가능. 개찰구에서 그대로 태그하고 타면 됩니다.</li>
+          <li><b>항로</b> — 10분 · 10~15분 간격. <b>09:10–16:10</b> 사이 JR 페리는 대도리이 앞으로 붙는 항로로 운항합니다.</li>
+        </ul>
+        <div class="ride"><span class="badge ferry">FERRY</span> 200엔 <span class="badge">입도세</span> 100엔 <span class="badge">왕복</span> 500엔 · 10분</div>
+        <a class="mapbtn ghost" href="https://maps.google.com/?cid=13954708535608464122">📍 宮島桟橋 · 미야지마 선착장</a>
+      </div>
+
+      <div class="panel">
+        <h4><span class="ico">⛩</span>이쓰쿠시마 신사 — 06:30–17:00</h4>
+        <ul class="tips">
+          <li><b>12월 운영</b> — 개문 06:30 / 폐문 17:00 (12.1–12.31). 3.1–10.14는 18:00, 10.15–11.30·1.4–2월 말은 17:30입니다.</li>
+          <li><b>입장(승전초호료)</b> — 어른 300엔 · 고등학생 200엔 · 초·중학생 100엔</li>
+          <li><b>매표소</b> — 회랑 입구 1·2번 창구. 요금은 현장 게시판 값 그대로입니다.</li>
+          <li><b>당일 물때(12.11)</b> — 만조 11:10(335cm)·22:35 / 간조 04:29·17:06(125cm)</li>
+        </ul>
+        <div class="shot sm"><img src="images/miyajima-fee-board.jpg" alt="이쓰쿠시마 신사 매표소 요금판 — 승전초호료 어른 300엔, 고등학생 200엔, 초중학생 100엔" width="710" height="255" loading="lazy"></div>
+        <a class="mapbtn" href="https://maps.google.com/?cid=3851185676178806160">📍 이쓰쿠시마 신사</a>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h4><span class="ico">🦪</span>오모테산도 — 그날 게시판에 붙어 있던 값</h4>
+      <p style="margin:0 0 9px;font-size:13px;color:var(--ink2)">배에서 내려 신사로 가는 길, 상점가 초입부터 먹거리가 이어집니다. 아래 가격은 <b>2026.12.11 가게 게시판</b> 기준입니다.</p>
+      <div class="scroll">
+        <table style="min-width:0">
+          <thead><tr><th>곳</th><th>무엇</th><th class="num">값</th></tr></thead>
+          <tbody>
+            <tr><td><b>굴 튀김 꼬치 전문점</b><br><span style="font-size:11.5px;color:var(--muted)">錦水館 1층 · 11:00–17:00</span></td><td>카키후라이(굴 튀김) 꼬치</td><td class="num">2개 500 · 3개 700 · 5개 1,100엔</td></tr>
+            <tr><td>같은 가판</td><td>아나고메시 봉(붓장어 주먹밥)</td><td class="num">1본 600엔</td></tr>
+            <tr><td>상점가 노점</td><td>굴구이 · 굴찜</td><td class="num">1개 600 · 2개 1,200엔</td></tr>
+            <tr><td><b>샤모지 가게</b></td><td>주걱(샤모지) 기념품 · 이름 새기기</td><td class="num">600엔부터</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="tips" style="margin-top:10px">
+        <li><b>스타벅스 미야지마점</b> — 09:00–20:00, <b>2층 40석</b>. 오모테산도 안에 있습니다.</li>
+        <li><b>모미지도 본점</b> — 09:00–17:30. 아게모미지(튀긴 모미지 만주)와 기념품.</li>
+      </ul>
+      <a class="mapbtn food" href="https://maps.google.com/?cid=16603963668531299746">📍 굴 튀김 꼬치 전문점</a>
+      <a class="mapbtn food" href="https://maps.google.com/?cid=8361689911656681516">📍 스타벅스 미야지마점</a>
+      <a class="mapbtn food" href="https://maps.google.com/?cid=13157866032962561716">📍 모미지도 본점</a>
+    </div>
+
+    <p class="galhead"><span class="galno one">1</span>신사 — 만조의 회랑 <small>11:00~11:30</small></p>
+    <div class="limogal g4">
+      <figure>
+        <img src="images/miyajima-lantern.jpg" alt="회랑 처마에 매달린 등롱 너머로 보이는 만조의 대도리이" width="879" height="659" loading="lazy">
+        <figcaption>처마 등롱 너머 대도리이</figcaption>
+      </figure>
+      <figure>
+        <img src="images/miyajima-corridor.jpg" alt="만조로 마루 아래까지 물이 찬 이쓰쿠시마 신사 회랑" width="900" height="675" loading="lazy">
+        <figcaption>회랑 아래까지 찬 물</figcaption>
+      </figure>
+      <figure>
+        <img src="images/miyajima-sake-barrel.jpg" alt="회랑에 걸린 히로시마 명주 宝剣鶴 헌주 술통과 뒤의 소리바시" width="900" height="675" loading="lazy">
+        <figcaption>헌주 술통 — 広島の名酒 宝剣鶴</figcaption>
+      </figure>
+      <figure>
+        <img src="images/miyajima-soribashi.jpg" alt="이쓰쿠시마 신사로 들어가는 소리바시 다리" width="900" height="675" loading="lazy">
+        <figcaption>소리바시(反橋)</figcaption>
+      </figure>
+    </div>
+
+    <p class="galhead"><span class="galno two">2</span>볼거리 · 입장권 <small>센조카쿠 옆</small></p>
+    <div class="limogal">
+      <figure>
+        <img src="images/miyajima-noh-stage.jpg" alt="노가쿠덴 능 무대와 뒤편 오중탑, 만조의 물" width="900" height="675" loading="lazy">
+        <figcaption>노가쿠덴(능 무대)과 오중탑 — 마루 아래가 물</figcaption>
+      </figure>
+      <figure>
+        <img src="images/miyajima-ticket.jpg" alt="이쓰쿠시마 신사 입장권, 大人 어른 300엔" width="879" height="659" loading="lazy">
+        <figcaption>입장권 — 大人(어른) 300엔 · 2026.12.11</figcaption>
+      </figure>
+    </div>
+
+    <p class="galhead"><span class="galno one">3</span>오모테산도 <small>굴 튀김 · 카페</small></p>
+    <div class="limogal">
+      <figure>
+        <img src="images/miyajima-oyster-fry.jpg" alt="오모테산도 굴 튀김 꼬치 가판, 2개 500엔 3개 700엔 5개 1,100엔 게시판" width="900" height="675" loading="lazy">
+        <figcaption>굴 튀김 꼬치 가판 — 2개 500 · 3개 700 · 5개 1,100엔</figcaption>
+      </figure>
+      <figure>
+        <img src="images/miyajima-starbucks.jpg" alt="스타벅스 미야지마점 입구와 영업시간 게시판, 09:00-20:00 2F 40석" width="879" height="659" loading="lazy">
+        <figcaption>스타벅스 미야지마점 — 09:00–20:00 · 2층 40석</figcaption>
+      </figure>
+    </div>
+
+    <div class="callout">
+      <b>물때를 이렇게 쓰세요.</b> 11:10 만조(335cm)에는 대도리이와 회랑이 물 위에 떠 보이고, 17:06 간조(125cm)에도 도리이 아래는 물이 빠지지 않습니다 — 도리이 기둥 아래까지 걸어가려면 조위가 <b>100cm 이하</b>로 내려가는 날이어야 합니다. 이날은 10:30 페리 → 10:45 입도 → 11:00 전후 회랑이 만조에 가장 가깝습니다. 22:35에 한 번 더 만조라 저녁까지 머물면 조명 들어온 신사를 한 번 더 보게 되지만, 돌아오는 배 시간은 JR 미야지마 페리 시간표로 확인하세요.
+    </div>
+  </section>
 
   <!-- ============ DAY 3 ============ -->
   <div class="day d3" id="day3">
