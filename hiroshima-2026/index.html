@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="../assets/booking-cta.css">
 <link rel="stylesheet" href="../assets/guestbook.css">
 <link rel="stylesheet" href="../assets/share.css">
+<link rel="stylesheet" href="../assets/klook-widgets.css">
 <style>
   :root{
     --ink:#151c28; --ink2:#3d4a5c; --muted:#78879a;
@@ -1499,6 +1500,20 @@
       </div>
       <p style="margin:9px 0 0;font-size:12.6px;color:var(--muted)">온천 타월 세트(+300엔)와 센조카쿠(100엔)는 별도. 식비는 1끼 1,200~2,500엔 선으로 잡으면 됩니다.</p>
     </div>
+
+    <div class="kl-wrap">
+      <div class="kl-inline">
+        <div class="kl-banner-frame">
+          <ins class="klk-aff-widget" data-wid="148162" data-bgtype="Shinkansen" data-adid="1649684" data-lang="en-BS" data-prod="banner" data-width="200" data-height="200"><a href="//www.klook.com/?aid=148162">Klook.com</a></ins>
+        </div>
+        <div class="kl-inline-copy">
+          <span class="kl-eyebrow">Japan Rail · 교통</span>
+          <h4 class="kl-title">오사카·도쿄에서 신칸센으로 오는 경우</h4>
+          <p>이번 여정은 인천에서 비행기로 왔지만, 간사이·도쿄를 함께 도는 일정이라면 신칸센이 빠릅니다. 클룩에서 JR 패스와 신칸센 구간권을 미리 예약해 두면 역 창구 줄을 건넙니다.</p>
+          <p class="kl-note">제휴 광고 · 배너를 통해 예약하면 사이트 운영에 일정 수수료가 더해집니다. 상품·가격·좌석 조건은 클룩 안내를 따릅니다.</p>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- ============ FOOD ============ -->
@@ -1924,5 +1939,16 @@
 <script src="../assets/partner-links.js"></script>
 <script src="../assets/guestbook.js"></script>
 <script src="../assets/share.js"></script>
+<script type="text/javascript">
+  /* 클룩 제휴 위젯(신칸센 배너) 로더 */
+  (function (d, sc, u) {
+    var s = d.createElement(sc),
+      p = d.getElementsByTagName(sc)[0];
+    s.type = "text/javascript";
+    s.async = true;
+    s.src = u;
+    p.parentNode.insertBefore(s, p);
+  })(document, "script", "https://affiliate.klook.com/widget/fetch-iframe-init.js");
+</script>
 </body>
 </html>

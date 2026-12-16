@@ -27,6 +27,7 @@
 <link rel="stylesheet" href="../assets/booking-cta.css">
 <link rel="stylesheet" href="../assets/guestbook.css">
 <link rel="stylesheet" href="../assets/share.css">
+<link rel="stylesheet" href="../assets/klook-widgets.css">
 <style>
   :root{
     --ink:#1a1613; --ink2:#4a423a; --muted:#7d756a;
@@ -986,6 +987,20 @@
       </div>
     </div>
 
+    <div class="kl-wrap">
+      <div class="kl-inline">
+        <div class="kl-banner-frame">
+          <ins class="klk-aff-widget" data-wid="148162" data-bgtype="Shinkansen" data-adid="1649684" data-lang="en-BS" data-prod="banner" data-width="200" data-height="200"><a href="//www.klook.com/?aid=148162">Klook.com</a></ins>
+        </div>
+        <div class="kl-inline-copy">
+          <span class="kl-eyebrow">Japan Rail · 교통</span>
+          <h4 class="kl-title">신칸센으로 교토·오사카까지</h4>
+          <p>도쿄 일정에 하루를 더 쓴다면 신칸센으로 교토·오사카를 다녀오는 쪽이 많습니다. JR 패스와 신칸센 구간권은 클룩에서 미리 예약해 두면 역 창구 줄을 건넙니다.</p>
+          <p class="kl-note">제휴 광고 · 배너를 통해 예약하면 사이트 운영에 일정 수수료가 더해집니다. 상품·가격·좌석 조건은 클룩 안내를 따릅니다.</p>
+        </div>
+      </div>
+    </div>
+
     <a class="promo" href="https://www.myrealtrip.com/promotions/myrealspecial_2026_12_pre" data-mrt="mrt-promo-dec">
       <span class="ptag">12월 특가</span>
       <div class="pbody">
@@ -1025,5 +1040,16 @@
 <script src="../assets/partner-links.js"></script>
 <script src="../assets/guestbook.js"></script>
 <script src="../assets/share.js"></script>
+<script type="text/javascript">
+  /* 클룩 제휴 위젯(신칸센 배너) 로더 */
+  (function (d, sc, u) {
+    var s = d.createElement(sc),
+      p = d.getElementsByTagName(sc)[0];
+    s.type = "text/javascript";
+    s.async = true;
+    s.src = u;
+    p.parentNode.insertBefore(s, p);
+  })(document, "script", "https://affiliate.klook.com/widget/fetch-iframe-init.js");
+</script>
 </body>
 </html>

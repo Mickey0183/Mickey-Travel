@@ -144,6 +144,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Serif+KR:wght@300;400;500;600&display=swap">
 <link rel="stylesheet" href="assets/booking-cta.css">
 <link rel="stylesheet" href="assets/share.css">
+<link rel="stylesheet" href="assets/klook-widgets.css">
+<link rel="stylesheet" href="assets/chat-invite.css">
 <noscript><style>[data-reveal]{opacity:1 !important;transform:none !important}</style></noscript>
 
 <style>
@@ -1014,6 +1016,20 @@
   </div>
 </div>
 
+<section class="chatband" aria-labelledby="chatband-title">
+  <div class="shell">
+    <div class="chatband-in">
+      <span class="chatband-ic" aria-hidden="true">💬</span>
+      <div class="chatband-body">
+        <p class="chatband-kicker">KakaoTalk · 호텔 특가 알림방</p>
+        <h2 class="chatband-title" id="chatband-title">이달의 호텔 특가, 카톡으로 먼저 받아보세요</h2>
+        <p class="chatband-desc">카드사 즉시할인·OTA 할인코드·주말 땡처리 특가만 골라 올리는 1:N 알림방입니다. 잡담 없이 링크만 올라갑니다.</p>
+      </div>
+      <a class="chatband-go" href="https://open.kakao.com/o/pFoLzt1i" target="_blank" rel="noopener" data-chat="hotel-deals-band">카톡방 입장 <span class="ar" aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
+
 <main id="main">
   <section class="sec" id="guides">
     <div class="shell">
@@ -1564,6 +1580,33 @@
       <span class="sec-label">02 — Plan &amp; Book</span>
       <h2>여행 준비, 예약까지</h2>
       <p class="lead">여행 전에 한 번씩 열어 보는 링크들.</p>
+
+      <!-- Klook 제휴 검색 위젯 + 신칸센 배너 -->
+      <div class="kl-wrap kl-search" id="klook-search">
+        <div class="kl-grid">
+          <div class="kl-card">
+            <span class="kl-eyebrow">Klook · 실시간 검색</span>
+            <h3 class="kl-title">클룩 전 세계 호텔·투어 실시간 검색</h3>
+            <p class="kl-sub">가고 싶은 도시나 액티비티를 넣으면 지금 예약되는 상품과 요금이 바로 뜹니다. 호텔·입장권·교통패스까지 같은 창에서 비교해 보세요.</p>
+            <div class="kl-widget">
+              <ins class="klk-aff-widget" data-wid="141585" data-height="340px" data-adid="1649681" data-lang="" data-prod="search_vertical" data-currency=""><a href="//www.klook.com/?aid=148162">Klook.com</a></ins>
+            </div>
+            <p class="kl-note">제휴 광고 · 위 검색창은 클룩 제휴 위젯입니다. 이 창을 통해 예약이 이뤄지면 사이트 운영에 일정 수수료가 더해지고, 결제 금액은 클룩이 정한 요금 그대로입니다.</p>
+          </div>
+
+          <aside class="kl-card kl-banner" aria-label="클룩 신칸센·JR 패스 제휴 배너">
+            <div class="kl-banner-frame">
+              <ins class="klk-aff-widget" data-wid="148162" data-bgtype="Shinkansen" data-adid="1649684" data-lang="en-BS" data-prod="banner" data-width="200" data-height="200"><a href="//www.klook.com/?aid=148162">Klook.com</a></ins>
+            </div>
+            <div class="kl-banner-copy">
+              <span class="kl-eyebrow">Japan Rail</span>
+              <h4 class="kl-title">신칸센 · JR 패스</h4>
+              <p>도쿄·오사카에서 히로시마까지, 신칸센 한 번으로. 클룩에서 JR 패스를 미리 잡아 두면 역에서 표 사는 줄을 건너뜁니다.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+
       <div class="hub-grid">
         <a class="hub-card" href="https://myrealt.rip/18Jnb7a" data-mrt="japan-flights">
           <span class="ic">✈️</span>
@@ -1774,6 +1817,18 @@
 <script src="assets/partner-links.js"></script>
 <script src="assets/cover-slider.js"></script>
 <script src="assets/share.js"></script>
+<script src="assets/chat-invite.js" defer></script>
+<script type="text/javascript">
+  /* 클룩 제휴 위젯(검색 위젯·신칸센 배너) 로더 */
+  (function (d, sc, u) {
+    var s = d.createElement(sc),
+      p = d.getElementsByTagName(sc)[0];
+    s.type = "text/javascript";
+    s.async = true;
+    s.src = u;
+    p.parentNode.insertBefore(s, p);
+  })(document, "script", "https://affiliate.klook.com/widget/fetch-iframe-init.js");
+</script>
 <script>
   (function () {
     var items = document.querySelectorAll('[data-reveal]');
