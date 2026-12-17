@@ -188,10 +188,10 @@
         url: 'https://www.myrealtrip.com/promotions/myrealspecial_2026_12_pre',
         raw: true
       },
-      /* 인스파이어 12월 빅딜 (2026.12.7~12.13) — 마이리얼트립 프로모션 단축 링크 */
-      'inspire-bigdeal-2026-12': {
-        label: '인스파이어 리조트 12월 빅딜 (마이리얼트립 · 2026.12.7~12.13)',
-        url: 'https://myrealt.rip/1BlCLbf',
+      /* 히로시마 한판정리 (2026.12 진행 중) — 소도시 히로시마 패스·입장권 기획전 단축 링크 */
+      'hiroshima-hanpan-2026-12': {
+        label: '히로시마 한판정리 · 패스·입장권 기획전 (마이리얼트립)',
+        url: 'https://myrealt.rip/1GuYyf7',
         raw: true
       },
 

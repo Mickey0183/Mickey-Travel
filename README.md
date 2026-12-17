@@ -113,7 +113,8 @@ GitHub Pages로 서비스되며, `.nojekyll`로 Jekyll 처리를 끄고 정적 �
   `hiroshima-experience`, `hiroshima-nearby`, `hiroshima-food`, `hiroshima-hotel`,
   `japan-esim`, `japan-flights`, `sapporo-hotel`, `sapporo-oshio-tour`, `sapporo-nikka-tour`,
   `sapporo-city-tour`, `sapporo-tours`, `osaka-tours`, `tokyo-tours`, `fukuoka-tours`, `mrt-home`,
-  `tokyo-skytree-ticket`, `tokyo-tower-ticket`, `shibuya-sky-ticket`, `tokyo-hotel`, `mrt-promo-dec`
+  `tokyo-skytree-ticket`, `tokyo-tower-ticket`, `shibuya-sky-ticket`, `tokyo-hotel`, `mrt-promo-dec`,
+  `hiroshima-hanpan-2026-12` (히로시마 한판정리 패스·입장권 기획전)
 
 ## 다음 작업 메모
 
