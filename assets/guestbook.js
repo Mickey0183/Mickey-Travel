@@ -46,11 +46,13 @@
   };
 
   var FALLBACK = {
-    'tripcom-flights': 'https://www.trip.com/t/5RAP2z63NX2',
-    'tripcom-flights-icn-hij': 'https://www.trip.com/t/aT7CTl43NX2',
+    'tripcom-flights': 'https://kr.trip.com/t/5RAP2z63NX2',
+    'tripcom-flights-icn-hij': 'https://kr.trip.com/t/aT7CTl43NX2',
     'tripcom-flights-icn-nrt': 'https://www.trip.com/t/TtYC0U53NX2',
     'tripcom-flights-icn-cts': 'https://www.trip.com/t/e6gGUJ63NX2',
-    'tripcom-hiroshima-hotel': 'https://www.trip.com/t/midL4083NX2',
+    'tripcom-hiroshima-hotel': 'https://kr.trip.com/t/midL4083NX2',
+    'tripcom-hotel-intergate-hiroshima': 'https://www.trip.com/t/x4pkRr6yeX2',
+    'tripcom-hiroshima-classic-tour': 'https://www.trip.com/t/wiuL5Y8yeX2',
     'tripcom-tokyo-hotel': 'https://www.trip.com/t/HHIBmS93NX2',
     'tripcom-sapporo-hotel': 'https://www.trip.com/t/AObVkk83NX2',
     'tripcom-lescape-hotel': 'https://www.trip.com/t/ZzUxGTB3NX2',
@@ -60,7 +62,7 @@
     'niagara-hotel': 'https://accommodation.myrealtrip.com/union/products?keyword=%EB%82%98%EC%9D%B4%EC%95%84%EA%B0%80%EB%9D%BC%20%ED%8F%AD%ED%8F%AC&isDomestic=false&mrtKeyName=Niagara-Falls',
     'tripcom-hotel-keio-plaza': 'https://www.trip.com/t/d5MnqPi2zW2',
     'tripcom-shanghai-novotel': 'https://www.trip.com/t/F0unfoS7GX2',
-    'tripcom-flights-icn-pvg': 'https://www.trip.com/t/5RAP2z63NX2'
+    'tripcom-flights-icn-pvg': 'https://kr.trip.com/t/5RAP2z63NX2'
   };
 
   var state = { items: [], shown: PAGE_SIZE, busy: false };

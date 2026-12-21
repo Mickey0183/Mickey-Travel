@@ -22,7 +22,7 @@
  * ① 트립닷컴 — 지금 상태
  * ---------------------------------------------------------------------------
  *   Mickey-Travel 전용으로 새로 발급받은 트립닷컴 어필리에이트 단축 링크
- *   (https://www.trip.com/t/…)를 목적지별로 넣었고 모두 raw:true 입니다.
+ *   (https://kr.trip.com/t/…)를 목적지별로 넣었고 모두 raw:true 입니다.
  *   단축 링크 안에 이미 파트너 추적(Allianceid 11055675 · SID 337270900)이
  *   걸려 있으므로 allianceid·sid·utm 을 뒤에 덧붙이지 않습니다.
  *   (덧붙이면 추적이 흐려집니다.)
@@ -281,12 +281,12 @@
         /* 공통 — Mickey-Travel 전용 단축 링크 */
         'tripcom-flights': {
           label: '트립닷컴 항공권 검색',
-          url: 'https://www.trip.com/t/5RAP2z63NX2',
+          url: 'https://kr.trip.com/t/5RAP2z63NX2',
           raw: true
         },
         'tripcom-home': {
           label: '트립닷컴 홈',
-          url: 'https://www.trip.com/t/5RAP2z63NX2',
+          url: 'https://kr.trip.com/t/5RAP2z63NX2',
           raw: true
         },
         'tripcom-hotels': {
@@ -298,27 +298,32 @@
         /* 히로시마 (인천 ICN ↔ 히로시마 HIJ) */
         'tripcom-affiliate-hiroshima-hotel': {
           label: '히로시마 숙소 (Trip.com 제휴 단축 링크)',
-          url: 'https://www.trip.com/t/midL4083NX2',
+          url: 'https://kr.trip.com/t/midL4083NX2',
           raw: true
         },
         'tripcom-flights-icn-hij': {
           label: '인천 → 히로시마 항공권',
-          url: 'https://www.trip.com/t/aT7CTl43NX2',
+          url: 'https://kr.trip.com/t/aT7CTl43NX2',
           raw: true
         },
         'tripcom-flights-hij-icn': {
           label: '히로시마 → 인천 항공권',
-          url: 'https://www.trip.com/t/aT7CTl43NX2',
+          url: 'https://kr.trip.com/t/aT7CTl43NX2',
           raw: true
         },
         'tripcom-hiroshima-hotel': {
           label: '히로시마 호텔 목록',
-          url: 'https://www.trip.com/t/midL4083NX2',
+          url: 'https://kr.trip.com/t/midL4083NX2',
           raw: true
         },
         'tripcom-hotel-intergate-hiroshima': {
-          label: '호텔 인터게이트 히로시마 (Trip.com 제휴 단축 링크)',
-          url: 'https://www.trip.com/t/midL4083NX2',
+          label: '호텔 인터게이트 히로시마 (Trip.com 전용 단축 링크)',
+          url: 'https://www.trip.com/t/x4pkRr6yeX2',
+          raw: true
+        },
+        'tripcom-hiroshima-classic-tour': {
+          label: '히로시마 클래식 당일치기 여행 · 이쓰쿠시마 신사 + 평화공원 버스 투어 (히로시마 출발)',
+          url: 'https://www.trip.com/t/wiuL5Y8yeX2',
           raw: true
         },
 
@@ -414,7 +419,7 @@
         },
         'tripcom-flights-icn-pvg': {
           label: '인천 → 상하이/푸둥 항공권 (Mickey-Travel 공통 링크)',
-          url: 'https://www.trip.com/t/5RAP2z63NX2',
+          url: 'https://kr.trip.com/t/5RAP2z63NX2',
           raw: true
         }
       }
