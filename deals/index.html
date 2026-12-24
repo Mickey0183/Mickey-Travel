@@ -129,6 +129,21 @@
   .disclosure{margin:16px 0 0;padding:12px 14px;border:1px solid var(--line);border-left:2px solid rgba(164,69,43,.45);border-radius:2px;background:var(--paper-2);font-size:11.2px;line-height:1.8;color:var(--ink-2)}
   .disclosure b{color:var(--ink);font-weight:650}
 
+  /* ---------- kakao open chat QR card ---------- */
+  .chatband-qr .chatband-in{flex-wrap:nowrap;align-items:center;gap:clamp(14px,2.4vw,28px)}
+  .chatband-qr .chatband-body{flex:1 1 auto;min-width:0}
+  .chatband-qr .chatband-go{flex:0 0 auto}
+  .chatband-qr .chatband-qrcode{flex:0 0 auto;margin:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+  .chatband-qr .chatband-qrcode-link{display:block;padding:9px;background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 12px 26px -22px rgba(23,19,15,.6);line-height:0}
+  .chatband-qr .chatband-qrcode-link:hover{border-color:var(--line-2)}
+  .chatband-qr .chatband-qrcode img{display:block;width:152px;height:152px}
+  .chatband-qr .chatband-qrcode figcaption{font-size:10.3px;line-height:1.5;letter-spacing:-.01em;color:var(--muted);text-align:center}
+  @media (max-width:760px){
+    .chatband-qr .chatband-in{flex-wrap:wrap}
+    .chatband-qr .chatband-qrcode{display:none}
+    .chatband-qr .chatband-go{flex:1 1 100%;width:100%;justify-content:center}
+  }
+
   /* ---------- guide links ---------- */
   .guides{margin:clamp(26px,4vw,40px) 0 0;padding:clamp(22px,3vw,30px) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .guides h2{font:600 clamp(18px,2.4vw,24px)/1.4 var(--serif-ko);letter-spacing:-.03em}
@@ -392,16 +407,21 @@
     </div>
   </section>
 
-  <section class="chatband" aria-labelledby="chatband-title">
+  <section class="chatband chatband-qr" id="kakao-openchat" aria-labelledby="chatband-title">
     <div class="shell">
       <div class="chatband-in">
-        <span class="chatband-ic" aria-hidden="true">💬</span>
         <div class="chatband-body">
-          <p class="chatband-kicker">KakaoTalk · 호텔 특가 알림방</p>
-          <h2 class="chatband-title" id="chatband-title">새 특가가 열리면 카톡으로 먼저 알려드립니다</h2>
-          <p class="chatband-desc">카드사 즉시할인·OTA 할인코드·주말 땡처리만 골라 올리는 1:N 알림방입니다. 이 페이지에 올라오는 특가도 방에 먼저 올립니다.</p>
+          <p class="chatband-kicker">KakaoTalk · 호텔 특가 오픈채팅방</p>
+          <h2 class="chatband-title" id="chatband-title">매일 3회, 호텔·여행 특가와 할인코드를 카톡으로 먼저 받아보세요</h2>
+          <p class="chatband-desc">트립닷컴·클룩·마이리얼트립의 호텔·여행 특가와 카드사 할인코드를 매일 3회 정리해 공유하는 카카오톡 오픈채팅방입니다. 이 페이지에 올라오는 특가도 방에 먼저 올립니다.</p>
         </div>
-        <a class="chatband-go" href="https://open.kakao.com/o/pFoLzt1i" target="_blank" rel="noopener" data-chat="hotel-deals-band">카톡방 입장 <span class="ar" aria-hidden="true">↗</span></a>
+        <a class="chatband-go" href="https://open.kakao.com/o/pFoLzt1i" target="_blank" rel="noopener noreferrer" data-chat="hotel-deals-band">오픈채팅방 참여하기 <span class="ar" aria-hidden="true">↗</span></a>
+        <figure class="chatband-qrcode">
+          <a class="chatband-qrcode-link" href="https://open.kakao.com/o/pFoLzt1i" target="_blank" rel="noopener noreferrer" data-chat="hotel-deals-qr" aria-label="카카오톡 호텔 특가 오픈채팅방 열기 (새 창)">
+            <img src="../assets/kakao-openchat-qr.png" alt="미키 여행노트 호텔 특가 오픈채팅방으로 입장하는 카카오톡 QR 코드" width="840" height="840" decoding="async">
+          </a>
+          <figcaption>휴대폰 카메라로 스캔해 입장</figcaption>
+        </figure>
       </div>
     </div>
   </section>
