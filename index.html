@@ -237,62 +237,99 @@
   }
   @media print{.dealhub{display:none!important}}
 
-  /* ---------- Klook 에디토리얼 이미지 배너 (히어로 아래) ----------
-     2026.12. 제휴 링크는 HTML의 .klb-card href 한 곳(일반 클룩 · AID 148162).
+  /* ---------- 제휴 3사 빠른 예약 (히어로 아래 · 클룩 배너 + 트립닷컴·마이리얼트립) ----------
+     2026.12. 제휴 링크는 HTML의 .klb-card href(클룩 · AID 148162)와 .qb-row href 두 곳
+     (트립닷컴 Allianceid 11055675 · SID 337270900 / 마이리얼트립 mylink_id=8482575)입니다.
      이미지: assets/klook-banner-bg.webp (1600×634, 약 75KB) */
   .klb{margin-top:clamp(20px,2.6vw,34px)}
+  .klb-grid{
+    display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);
+    gap:16px;align-items:stretch
+  }
   .klb-card{
-    position:relative;display:block;overflow:hidden;isolation:isolate;
-    min-height:clamp(230px,25vw,322px);
+    position:relative;display:flex;overflow:hidden;isolation:isolate;
+    min-height:180px;
     border:1px solid var(--line-2);border-radius:3px;background:var(--deep);color:var(--cream);
-    box-shadow:0 34px 64px -50px rgba(23,19,15,.8);
+    box-shadow:0 24px 44px -42px rgba(23,19,15,.72);
     transition:transform .45s var(--ease),box-shadow .45s var(--ease)
   }
-  .klb-card:hover{transform:translateY(-2px);box-shadow:0 42px 72px -48px rgba(23,19,15,.85)}
+  .klb-card:hover{transform:translateY(-2px);box-shadow:0 30px 52px -40px rgba(23,19,15,.8)}
   .klb-media{position:absolute;inset:0;z-index:-2}
-  .klb-media img{width:100%;height:100%;object-fit:cover;object-position:66% 42%;transform:scale(1.01);transition:transform 1.4s var(--ease)}
+  .klb-media img{width:100%;height:100%;object-fit:cover;object-position:70% 44%;transform:scale(1.01);transition:transform 1.4s var(--ease)}
   .klb-card:hover .klb-media img{transform:scale(1.045)}
   .klb-scrim{
     position:absolute;inset:0;z-index:-1;
     background:
-      linear-gradient(90deg,rgba(13,10,8,.95) 0%,rgba(13,10,8,.88) 28%,rgba(13,10,8,.6) 50%,rgba(13,10,8,.14) 72%,rgba(13,10,8,0) 100%),
-      linear-gradient(0deg,rgba(13,10,8,.6) 0%,rgba(13,10,8,0) 42%)
+      linear-gradient(90deg,rgba(13,10,8,.95) 0%,rgba(13,10,8,.88) 32%,rgba(13,10,8,.62) 56%,rgba(13,10,8,.16) 80%,rgba(13,10,8,0) 100%),
+      linear-gradient(0deg,rgba(13,10,8,.55) 0%,rgba(13,10,8,0) 42%)
   }
   .klb-inner{
     display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
-    max-width:min(610px,66%);padding:clamp(24px,3.3vw,42px) clamp(22px,4vw,50px)
+    flex:1 1 auto;min-width:0;max-width:min(560px,72%);
+    padding:18px clamp(20px,2.6vw,32px)
   }
   .klb-eyebrow{
-    display:inline-flex;align-items:center;gap:10px;margin:0;
-    font-size:10.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#e7c79d
+    display:inline-flex;align-items:center;gap:9px;margin:0;
+    font-size:9.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#e7c79d
   }
-  .klb-eyebrow::before{content:"";width:26px;height:1px;background:currentColor;opacity:.7}
+  .klb-eyebrow::before{content:"";width:22px;height:1px;background:currentColor;opacity:.7}
   .klb-title{
-    margin:12px 0 0;font-family:var(--serif-ko);font-size:clamp(21px,2.5vw,32px);
-    font-weight:400;line-height:1.4;letter-spacing:-.03em;color:#fbf6ec
+    margin:8px 0 0;font-family:var(--serif-ko);font-size:clamp(19px,1.95vw,25px);
+    font-weight:400;line-height:1.34;letter-spacing:-.03em;color:#fbf6ec
   }
-  .klb-sub{margin:9px 0 0;font-size:clamp(12px,1.05vw,13.5px);line-height:1.8;color:rgba(247,239,226,.85);max-width:33em}
   .klb-cta{
-    display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:11px 22px;
+    display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:8px 18px;
     border-radius:999px;background:var(--cream);color:var(--ink);
-    font-size:12.8px;font-weight:700;letter-spacing:.01em;
+    font-size:12px;font-weight:700;letter-spacing:.01em;
     transition:background .3s var(--ease),color .3s var(--ease)
   }
-  .klb-cta .ar{font-family:var(--serif);font-size:15px;line-height:1;transition:transform .3s var(--ease)}
+  .klb-cta .ar{font-family:var(--serif);font-size:14px;line-height:1;transition:transform .3s var(--ease)}
   .klb-card:hover .klb-cta{background:var(--accent);color:#fff}
   .klb-card:hover .klb-cta .ar{transform:translateX(3px)}
-  .klb-note{margin:12px 0 0;font-size:10px;line-height:1.65;letter-spacing:.01em;color:rgba(247,239,226,.56)}
+  .klb-note{margin:9px 0 0;font-size:9.5px;line-height:1.55;letter-spacing:.01em;color:rgba(247,239,226,.6)}
+  .qb{
+    display:flex;flex-direction:column;min-width:0;
+    padding:14px 16px 12px;background:var(--paper-2);
+    border:1px solid var(--line-2);border-radius:3px;
+    box-shadow:0 24px 44px -42px rgba(23,19,15,.42)
+  }
+  .qb-eyebrow{
+    display:flex;align-items:center;gap:10px;margin:0;
+    font-size:9.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)
+  }
+  .qb-eyebrow::after{content:"";flex:1 1 auto;height:1px;background:var(--line)}
+  .qb-list{list-style:none;display:flex;flex-direction:column;flex:1 1 auto;gap:8px;margin:10px 0 0;padding:0}
+  .qb-list li{display:flex;flex:1 1 0;min-height:0}
+  .qb-row{
+    display:flex;align-items:center;gap:10px;flex:1 1 auto;width:100%;
+    padding:8px 13px;background:#fff;border:1px solid var(--line);border-radius:3px;
+    transition:border-color .3s var(--ease),box-shadow .3s var(--ease),transform .3s var(--ease)
+  }
+  .qb-row:hover{border-color:rgba(164,69,43,.5);box-shadow:0 14px 24px -22px rgba(23,19,15,.55);transform:translateY(-1px)}
+  .qb-brand{font-family:var(--serif-ko);font-size:14.5px;font-weight:600;letter-spacing:-.02em;line-height:1.2;color:var(--ink);white-space:nowrap}
+  .qb-sub{margin-left:auto;font-size:10.8px;letter-spacing:.01em;line-height:1.3;color:var(--muted);white-space:nowrap}
+  .qb-ar{font-family:var(--serif);font-size:15px;line-height:1;color:var(--accent);transition:transform .3s var(--ease)}
+  .qb-row:hover .qb-ar{transform:translateX(3px)}
+  .qb-more{
+    align-self:flex-start;margin-top:9px;font-size:10.6px;font-weight:600;line-height:1.4;
+    letter-spacing:.01em;color:var(--accent);border-bottom:1px solid rgba(164,69,43,.28);padding-bottom:1px
+  }
+  .qb-more:hover{border-color:var(--accent)}
   @media (max-width:760px){
-    .klb-card{min-height:342px}
+    .klb-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+    .klb-card{min-height:190px}
     .klb-media img{object-position:72% 36%}
     .klb-scrim{
-      background:linear-gradient(180deg,rgba(13,10,8,.04) 0%,rgba(13,10,8,.28) 30%,rgba(13,10,8,.78) 58%,rgba(13,10,8,.95) 100%)
+      background:linear-gradient(180deg,rgba(13,10,8,.05) 0%,rgba(13,10,8,.3) 32%,rgba(13,10,8,.8) 62%,rgba(13,10,8,.95) 100%)
     }
-    .klb-inner{max-width:100%;justify-content:flex-end;padding:24px 20px 20px}
-    .klb-title{font-size:clamp(19px,5.3vw,23px);line-height:1.42}
-    .klb-sub{font-size:12px}
-    .klb-cta{margin-top:14px;padding:10px 20px;font-size:12.3px}
-    .klb-note{margin-top:10px}
+    .klb-inner{max-width:100%;justify-content:flex-end;padding:18px 18px 16px}
+    .klb-title{font-size:clamp(19px,5.2vw,22px);line-height:1.36}
+    .klb-cta{margin-top:11px;padding:8px 17px;font-size:11.8px}
+    .klb-note{margin-top:8px}
+    .qb{padding:13px 14px 12px}
+    .qb-list{margin-top:9px}
+    .qb-list li{flex:0 0 auto}
+    .qb-row{padding:11px 12px}
   }
   @media print{.klb{display:none!important}}
 
@@ -968,22 +1005,46 @@
   </div>
 </section>
 
-<!-- Klook 제휴 에디토리얼 배너 — 제휴 링크는 아래 .klb-card href 한 곳만 바꾸면 됩니다 (일반 클룩 홈 · AID 148162) -->
-<section class="klb" aria-labelledby="klb-title">
+<!-- 제휴 3사 빠른 예약 — 왼쪽 클룩 배너, 오른쪽 트립닷컴·마이리얼트립 카드
+     제휴 링크는 .klb-card href(클룩 · AID 148162)와 .qb-row href 두 곳만 바꾸면 됩니다.
+     트립닷컴: Allianceid 11055675 · SID 337270900 단축 링크 / 마이리얼트립: mylink_id=8482575 단축 링크 -->
+<section class="klb" aria-label="제휴 여행 예약 바로가기">
   <div class="shell">
-    <a class="klb-card" href="https://www.klook.com/?aid=148162" target="_blank" rel="nofollow sponsored noopener noreferrer">
-      <div class="klb-media" aria-hidden="true">
-        <img src="assets/klook-banner-bg.webp" alt="" width="1600" height="634" loading="lazy" decoding="async">
-      </div>
-      <div class="klb-scrim" aria-hidden="true"></div>
-      <div class="klb-inner">
-        <p class="klb-eyebrow">Klook · Partner</p>
-        <h2 class="klb-title" id="klb-title">다음 여행 준비, 숙소부터 티켓·교통패스까지 한 번에</h2>
-        <p class="klb-sub">미키 트래블 노트 전용 링크로 예약 시 추가 비용 없이 제휴 혜택을 받을 수 있어요.</p>
-        <span class="klb-cta">혜택 확인하기 <span class="ar" aria-hidden="true">→</span></span>
-        <p class="klb-note">* 이 링크는 제휴 링크로, 예약 시 소정의 수수료를 제공받을 수 있습니다.</p>
-      </div>
-    </a>
+    <div class="klb-grid">
+      <a class="klb-card" href="https://www.klook.com/?aid=148162" target="_blank" rel="nofollow sponsored noopener noreferrer">
+        <div class="klb-media" aria-hidden="true">
+          <img src="assets/klook-banner-bg.webp" alt="" width="1600" height="634" loading="lazy" decoding="async">
+        </div>
+        <div class="klb-scrim" aria-hidden="true"></div>
+        <div class="klb-inner">
+          <p class="klb-eyebrow">Klook · Partner</p>
+          <h2 class="klb-title" id="klb-title">숙소·티켓·교통패스 한 번에</h2>
+          <span class="klb-cta">클룩 혜택 보기 <span class="ar" aria-hidden="true">→</span></span>
+          <p class="klb-note">* 제휴 링크로 예약 시 소정의 수수료를 받을 수 있습니다.</p>
+        </div>
+      </a>
+
+      <aside class="qb" aria-label="트립닷컴·마이리얼트립 빠른 예약">
+        <p class="qb-eyebrow">Quick Booking · Partner</p>
+        <ul class="qb-list">
+          <li>
+            <a class="qb-row" href="https://www.trip.com/t/5RAP2z63NX2" target="_blank" rel="nofollow sponsored noopener noreferrer">
+              <span class="qb-brand">트립닷컴</span>
+              <span class="qb-sub">호텔·항공·기차</span>
+              <span class="qb-ar" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a class="qb-row" href="https://myrealt.rip/18Jnb7a" target="_blank" rel="nofollow sponsored noopener noreferrer">
+              <span class="qb-brand">마이리얼트립</span>
+              <span class="qb-sub">투어·티켓·특가</span>
+              <span class="qb-ar" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
+        <a class="qb-more" href="./deals/">이달의 할인·쿠폰 전체 보기 →</a>
+      </aside>
+    </div>
   </div>
 </section>
 
