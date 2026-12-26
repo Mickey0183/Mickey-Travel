@@ -46,6 +46,14 @@
   "Don't show again today",
   "今天不再显示"
  ],
+ "드디어 사이트 오픈!": [
+  "We are officially live!",
+  "正式上线开放！"
+ ],
+ "직접 다녀온 자유여행 가이드 15편과 여행 특가·할인코드를 한곳에 담았어요.": [
+  "15 firsthand independent travel guides, hotel picks and booking perks in one place.",
+  "汇集 15 篇亲历自由行攻略、酒店精选与预订优惠。"
+ ],
  "미키 여행노트": [
   "Mickey Travel Notes",
   "米奇旅行笔记"
@@ -1367,6 +1375,26 @@
   "공유하기",
   "travel archive",
   "旅行档案"
+ ],
+ "share.copied": [
+  "링크를 복사했어요!",
+  "Link copied!",
+  "链接已复制！"
+ ],
+ "share.copyFail": [
+  "복사가 되지 않았습니다. 주소를 직접 선택해 주세요.",
+  "Couldn't copy — please select the address manually.",
+  "复制失败，请手动选择地址。"
+ ],
+ "share.copiedBtn": [
+  "복사됨",
+  "Copied",
+  "已复制"
+ ],
+ "share.aria": [
+  "미키 여행노트 공유하기",
+  "Share Mickey Travel Notes",
+  "分享米奇旅行笔记"
  ]
 };
   var META = {
