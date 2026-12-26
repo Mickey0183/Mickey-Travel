@@ -11,15 +11,19 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>미키 여행노트 · Mickey Travel Notes</title>
-<meta name="description" content="직접 다녀오고 확인한 여행만 정리하는 여행 아카이브. 해외는 나이아가라폭포 1박 2일과 히로시마·도쿄·삿포로 3박 4일, 도쿄·상하이 디즈니랜드 하루, 국내는 서울 레스케이프 명동·앰배서더 풀만 호캉스와 인천 인스파이어·파라다이스시티 가이드.">
+<title>미키 여행노트 | 자유여행 일정·교통·호텔·예약 가이드</title>
+<meta name="description" content="여행사 없이 자유여행을 준비해 보세요. 미키가 직접 다녀온 여행지의 날짜별 일정, 교통편, 숙소 후기와 예약 혜택을 한곳에서 확인할 수 있습니다.">
 <meta name="theme-color" content="#FAF8F4">
-<meta property="og:title" content="미키 여행노트 · Mickey Travel Notes">
-<meta property="og:description" content="해외여행 여섯 편과 국내 호캉스 네 편 — 나이아가라폭포 1박 2일, 도쿄·상하이 디즈니랜드, 서울 명동과 인천 영종도. 동선·이동·이용 조건까지 확인한 여행 가이드 아카이브.">
+<meta property="og:title" content="미키 여행노트 | 자유여행 일정·교통·호텔·예약 가이드">
+<meta property="og:description" content="여행사 없이 자유여행을 준비해 보세요. 미키가 직접 다녀온 여행지의 날짜별 일정, 교통편, 숙소 후기와 예약 혜택을 한곳에서 확인할 수 있습니다.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://mickeytravelnote.kr/">
 <meta property="og:url" content="https://mickeytravelnote.kr/">
 <meta property="og:image" content="https://mickeytravelnote.kr/assets/hero-christmas-tree.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="미키 여행노트 | 자유여행 일정·교통·호텔·예약 가이드">
+<meta name="twitter:description" content="여행사 없이 자유여행을 준비해 보세요. 미키가 직접 다녀온 여행지의 날짜별 일정, 교통편, 숙소 후기와 예약 혜택을 한곳에서 확인할 수 있습니다.">
+<meta name="twitter:image" content="https://mickeytravelnote.kr/assets/hero-christmas-tree.jpg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -338,8 +342,6 @@
     padding:15px 4px;border-bottom:1px solid var(--line);font-size:16px;font-weight:650;color:var(--ink);}
   .ww-mobile a span.ar{color:var(--gold-deep);font-size:13px}
   .ww-mobile a.is-active{color:var(--gold-deep)}
-  .ww-mobile .ww-mobile-cta{margin-top:16px;justify-content:center;border:1px solid rgba(184,147,82,.6);border-radius:8px;
-    background:var(--navy);color:#F1E4C8;min-height:50px;padding:0 22px;font-size:14px;font-weight:650;letter-spacing:.02em;}
 
   /* ============================================================
      HERO — 2-column bento (WanderWay)
@@ -862,6 +864,7 @@
   }
   @media (max-width:960px){
     .ww-nav{display:none}
+    .ww-head .ww-head-cta .ww-btn{display:none}
     .ww-burger{display:grid}
     .ww-head-in{height:68px}
     .ww-hero-grid{grid-template-columns:minmax(0,1fr);gap:clamp(26px,4vw,36px)}
@@ -949,6 +952,23 @@
     [data-reveal]{opacity:1!important;transform:none!important}
     body{background:#fff}
   }
+
+  /* ============================================================
+     1차 개편 — 자유여행 탐색 흐름
+     ============================================================ */
+  #regions{scroll-margin-top:16px}
+  .ww-lede-line{display:block}
+  .ww-stat-label + .ww-stat-num{margin-top:4px}
+  .ww-note-body{margin-top:14px}
+  .ww-note-body .ww-note-text:first-child{margin-top:0}
+  .ww-note-sign{margin-top:14px;font-family:var(--serif-ko);font-size:14.5px;font-weight:500;letter-spacing:.02em;color:var(--gold-deep)}
+  .mt-launch .mt-launch-title{font-size:clamp(26px,3.1vw,38px);line-height:1.24;letter-spacing:-.045em;word-break:keep-all}
+  .mt-launch .mt-launch-desc{line-height:1.85}
+  .mt-launch .mt-launch-sign{display:inline-block;margin-top:10px;font-family:var(--ln-serif-ko);color:var(--gold-deep);letter-spacing:.02em}
+  @media (max-width:640px){
+    .ww-lede-line{display:inline}
+    .mt-launch .mt-launch-title{font-size:clamp(23px,7.4vw,30px)}
+  }
 </style>
 </head>
 <body>
@@ -977,9 +997,8 @@
       </span>
       <span class="mt-launch-kicker">Grand Opening</span>
       <p class="mt-launch-domain">mickeytravelnote.kr</p>
-      <h2 class="mt-launch-title" id="mt-launch-title">정식 오픈</h2>
-      <p class="mt-launch-tagline">직접 걸은 도시, <span class="accent">오래 남는 문장</span></p>
-      <p class="mt-launch-desc" id="mt-launch-desc">겨울의 첫 호를 엽니다. 나이아가라폭포의 물안개부터 히로시마의 겨울 아침까지, 직접 걸어 확인한 도시의 이야기를 한 권의 매거진으로 정리했습니다. 산뜻한 윈터 라운지 비트와 함께 둘러보세요.</p>
+      <h2 class="mt-launch-title" id="mt-launch-title">미키 여행노트를 엽니다</h2>
+      <p class="mt-launch-desc" id="mt-launch-desc">여행은 계획하는 순간부터 시작된다고 믿습니다.<br>첫 자유여행을 준비하는 분들을 위해 직접 다녀온 일정과 길 찾는 방법을 나눕니다.<br><span class="mt-launch-sign">— 미키</span></p>
       <div class="mt-launch-actions">
         <button class="mt-launch-btn primary" type="button" data-mt-launch-music><span class="ic" aria-hidden="true">♪</span>음악과 함께 둘러보기</button>
         <button class="mt-launch-btn ghost" type="button" data-mt-launch-quiet>조용히 둘러보기</button>
@@ -1000,13 +1019,13 @@
     </a>
     <nav class="ww-nav" aria-label="주요 메뉴">
       <a class="ww-nav-a is-active" href="#top" aria-current="page">홈</a>
-      <a class="ww-nav-a" href="#regions">지역별 가이드</a>
-      <a class="ww-nav-a" href="#staycation">국내 호캉스</a>
-      <a class="ww-nav-a" href="#deals">특가·할인</a>
+      <a class="ww-nav-a" href="#regions">자유여행 가이드</a>
+      <a class="ww-nav-a" href="#staycation">호텔 &amp; 호캉스</a>
+      <a class="ww-nav-a" href="#deals">여행 특가</a>
       <a class="ww-nav-a" href="#guestbook">방명록</a>
     </nav>
     <div class="ww-head-cta">
-      <a class="ww-btn ww-btn--sm ww-btn--outline" href="./deals/">특가 · 예약하기</a>
+      <a class="ww-btn ww-btn--sm ww-btn--outline" href="#deals">예약 혜택 보기</a>
       <button class="ww-burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="ww-mobile-menu">
         <svg class="ic-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         <svg class="ic-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
@@ -1015,11 +1034,10 @@
   </div>
   <div class="ww-mobile" id="ww-mobile-menu" hidden>
     <a class="is-active" href="#top">홈 <span class="ar" aria-hidden="true">→</span></a>
-    <a href="#regions">지역별 가이드 <span class="ar" aria-hidden="true">→</span></a>
-    <a href="#staycation">국내 호캉스 <span class="ar" aria-hidden="true">→</span></a>
-    <a href="#deals">특가·할인 <span class="ar" aria-hidden="true">→</span></a>
+    <a href="#regions">자유여행 가이드 <span class="ar" aria-hidden="true">→</span></a>
+    <a href="#staycation">호텔 &amp; 호캉스 <span class="ar" aria-hidden="true">→</span></a>
+    <a href="#deals">여행 특가 <span class="ar" aria-hidden="true">→</span></a>
     <a href="#guestbook">방명록 <span class="ar" aria-hidden="true">→</span></a>
-    <a class="ww-mobile-cta" href="./deals/">특가 · 예약하기 <span class="ar" aria-hidden="true">→</span></a>
   </div>
 </header>
 
@@ -1027,12 +1045,12 @@
 <section class="ww-hero" id="top" aria-label="히어로">
   <div class="ww-shell ww-hero-grid">
     <div class="ww-hero-left">
-      <p class="ww-eyebrow">Verified Travel Guides · Directly Visited</p>
-      <h1 class="ww-h1">직접 다녀온 여행,<em>그대로 따라가는 가이드.</em></h1>
-      <p class="ww-lede">실제 다녀온 동선·교통·호텔 후기를 지역별로 정리하고, 검증된 예약·할인 링크를 한곳에 모았습니다.</p>
+      <p class="ww-eyebrow">INDEPENDENT TRAVEL, MADE SIMPLE.</p>
+      <h1 class="ww-h1">여행은 자유롭게,<em>준비는 더 쉽게.</em></h1>
+      <p class="ww-lede"><span class="ww-lede-line">여행사 없이도 나만의 여행을 계획할 수 있도록,</span> <span class="ww-lede-line">직접 다녀온 여행지의 하루별 일정과 이동 방법, 숙소 선택 팁을 담았습니다.</span></p>
       <div class="ww-hero-actions">
-        <a class="ww-btn" href="./deals/">특가 · 예약하기 <span aria-hidden="true">→</span></a>
-        <a class="ww-textlink" href="#regions">지역별 가이드 <span aria-hidden="true">→</span></a>
+        <a class="ww-btn" href="#regions">자유여행 가이드 보기 <span aria-hidden="true">→</span></a>
+        <a class="ww-textlink" href="#deals">여행 특가·혜택 <span aria-hidden="true">→</span></a>
       </div>
       <a class="ww-hero-photo" href="./niagara-falls/" aria-label="나이아가라폭포 1박 2일 가이드 열기">
         <img src="niagara-falls/images/hero-wide.webp" alt="캐나다 쪽에서 바라본 나이아가라 폭포와 스카이론 타워" width="1800" height="1012" fetchpriority="high" decoding="async">
@@ -1057,12 +1075,11 @@
           <span class="ww-vphoto-cap"><small>Sapporo · 3N4D</small>삿포로 · 오타루 3박 4일</span>
         </a>
         <div class="ww-stat">
-          <span class="ww-stat-eyebrow">Directly Visited</span>
-          <span class="ww-stat-num">15<small>개의 가이드</small></span>
-          <span class="ww-stat-label">직접 다녀온 가이드</span>
-          <span class="ww-stat-sub">일본 · 국내 · 미주·중국</span>
-          <span class="ww-stat-sub">일본 8 · 국내 호캉스 5 · 미주·중국 2</span>
-          <a class="ww-stat-link" href="#regions"><i>가이드 보기</i> <span aria-hidden="true">→</span></a>
+          <span class="ww-stat-eyebrow">TRAVEL ARCHIVE</span>
+          <span class="ww-stat-label">자유여행 가이드 총</span>
+          <span class="ww-stat-num"><span data-guide-total>15</span><small>편</small></span>
+          <span class="ww-stat-sub" data-guide-breakdown>일본 8 · 국내 호캉스 5 · 미주·중국 2</span>
+          <a class="ww-stat-link" href="#regions" data-guide-all><i>전체 가이드 보기</i> <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </div>
@@ -1078,10 +1095,10 @@
   <div class="ww-shell">
     <header class="ww-sec-head" data-reveal>
       <div class="ww-sec-head-main">
-        <p class="ww-eyebrow">Destinations · Region by Region</p>
-        <h2 class="ww-h2" id="regions-title">지역별로 고른 <em>여행 가이드</em></h2>
+        <p class="ww-eyebrow">EXPLORE DESTINATIONS</p>
+        <h2 class="ww-h2" id="regions-title">다음 여행은 어디로 <em>떠나시나요?</em></h2>
       </div>
-      <p class="ww-sec-desc">일본 8편, 국내 호캉스 5편, 미주·중국 2편. 직접 다녀오고 확인한 15편의 가이드를 지역 필터로 골라 보세요. 동선·이동·머문 자리까지 그대로 따라갈 수 있게 정리했습니다.</p>
+      <p class="ww-sec-desc">여행지를 고르고, 미키가 직접 다녀온 일정에서 내 여행에 담고 싶은 코스를 골라보세요.</p>
     </header>
 
     <div class="ww-tabs" role="group" aria-label="지역 필터">
@@ -1104,7 +1121,7 @@
         <div class="rc-body">
           <p class="rc-kicker">Hiroshima · 3N4D · 2026.12</p>
           <h3 class="rc-title">히로시마 · 미야지마 3박 4일</h3>
-          <p class="rc-dek">만조 11:10에 맞춘 이쓰쿠시마, 원폭 돔·평화기념관, 미야하마 천연온천. 전차·페리·리무진 타는 법을 시간표로.</p>
+          <p class="rc-dek">전차와 페리를 어디서 갈아탈까요? 평화기념공원에서 미야지마까지, 날짜별 동선과 교통편을 정리했습니다.</p>
           <div class="rc-foot">
             <a class="rc-cta" href="./hiroshima-2026/">가이드 보기 <span aria-hidden="true">→</span></a>
             <span class="rc-links"><a href="./hiroshima-2026/hiroshima-3n4d-guide.pdf" download>PDF 가이드</a><a href="https://kr.trip.com/flights/" data-trip="tripcom-flights-icn-hij">항공권 예약 <span aria-hidden="true">↗</span></a></span>
@@ -1122,7 +1139,7 @@
         <div class="rc-body">
           <p class="rc-kicker">Hiroshima Nights · 12+5 Spots</p>
           <h3 class="rc-title">히로시마 남자 둘 · 밤의 12선</h3>
-          <p class="rc-dek">브루펍·일본주·야키토리·굴·위스키. 호텔 도보 7~19분 사흘 밤의 열두 곳과 호텔 문 앞 다섯 곳.</p>
+          <p class="rc-dek">브루펍에서 일본주, 야키토리에서 굴, 위스키 바까지. 호텔에서 걸어갈 수 있는 사흘 밤의 열두 곳과 문 앞 다섯 곳을 정리했습니다.</p>
           <div class="rc-foot">
             <a class="rc-cta" href="./hiroshima-friendship-2026/">가이드 보기 <span aria-hidden="true">→</span></a>
             <span class="rc-links"><a href="./hiroshima-friendship-2026/#nearby">호텔 옆 5곳 지도</a><a href="https://kr.trip.com/flights/" data-trip="tripcom-flights-icn-hij">항공권 예약 <span aria-hidden="true">↗</span></a></span>
@@ -1140,7 +1157,7 @@
         <div class="rc-body">
           <p class="rc-kicker">Tokyo · 3N4D · 2026.10</p>
           <h3 class="rc-title">도쿄 3박 4일</h3>
-          <p class="rc-dek">센소지에서 스카이트리, 쓰키지 초밥과 몬자거리까지. 5인 가족이 실제로 걸은 동선과 요금.</p>
+          <p class="rc-dek">아사쿠사에서 시부야까지, 낮과 밤을 나눠 걸은 도쿄 3박 4일. 실제로 지출한 교통 요금과 이동 순서를 그대로 담았습니다.</p>
           <div class="rc-foot">
             <a class="rc-cta" href="./tokyo-2026/">가이드 보기 <span aria-hidden="true">→</span></a>
             <span class="rc-links"><a href="./tokyo-2026/#book">예약 링크</a><a href="https://kr.trip.com/flights/" data-trip="tripcom-flights-icn-nrt">항공권 예약 <span aria-hidden="true">↗</span></a></span>
@@ -1158,7 +1175,7 @@
         <div class="rc-body">
           <p class="rc-kicker">Running · Sunrise 06:00</p>
           <h3 class="rc-title">히로시마 새벽 러닝 · 세 가지 거리</h3>
-          <p class="rc-dek">일출 한 시간 전에 나서는 아침. 3.0km 성곽 해자 루프, 4.7km 성과 원폭 돔, 7.7km 풀 리버사이드.</p>
+          <p class="rc-dek">일출 한 시간 전에 나서는 히로시마의 아침. 3.0km 성곽 해자 루프부터 7.7km 강변 코스까지 세 가지 거리를 안내합니다.</p>
           <div class="rc-foot">
             <a class="rc-cta" href="./hiroshima-running-2026/">가이드 보기 <span aria-hidden="true">→</span></a>
             <span class="rc-links"><a href="./hiroshima-running-2026/#hours">새벽 개방표</a><a href="https://kr.trip.com/hotels/" data-trip="tripcom-hiroshima-hotel">히로시마 숙소 <span aria-hidden="true">↗</span></a></span>
@@ -1176,7 +1193,7 @@
         <div class="rc-body">
           <p class="rc-kicker">Onsen · 2026.12.11</p>
           <h3 class="rc-title">미야하마 온천 べにまんさくの湯</h3>
-          <p class="rc-dek">평일 900엔, 10:00~22:00. 세토내해 너머 미야지마가 보이는 라돈 약알칼리성 노천탕.</p>
+          <p class="rc-dek">평일 900엔, 10:00~22:00. 세토내해 너머 미야지마를 바라보는 노천탕의 요금과 가는 길을 정리했습니다.</p>
           <div class="rc-foot">
             <a class="rc-cta" href="./hiroshima-miyahama-onsen-2026/">가이드 보기 <span aria-hidden="true">→</span></a>
             <span class="rc-links"><a href="./hiroshima-miyahama-onsen-2026/#price">요금표</a><a href="https://kr.trip.com/t/midL4083NX2" data-trip="tripcom-hiroshima-hotel">히로시마 숙소 <span aria-hidden="true">↗</span></a></span>
@@ -1194,7 +1211,7 @@
         <div class="rc-body">
           <p class="rc-kicker">Peace Memorial · 2026.12.12</p>
           <h3 class="rc-title">히로시마 평화기념자료관 · 원폭돔</h3>
-          <p class="rc-dek">8시 15분에서 멈춘 시계와 유품, 사다코의 종이학, 한국인 위령비. 성인 200엔, 도보 5단계 동선.</p>
+          <p class="rc-dek">8시 15분에서 멈춘 시계와 유품, 사다코의 종이학, 한국인 위령비. 성인 200엔으로 도는 도보 5단계 동선을 안내합니다.</p>
           <div class="rc-foot">
             <a class="rc-cta" href="./hiroshima-peace-memorial-2026/">가이드 보기 <span aria-hidden="true">→</span></a>
             <span class="rc-links"><a href="./hiroshima-peace-memorial-2026/#booking">예약·입장</a><a href="https://affiliate.klook.com/redirect?aid=148162&amp;aff_adid=1693010&amp;k_site=https%3A%2F%2Fwww.klook.com%2Fen-US%2Factivity%2F106669-hiroshima-peace-memorial-museum-permanent-exhibitions-admission%2F" target="_blank" rel="sponsored noopener noreferrer">클룩 입장권 <span aria-hidden="true">↗</span></a></span>
@@ -1212,7 +1229,7 @@
         <div class="rc-body">
           <p class="rc-kicker">Sapporo · 3N4D · 2025.12</p>
           <h3 class="rc-title">삿포로 · 오타루 3박 4일</h3>
-          <p class="rc-dek">눈 내리는 호헤이쿄 노천탕, 오타루 운하, 시로이 코이비토 파크. 눈길 동선과 12월 방한 준비.</p>
+          <p class="rc-dek">눈 내리는 호헤이쿄 노천탕과 오타루 운하, 시로이 코이비토 파크. 눈길을 걸은 동선과 12월 방한 준비를 담았습니다.</p>
           <div class="rc-foot">
             <a class="rc-cta" href="./sapporo-2026/">가이드 보기 <span aria-hidden="true">→</span></a>
             <span class="rc-links"><a href="./sapporo-2026/#book">예약 링크</a><a href="https://kr.trip.com/flights/" data-trip="tripcom-flights-icn-cts">항공권 예약 <span aria-hidden="true">↗</span></a></span>
@@ -1230,7 +1247,7 @@
         <div class="rc-body">
           <p class="rc-kicker">Niagara Falls · 1N2D · 2026.08</p>
           <h3 class="rc-title">나이아가라폭포 1박 2일</h3>
-          <p class="rc-dek">뉴저지 새벽 5시 출발, 스카이론 3코스 런치와 시티 크루즈, 폭포뷰 호텔에서의 하룻밤.</p>
+          <p class="rc-dek">뉴저지 새벽 5시에 출발해 폭포 옆에서 하룻밤. 스카이론 런치와 시티 크루즈, 폭포뷰 호텔까지 실제 동선과 비용을 정리했습니다.</p>
           <div class="rc-foot">
             <a class="rc-cta" href="./niagara-falls/">가이드 보기 <span aria-hidden="true">→</span></a>
             <span class="rc-links"><a href="./niagara-falls/#s10">비용 보기</a><a href="https://www.myrealtrip.com/" data-mrt="niagara-1n2d">투어 예약 <span aria-hidden="true">↗</span></a><a href="https://blog.naver.com/pkh830/224501953844" target="_blank" rel="noopener">블로그 후기 <span aria-hidden="true">↗</span></a></span>
@@ -1248,7 +1265,7 @@
         <div class="rc-body">
           <p class="rc-kicker">Tokyo Disney · 1 Day · 2025.01</p>
           <h3 class="rc-title">도쿄 디즈니랜드 하루</h3>
-          <p class="rc-dek">입장 직후 앱에서 DPA부터. 60분 룰과 20:30 불꽃·21:40 셔틀까지 시간 순서대로.</p>
+          <p class="rc-dek">입장 직후 앱에서 DPA부터 챙깁니다. 60분 룰과 20:30 불꽃, 21:40 셔틀까지 실제 하루를 시간 순서대로 담았습니다.</p>
           <div class="rc-foot">
             <a class="rc-cta" href="./tokyo-disney/">가이드 보기 <span aria-hidden="true">→</span></a>
             <span class="rc-links"><a href="./tokyo-disney/#s02">동선 보기</a><a href="https://kr.trip.com/flights/" data-trip="tripcom-flights-icn-nrt">항공권 예약 <span aria-hidden="true">↗</span></a></span>
@@ -1266,7 +1283,7 @@
         <div class="rc-body">
           <p class="rc-kicker">Shanghai Disney · 1 Day · 2025.10</p>
           <h3 class="rc-title">상하이 디즈니랜드 하루</h3>
-          <p class="rc-dek">도쿄와 반대로 DPA를 미리 삽니다. 면적 1.8배인 파크에서 입구 왼쪽으로 도는 동선.</p>
+          <p class="rc-dek">도쿄와 반대로 DPA를 미리 삽니다. 면적 1.8배인 파크를 입구 왼쪽부터 도는 하루 동선을 안내합니다.</p>
           <div class="rc-foot">
             <a class="rc-cta" href="./shanghai-disney/">가이드 보기 <span aria-hidden="true">→</span></a>
             <span class="rc-links"><a href="./shanghai-disney/#s03">DPA 안내</a><a href="https://kr.trip.com/flights/" data-trip="tripcom-flights-icn-pvg">항공권 예약 <span aria-hidden="true">↗</span></a></span>
@@ -1284,7 +1301,7 @@
         <div class="rc-body">
           <p class="rc-kicker">Seoul · Staycation · 1N2D</p>
           <h3 class="rc-title">레스케이프 서울 명동 &amp; 명동·남대문 1박 2일</h3>
-          <p class="rc-dek">신세계 본점 바로 앞 부티크 호텔의 층별 시설과 주차·발렛, 남대문에서 덕수궁까지 걷는 1박 2일 코스.</p>
+          <p class="rc-dek">신세계 본점 바로 앞 부티크 호텔의 층별 시설과 주차·발렛. 남대문시장에서 덕수궁까지 걸어서 잇는 1박 2일 코스입니다.</p>
           <div class="rc-foot">
             <a class="rc-cta" href="./lescape-hocance/">가이드 보기 <span aria-hidden="true">→</span></a>
             <span class="rc-links"><a href="./lescape-hocance/#s13">지도 링크</a><a href="https://kr.trip.com/hotels/" data-trip="tripcom-lescape-hotel">숙소 예약 <span aria-hidden="true">↗</span></a></span>
@@ -1302,7 +1319,7 @@
         <div class="rc-body">
           <p class="rc-kicker">Seoul · Gourmet · Namdaemun</p>
           <h3 class="rc-title">남대문 갈치조림 골목 &amp; 동화식당</h3>
-          <p class="rc-dek">갈치조림 1인분 14,000원, 조림을 시키면 갈치튀김 서비스. 골목 네 집의 영업시간·일요일 영업 여부 비교.</p>
+          <p class="rc-dek">갈치조림 1인분 14,000원, 조림을 시키면 갈치튀김이 서비스로 나옵니다. 골목 네 집의 영업시간과 일요일 영업 여부를 비교했습니다.</p>
           <div class="rc-foot">
             <a class="rc-cta" href="./namdaemun-gourmet/">가이드 보기 <span aria-hidden="true">→</span></a>
             <span class="rc-links"><a href="./namdaemun-gourmet/#s03">맛집 지도</a><a href="./namdaemun-gourmet/#s07">영업시간표</a></span>
@@ -1320,7 +1337,7 @@
         <div class="rc-body">
           <p class="rc-kicker">Incheon · Inspire Resort</p>
           <h3 class="rc-title">인스파이어 엔터테인먼트 리조트 &amp; 영종도 하루</h3>
-          <p class="rc-dek">150m 오로라와 로툰다 샌들리에, 스플래시 베이 이용 조건과 주차·셔틀·12월 운영시간까지.</p>
+          <p class="rc-dek">150m 오로라와 로툰다 샌들리에, 스플래시 베이 이용 조건까지. 주차·셔틀과 12월 운영시간을 함께 정리했습니다.</p>
           <div class="rc-foot">
             <a class="rc-cta" href="./inspire-resort/">가이드 보기 <span aria-hidden="true">→</span></a>
             <span class="rc-links"><a href="https://everyfesta.com/seasons/christmas/market/inspire-festive-dining-2026" target="_blank" rel="noopener">12월 다이닝 <span aria-hidden="true">↗</span></a><a href="https://kr.trip.com/hotels/" data-trip="tripcom-inspire-hotel">숙소 예약 <span aria-hidden="true">↗</span></a></span>
@@ -1338,7 +1355,7 @@
         <div class="rc-body">
           <p class="rc-kicker">Seoul · Staycation · 1N2D</p>
           <h3 class="rc-title">앰배서더 서울 풀만 &amp; 장충동·동대문 1박 2일</h3>
-          <p class="rc-dek">사계절 온수풀 어반 이스케이프와 더 킹스 조식, 장충동 족발에서 DDP·흥인지문 성곽길까지.</p>
+          <p class="rc-dek">사계절 온수풀 어반 이스케이프와 더 킹스 조식이 있는 장충동 호텔. 족발거리에서 DDP·흥인지문 성곽길까지 걷는 1박 2일 코스입니다.</p>
           <div class="rc-foot">
             <a class="rc-cta" href="./ambassador-pullman/">가이드 보기 <span aria-hidden="true">→</span></a>
             <span class="rc-links"><a href="./ambassador-pullman/#s11">지도 링크</a><a href="https://kr.trip.com/hotels/" data-trip="tripcom-ambassador-pullman-hotel">숙소 예약 <span aria-hidden="true">↗</span></a></span>
@@ -1356,7 +1373,7 @@
         <div class="rc-body">
           <p class="rc-kicker">Incheon · Paradise City</p>
           <h3 class="rc-title">파라다이스시티 &amp; 씨메르 1박 2일</h3>
-          <p class="rc-dek">벽면이 바다가 되는 실내 수영장 씨메르, 황금 날개 말의 로비, 원더박스와 다이닝까지.</p>
+          <p class="rc-dek">벽면이 바다가 되는 실내 수영장 씨메르와 황금 날개 말의 로비. 원더박스와 다이닝, 요금·연령 기준까지 한 번에 정리했습니다.</p>
           <div class="rc-foot">
             <a class="rc-cta" href="./paradise-city/">가이드 보기 <span aria-hidden="true">→</span></a>
             <span class="rc-links"><a href="./paradise-city/#s10">동선 보기</a><a href="https://kr.trip.com/hotels/" data-trip="tripcom-paradise-hotel">숙소 예약 <span aria-hidden="true">↗</span></a></span>
@@ -1739,9 +1756,14 @@
   <span class="anchor-alias" id="note" aria-hidden="true"></span>
   <div class="ww-shell ww-guest">
     <div class="ww-guest-copy" data-reveal>
-      <p class="ww-eyebrow">Editor’s Note · Guestbook</p>
-      <h2 class="ww-h2" id="guestbook-title">가이드에 담지 못한 풍경은 <em>블로그</em>에 이어집니다</h2>
-      <p class="ww-note-text">시부야 스카이 옥상의 바람, 미야지마의 아침, 오코노미야키집 앞의 줄, 돌아오는 페리 위에서 찍은 사진까지. 여행 중에 남긴 기록은 네이버 블로그에 씁니다.</p>
+      <p class="ww-eyebrow">Editor’s Note</p>
+      <h2 class="ww-h2" id="guestbook-title">여행은 <em>계획하는 순간</em>부터 시작됩니다.</h2>
+      <div class="ww-note-body">
+        <p class="ww-note-text">저는 가족과 여행을 떠나기 전, 지도 위에 가고 싶은 곳을 하나씩 표시합니다. 숙소에서 역까지 얼마나 걸리는지, 아이와 하루에 어디까지 걸을 수 있을지 생각하며 일정을 짭니다.</p>
+        <p class="ww-note-text">도쿄에서는 성인 두 명으로 예약한 방에 아이가 함께 묵을 수 없어 객실을 하나 더 예약한 적도 있습니다. 그런 시행착오까지 기록해 두면 다음에 떠나는 분은 예약 전에 한 번 더 확인할 수 있겠지요.</p>
+        <p class="ww-note-text">제가 다녀온 일정에서 마음에 드는 곳만 골라보세요. 그렇게 여러분만의 여행이 시작되면 좋겠습니다.</p>
+      </div>
+      <p class="ww-note-sign">— 미키</p>
       <a class="ww-btn" href="https://blog.naver.com/pkh830" target="_blank" rel="noopener">blog.naver.com/pkh830 <span aria-hidden="true">↗</span></a>
     </div>
     <aside class="ww-guest-card" data-reveal>
@@ -1985,7 +2007,7 @@
     });
   })();
 
-  /* 지역 필터 탭 */
+  /* 지역 필터 탭 + 가이드 총편수 동적 집계 */
   (function () {
     var tabs = Array.prototype.slice.call(document.querySelectorAll('.ww-tab[data-filter]'));
     var grid = document.getElementById('ww-region-grid');
@@ -1994,7 +2016,28 @@
     var cards = Array.prototype.slice.call(grid.querySelectorAll('.rc[data-region]'));
     var LABEL = {};
     tabs.forEach(function (b) { LABEL[b.getAttribute('data-filter')] = b.textContent.replace(/[0-9]+/g, '').trim(); });
+    /* 실제 DOM 목록에서 전체 편수·지역별 편수 집계 (하드코딩 금지) */
+    var counts = { all: cards.length };
+    cards.forEach(function (c) {
+      var r = c.getAttribute('data-region');
+      counts[r] = (counts[r] || 0) + 1;
+    });
+    tabs.forEach(function (b) {
+      var f = b.getAttribute('data-filter');
+      var n = b.querySelector('.ww-tab-n');
+      if (n && counts[f] != null) n.textContent = counts[f];
+    });
+    Array.prototype.slice.call(document.querySelectorAll('[data-guide-total]')).forEach(function (el) {
+      el.textContent = counts.all;
+    });
+    var breakdown = document.querySelector('[data-guide-breakdown]');
+    if (breakdown) {
+      breakdown.textContent = tabs.filter(function (b) { return b.getAttribute('data-filter') !== 'all'; })
+        .map(function (b) { var f = b.getAttribute('data-filter'); return (LABEL[f] || '') + ' ' + (counts[f] || 0); })
+        .join(' · ');
+    }
     function apply(filter) {
+      if (filter !== 'all' && !(counts[filter] > 0)) filter = 'all';
       var shown = 0;
       cards.forEach(function (c) {
         var on = (filter === 'all') || (c.getAttribute('data-region') === filter);
@@ -2006,10 +2049,17 @@
         b.classList.toggle('is-active', on);
         b.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
-      if (status) status.textContent = (filter === 'all' ? '전체 ' : (LABEL[filter] || '') + ' ') + shown + '편';
+      if (status) {
+        status.textContent = filter === 'all'
+          ? '전체 ' + counts.all + '편'
+          : '전체 ' + counts.all + '편 중 ' + (LABEL[filter] || '') + ' ' + shown + '편';
+      }
     }
     tabs.forEach(function (b) {
       b.addEventListener('click', function () { apply(b.getAttribute('data-filter')); });
+    });
+    Array.prototype.slice.call(document.querySelectorAll('[data-guide-all]')).forEach(function (a) {
+      a.addEventListener('click', function () { apply('all'); });
     });
     apply('all');
   })();
