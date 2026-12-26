@@ -7,11 +7,14 @@
 .mt-music{
   position: fixed;
   right: 16px;
+  right: max(12px, env(safe-area-inset-right, 0px));
   bottom: 24px;
+  bottom: max(16px, env(safe-area-inset-bottom, 0px));
   z-index: 72;
   display: inline-flex;
   align-items: center;
   gap: 1px;
+  min-width: 0;
   max-width: calc(100vw - 24px);
   padding: 5px 12px 5px 5px;
   border-radius: 999px;
@@ -114,6 +117,9 @@
 
 .mt-music-name,
 .mt-music-name-short{
+  /* 좁은 화면에서 곡명만 줄어들고(말줄임) 이전·다음 버튼과 트랙 번호(2/2)는 절대 잘리지 않는다 */
+  flex: 0 1 auto;
+  min-width: 0;
   font-family: "Cormorant Garamond", "Noto Serif KR", Georgia, serif;
   font-style: italic;
   font-size: 15px;
@@ -161,12 +167,15 @@
 .mt-music-resume{
   position: fixed;
   right: 16px;
+  right: max(12px, env(safe-area-inset-right, 0px));
   bottom: 80px;
+  bottom: max(80px, calc(env(safe-area-inset-bottom, 0px) + 64px));
   z-index: 73;
   display: inline-flex;
   align-items: center;
   gap: 7px;
   max-width: calc(100vw - 24px);
+  box-sizing: border-box;
   margin: 0;
   padding: 9px 14px 9px 12px;
   border-radius: 999px;
@@ -202,9 +211,24 @@
   100% { box-shadow: 0 14px 28px -16px rgba(16,27,45,.65), 0 0 0 0 rgba(201,169,110,0); }
 }
 
+/* ---------- 태블릿 · 폴더블 (≤768px) ---------- */
+@media (max-width: 768px){
+  .mt-music{ min-width: 0; }
+  .mt-music-btn{ min-width: 0; }
+  .mt-music-name{ max-width: clamp(96px, 22vw, 168px); min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .mt-music-name-short{ min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .mt-music-skip,
+  .mt-music-div,
+  .mt-music-count{ flex: 0 0 auto; }
+}
+
 /* ---------- 모바일 ---------- */
 @media (max-width: 600px){
-  .mt-music{ right: 12px; bottom: 20px; padding: 4px 10px 4px 4px; gap: 0; }
+  .mt-music{
+    right: 12px; right: max(12px, env(safe-area-inset-right, 0px));
+    bottom: 20px; bottom: max(16px, env(safe-area-inset-bottom, 0px));
+    padding: 4px 10px 4px 4px; gap: 0;
+  }
   .mt-music-skip{ width: 24px; height: 24px; }
   .mt-music-skip svg{ width: 13px; height: 13px; }
   .mt-music-btn{ gap: 6px; height: 28px; padding: 0 5px; }
@@ -213,7 +237,11 @@
   .mt-music-state{ font-size: 9.4px; letter-spacing: .04em; }
   .mt-music-div{ margin: 0 6px 0 2px; }
   .mt-music-count{ font-size: 11.5px; }
-  .mt-music-resume{ right: 12px; bottom: 68px; padding: 8px 12px 8px 10px; font-size: 11px; }
+  .mt-music-resume{
+    right: 12px; right: max(12px, env(safe-area-inset-right, 0px));
+    bottom: 68px; bottom: max(68px, calc(env(safe-area-inset-bottom, 0px) + 52px));
+    padding: 8px 12px 8px 10px; font-size: 11px;
+  }
 }
 
 /* ---------- 모션 줄이기 ---------- */
