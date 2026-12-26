@@ -1,52 +1,199 @@
 /* ============================================================
-   mickeytravelnote.kr · Winter Lounge Beats 플레이어
-   assets/christmas-upbeat-lounge.mp3 (105초 · 1.6MB · 128kbps · 44.1kHz stereo · loop)
-   모던 크리스마스 라운지 · 보컬 없음 · 약 110~116 BPM · -14 LUFS
+   mickeytravelnote.kr · 플레이리스트 음악 플레이어 (모든 페이지 공용)
+   스타일: assets/music-player.css
 
-   - 우측 하단 알약형 컨트롤(.mt-music) 하나만 둡니다. (스타일: assets/magazine-launch.css)
-   - 기본 볼륨 0.32, 재생 시 1.8초 페이드인, 일시정지 시 0.55초 페이드아웃 후 정지.
-   - 브라우저가 자동재생을 막아도 에러 없이 조용히 대기합니다. 모든 재생은 클릭에서 시작됩니다.
-   - window.MTMusic.play() / pause() / toggle() / isPlaying() 제공
-     (정식 오픈 팝업의 '음악과 함께 둘러보기' 버튼이 play() 를 호출합니다.)
+   ▶ 곡 추가하는 법 (2단계)
+     1) assets/ 에 MP3 파일을 넣는다.  예) assets/miyajima-ambient.mp3
+     2) 아래 PLAYLIST 배열에 객체 한 줄만 추가한다.
+        { id: 'miyajima-ambient', title: 'Miyajima Ambient', short: 'Miyajima', mood: 'Ambient', src: '/assets/miyajima-ambient.mp3' },
+     (short 는 모바일에서 보이는 짧은 이름, mood 는 설명용 메타 정보)
+
+   ▶ 페이지 이동 시 이어 듣기
+     - localStorage 'mt-music-state-v1' 에 { trackIndex, currentTime, isPlaying, volume, updatedAt } 저장.
+     - timeupdate(1초 throttle), play, pause, ended, beforeunload/pagehide, visibilitychange(hidden) 시 저장.
+     - 새 페이지 로드 시 트랙·재생 위치 복원. 재생 중이었으면 자동 play() 시도.
+     - 모바일 자동재생 정책으로 막히면 '탭하여 이어 듣기' 배지를 띄우고,
+       화면 아무 곳이나 첫 탭/클릭/키 입력에 바로 이어 재생한다. (1회성 리스너)
+     - 6시간 이상 지난 상태는 자동 이어 듣기 대상에서 제외한다.
+
+   ▶ 공개 API: window.MTMusic.play() / pause() / toggle() / next() / prev() / isPlaying() / getState()
+     (정식 오픈 팝업의 '음악과 함께 둘러보기' 버튼이 play() 를 호출)
    ============================================================ */
 (function () {
   'use strict';
 
-  var SRC = 'assets/christmas-upbeat-lounge.mp3';
-  var TARGET_VOLUME = 0.32;
+  /* ▼▼▼ 플레이리스트 — 곡 추가는 여기에 한 줄만 ▼▼▼ */
+  var PLAYLIST = [
+    { id: 'winter-lounge', title: 'Winter Lounge Beats', short: 'Winter Lounge', mood: 'Christmas Lounge', src: '/assets/christmas-upbeat-lounge.mp3' },
+    { id: 'evening-cafe', title: 'Evening Café Jazz', short: 'Evening Café', mood: 'Evening Bossa Lounge', src: '/assets/evening-cafe-jazz.mp3' }
+  ];
+  /* ▲▲▲ 플레이리스트 ▲▲▲ */
+
+  var STORAGE_KEY = 'mt-music-state-v1';
+  var DEFAULT_VOLUME = 0.32;
+  var MIN_VOLUME = 0.05;
+  var MAX_VOLUME = 0.9;
   var FADE_IN_MS = 1800;
+  var FADE_IN_RESUME_MS = 900;
   var FADE_OUT_MS = 550;
+  var SAVE_THROTTLE_MS = 1000;
+  var STATE_TTL_MS = 6 * 60 * 60 * 1000;
+  var RESUME_EVENTS = ['pointerdown', 'touchstart', 'click', 'keydown'];
+  /* ‹ › 셰브런 — 폰트 상관없이 어느 페이지에서나 같은 모양으로 */
+  var SVG_PREV = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var SVG_NEXT = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   var audio = null;
   var pill = null;
-  var btn = null;
+  var playBtn = null;
+  var prevBtn = null;
+  var nextBtn = null;
+  var nameEl = null;
+  var nameShortEl = null;
   var stateEl = null;
+  var countEl = null;
+  var resumeBadge = null;
   var rafId = null;
   var fade = null;
+  var trackIndex = 0;
+  var wantsPlaying = false;   /* 사용자의 재생 의사 — 자동재생 대기 중에도 true 유지 */
+  var pendingResume = false;  /* 자동재생 차단 → 첫 탭/클릭으로 이어 듣기 대기 */
+  var resumeInFlight = false;
+  var volumeLevel = DEFAULT_VOLUME;
+  var lastKnownTime = 0;
+  var pendingSeek = null;
+  var lastSavedAt = 0;
+  var gestureArmed = false;
+  var playToken = 0;
+  var reducedMotion = false;
 
+  /* ---------- util ---------- */
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+  function normalizeIndex(i) {
+    var n = PLAYLIST.length;
+    if (!n) return 0;
+    i = parseInt(i, 10);
+    if (!isFinite(i)) i = 0;
+    return ((i % n) + n) % n;
+  }
+
+  function track() { return PLAYLIST[trackIndex] || PLAYLIST[0]; }
+
+  function readReducedMotion() {
+    try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+    catch (e) { return false; }
+  }
+
+  function lGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function lSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+
+  /* ---------- 저장 / 복원 ---------- */
+  function saveState() {
+    var t = lastKnownTime;
+    if (audio && audio.readyState > 0 && isFinite(audio.currentTime)) t = audio.currentTime;
+    /* 아직 복원 위치로 시킹되기 전(메타데이터 대기·버퍼링 중)에는 원래 저장 위치를 지킨다 */
+    if (pendingSeek !== null && (!audio || audio.readyState < 1 ||
+        (audio.currentTime < 1 && pendingSeek > 2))) t = pendingSeek;
+    lastKnownTime = Math.max(0, t || 0);
+    lastSavedAt = Date.now();
+    var state = {
+      trackIndex: trackIndex,
+      currentTime: Math.round(lastKnownTime * 1000) / 1000,
+      isPlaying: !!wantsPlaying,
+      volume: volumeLevel,
+      updatedAt: lastSavedAt
+    };
+    lSet(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  function readState() {
+    var raw = lGet(STORAGE_KEY);
+    if (!raw) return null;
+    var s;
+    try { s = JSON.parse(raw); } catch (e) { return null; }
+    if (!s || typeof s !== 'object') return null;
+    if (typeof s.updatedAt !== 'number' || !isFinite(s.updatedAt)) return null;
+    var age = Date.now() - s.updatedAt;
+    if (age > STATE_TTL_MS || age < -60000) return null;
+    return s;
+  }
+
+  /* ---------- audio ---------- */
   function ensureAudio() {
     if (audio) return audio;
     audio = new Audio();
-    audio.preload = 'none';
-    audio.loop = true;
+    audio.preload = 'metadata';
+    audio.loop = false; /* 곡이 끝나면 플레이리스트 다음 곡으로 */
     audio.volume = 0;
     try { audio.setAttribute('playsinline', ''); } catch (e) {}
-    audio.src = SRC;
+    audio.addEventListener('timeupdate', onTimeUpdate);
     audio.addEventListener('play', render);
     audio.addEventListener('playing', render);
-    audio.addEventListener('pause', render);
-    audio.addEventListener('ended', render);
+    audio.addEventListener('pause', onPauseEvent);
+    audio.addEventListener('ended', onEnded);
+    audio.addEventListener('loadedmetadata', applyPendingSeek);
+    audio.addEventListener('loadeddata', applyPendingSeek);
+    audio.addEventListener('canplay', applyPendingSeek);
+    audio.addEventListener('canplaythrough', applyPendingSeek);
+    audio.addEventListener('playing', applyPendingSeek);
+    audio.addEventListener('error', function () { render(); });
     return audio;
   }
 
-  function render() {
-    if (!btn) return;
-    var playing = !!(audio && !audio.paused && !audio.ended);
-    btn.classList.toggle('is-playing', playing);
-    btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
-    if (stateEl) stateEl.textContent = playing ? '일시정지' : '재생';
+  function onTimeUpdate() {
+    if (audio && audio.readyState > 0 && isFinite(audio.currentTime)) lastKnownTime = audio.currentTime;
+    if (Date.now() - lastSavedAt >= SAVE_THROTTLE_MS) saveState();
   }
 
+  function onPauseEvent() {
+    render();
+    saveState();
+  }
+
+  /* 이어 듣기 위치 복원 — 시킹이 실제로 먹힐 때까지(버퍼가 찰 때까지) 몇 번 더 시도한다.
+     GitHub Pages 는 바이트 범위 요청(Range)을 지원해 loadedmetadata 에서 대개 한 번에 끝난다. */
+  function applyPendingSeek() {
+    var a = audio;
+    if (!a) return;
+    if (pendingSeek !== null && a.readyState >= 1) {
+      var t = pendingSeek;
+      var d = a.duration;
+      if (isFinite(d) && d > 0) t = Math.min(t, Math.max(0, d - 0.35));
+      if (t <= 0.05) {
+        pendingSeek = null;
+      } else {
+        var canSeek = true;
+        try {
+          if (a.seekable && a.seekable.length > 0) canSeek = t <= a.seekable.end(a.seekable.length - 1) + 0.5;
+          else canSeek = false;
+        } catch (e) { canSeek = true; }
+        if (canSeek) {
+          try {
+            a.currentTime = t;
+            if (Math.abs(a.currentTime - t) < 0.75) {
+              pendingSeek = null;
+              lastKnownTime = t;
+              saveState();
+            }
+          } catch (e) {}
+        }
+      }
+    }
+    render();
+  }
+
+  function onEnded() {
+    if (PLAYLIST.length > 1) {
+      goTo(trackIndex + 1);
+    } else {
+      var a = ensureAudio();
+      try { a.currentTime = 0; } catch (e) {}
+      play(FADE_IN_RESUME_MS);
+    }
+  }
+
+  /* ---------- 페이드 ---------- */
   function cancelFade() {
     fade = null;
     if (rafId) {
@@ -58,16 +205,15 @@
   function rampTo(target, ms, done) {
     cancelFade();
     var a = ensureAudio();
+    if (ms <= 0 || reducedMotion || typeof window.requestAnimationFrame !== 'function') {
+      try { a.volume = clamp(target, 0, 1); } catch (e) {}
+      if (done) done();
+      return;
+    }
     var from = a.volume;
     var start = null;
     var f = { to: target, done: done };
     fade = f;
-
-    if (ms <= 0) {
-      a.volume = Math.max(0, Math.min(1, target));
-      if (done) { cancelFade(); done(); }
-      return;
-    }
 
     function step(ts) {
       if (fade !== f) return;
@@ -75,7 +221,7 @@
       var p = Math.min(1, (ts - start) / ms);
       /* ease-out quad */
       var eased = 1 - (1 - p) * (1 - p);
-      a.volume = Math.max(0, Math.min(1, from + (target - from) * eased));
+      try { a.volume = clamp(from + (target - from) * eased, 0, 1); } catch (e) {}
       if (p < 1) {
         rafId = window.requestAnimationFrame(step);
       } else {
@@ -87,85 +233,305 @@
     rafId = window.requestAnimationFrame(step);
   }
 
-  function play() {
+  /* ---------- 재생 제어 ---------- */
+  function play(fadeMs) {
     var a = ensureAudio();
+    var token = ++playToken;
+    wantsPlaying = true;
     cancelFade();
-    a.volume = Math.min(a.volume > 0 ? a.volume : 0.02, TARGET_VOLUME);
+    try { a.volume = Math.min(a.volume > 0 ? a.volume : 0.02, volumeLevel); } catch (e) {}
     var p;
     try { p = a.play(); } catch (e) { p = null; }
+    var ms = (typeof fadeMs === 'number') ? fadeMs : FADE_IN_MS;
+
     if (p && typeof p.then === 'function') {
       p.then(function () {
+        if (token !== playToken) return;
+        pendingResume = false;
+        resumeInFlight = false;
+        hideResumeBadge();
         render();
-        rampTo(TARGET_VOLUME, FADE_IN_MS);
-      }).catch(function () {
-        /* 자동재생 차단 등: 조용히 대기, 상태는 '재생' 그대로 */
+        saveState();
+        if (!wantsPlaying) return;
+        rampTo(volumeLevel, ms);
+      }).catch(function (err) {
+        if (token !== playToken) return;
         cancelFade();
         try { a.volume = 0; } catch (e) {}
+        resumeInFlight = false;
+        if (err && err.name === 'NotAllowedError') {
+          /* 모바일/브라우저 자동재생 차단 → 첫 탭으로 이어 듣기 */
+          showResumeBadge();
+        }
         render();
+        saveState();
       });
     } else {
+      pendingResume = false;
+      resumeInFlight = false;
+      hideResumeBadge();
       render();
-      rampTo(TARGET_VOLUME, FADE_IN_MS);
+      saveState();
+      rampTo(volumeLevel, ms);
     }
   }
 
   function pause() {
     var a = ensureAudio();
-    if (a.paused) { render(); return; }
+    playToken++;
+    wantsPlaying = false;
+    pendingResume = false;
+    resumeInFlight = false;
+    hideResumeBadge();
     cancelFade();
+    if (a.paused) { render(); saveState(); return; }
     var finish = function () {
       try { a.pause(); } catch (e) {}
+      try { a.volume = 0; } catch (e) {}
       render();
+      saveState();
     };
-    if (typeof window.requestAnimationFrame !== 'function' ||
-        (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
-      a.volume = 0;
-      finish();
-      return;
-    }
+    if (reducedMotion) { finish(); return; }
     rampTo(0, FADE_OUT_MS, finish);
   }
 
   function toggle() {
     var a = ensureAudio();
-    if (a.paused || a.ended) play();
-    else pause();
+    if (!a.paused && !a.ended) pause();
+    else play();
   }
 
   function isPlaying() {
     return !!(audio && !audio.paused && !audio.ended);
   }
 
-  function build() {
-    if (document.querySelector('[data-mt-music]')) return;
-    pill = document.createElement('div');
-    pill.className = 'mt-music';
-    pill.setAttribute('data-mt-music', '');
+  function goTo(index) {
+    var a = ensureAudio();
+    var idx = normalizeIndex(index);
+    var same = (idx === trackIndex);
+    playToken++;
+    cancelFade();
+    pendingResume = false;
+    resumeInFlight = false;
+    hideResumeBadge();
+    trackIndex = idx;
+    pendingSeek = 0;
+    lastKnownTime = 0;
+    if (same && a.readyState > 0) {
+      try { a.currentTime = 0; } catch (e) {}
+    } else {
+      a.src = track().src;
+      try { a.load(); } catch (e) {}
+    }
+    updateTrackUI();
+    play(FADE_IN_RESUME_MS);
+  }
 
-    btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'mt-music-btn';
-    btn.setAttribute('aria-pressed', 'false');
-    btn.setAttribute('aria-label', 'Winter Lounge Beats — 세련된 크리스마스 라운지 뮤직 재생 및 일시정지');
-    btn.innerHTML =
-      '<span class="mt-music-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' +
-      '<span class="mt-music-name">Winter Lounge Beats</span>' +
-      '<span class="mt-music-name-short">Winter Lounge</span>' +
-      '<span class="mt-music-div" aria-hidden="true"></span>' +
-      '<span class="mt-music-state">재생</span>';
+  function next() { goTo(trackIndex + 1); }
+  function prev() { goTo(trackIndex - 1); }
 
-    stateEl = btn.querySelector('.mt-music-state');
-    btn.addEventListener('click', toggle);
-    pill.appendChild(btn);
-    document.body.appendChild(pill);
+  /* ---------- 자동재생 차단 → 첫 탭으로 이어 듣기 ---------- */
+  function armResumeGesture() {
+    if (gestureArmed) return;
+    gestureArmed = true;
+    for (var i = 0; i < RESUME_EVENTS.length; i++) {
+      try { document.addEventListener(RESUME_EVENTS[i], onFirstGesture, { capture: true, passive: true }); }
+      catch (e) { document.addEventListener(RESUME_EVENTS[i], onFirstGesture, true); }
+    }
+  }
+
+  function disarmResumeGesture() {
+    if (!gestureArmed) return;
+    gestureArmed = false;
+    for (var i = 0; i < RESUME_EVENTS.length; i++) {
+      try { document.removeEventListener(RESUME_EVENTS[i], onFirstGesture, { capture: true }); }
+      catch (e) { document.removeEventListener(RESUME_EVENTS[i], onFirstGesture, true); }
+    }
+  }
+
+  function onFirstGesture(e) {
+    if (!pendingResume) { disarmResumeGesture(); return; }
+    var t = e && e.target;
+    /* 플레이어 버튼·배지 자체는 각자 클릭 핸들러가 재생을 시작한다 */
+    if (t && t.nodeType === 1 && t.closest && (t.closest('[data-mt-music]') || t.closest('.mt-music-resume'))) return;
+    resumeFromGesture();
+  }
+
+  function resumeFromGesture() {
+    if (!pendingResume || resumeInFlight) return;
+    resumeInFlight = true;
+    disarmResumeGesture();
+    play(FADE_IN_RESUME_MS);
+  }
+
+  function showResumeBadge() {
+    pendingResume = true;
+    armResumeGesture();
+    if (!resumeBadge) buildResumeBadge();
+    if (resumeBadge) resumeBadge.hidden = false;
+  }
+
+  function hideResumeBadge() {
+    if (resumeBadge) resumeBadge.hidden = true;
+    disarmResumeGesture();
+  }
+
+  function buildResumeBadge() {
+    if (resumeBadge || !document.body) return;
+    resumeBadge = document.createElement('button');
+    resumeBadge.type = 'button';
+    resumeBadge.className = 'mt-music-resume';
+    resumeBadge.hidden = true;
+    resumeBadge.setAttribute('aria-label', '음악 이어 듣기 — 여기를 누르거나 화면을 탭하면 이어서 재생됩니다');
+    resumeBadge.textContent = '탭하여 이어 듣기';
+    resumeBadge.addEventListener('click', function (e) {
+      e.stopPropagation();
+      resumeFromGesture();
+    });
+    document.body.appendChild(resumeBadge);
+  }
+
+  /* ---------- UI ---------- */
+  function render() {
+    if (!playBtn) return;
+    var playing = isPlaying();
+    var waiting = pendingResume && !playing;
+    playBtn.classList.toggle('is-playing', playing);
+    playBtn.classList.toggle('is-pending', waiting);
+    playBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    var t = track();
+    playBtn.setAttribute('aria-label',
+      t.title + ' — ' + (playing ? '일시정지' : '재생') + ' (트랙 ' + (trackIndex + 1) + '/' + PLAYLIST.length + ')');
+    if (stateEl) stateEl.textContent = playing ? '일시정지' : '재생';
+    if (resumeBadge) resumeBadge.hidden = !waiting;
+  }
+
+  function updateTrackUI() {
+    var t = track();
+    if (nameEl) nameEl.textContent = t.title;
+    if (nameShortEl) nameShortEl.textContent = t.short || t.title;
+    if (countEl) {
+      while (countEl.firstChild) countEl.removeChild(countEl.firstChild);
+      var b = document.createElement('b');
+      b.textContent = String(trackIndex + 1);
+      countEl.appendChild(b);
+      countEl.appendChild(document.createTextNode('/' + PLAYLIST.length));
+    }
+    if (playBtn) playBtn.setAttribute('data-track-id', t.id || '');
+    if (pill) pill.setAttribute('data-track-id', t.id || '');
     render();
   }
 
+  function build() {
+    if (document.querySelector('[data-mt-music]')) return;
+    reducedMotion = readReducedMotion();
+
+    pill = document.createElement('div');
+    pill.className = 'mt-music';
+    pill.setAttribute('data-mt-music', '');
+    pill.setAttribute('role', 'group');
+    pill.setAttribute('aria-label', 'mickeytravelnote 플레이리스트 음악 플레이어');
+
+    prevBtn = document.createElement('button');
+    prevBtn.type = 'button';
+    prevBtn.className = 'mt-music-skip mt-music-prev';
+    prevBtn.setAttribute('aria-label', '이전 곡');
+    prevBtn.innerHTML = SVG_PREV;
+    prevBtn.addEventListener('click', prev);
+
+    playBtn = document.createElement('button');
+    playBtn.type = 'button';
+    playBtn.className = 'mt-music-btn';
+    playBtn.setAttribute('aria-pressed', 'false');
+    playBtn.innerHTML =
+      '<span class="mt-music-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' +
+      '<span class="mt-music-name"></span>' +
+      '<span class="mt-music-name-short"></span>' +
+      '<span class="mt-music-state">재생</span>';
+    nameEl = playBtn.querySelector('.mt-music-name');
+    nameShortEl = playBtn.querySelector('.mt-music-name-short');
+    stateEl = playBtn.querySelector('.mt-music-state');
+    playBtn.addEventListener('click', toggle);
+
+    nextBtn = document.createElement('button');
+    nextBtn.type = 'button';
+    nextBtn.className = 'mt-music-skip mt-music-next';
+    nextBtn.setAttribute('aria-label', '다음 곡');
+    nextBtn.innerHTML = SVG_NEXT;
+    nextBtn.addEventListener('click', next);
+
+    var div = document.createElement('span');
+    div.className = 'mt-music-div';
+    div.setAttribute('aria-hidden', 'true');
+
+    countEl = document.createElement('span');
+    countEl.className = 'mt-music-count';
+    countEl.setAttribute('aria-hidden', 'true');
+
+    pill.appendChild(prevBtn);
+    pill.appendChild(playBtn);
+    pill.appendChild(nextBtn);
+    pill.appendChild(div);
+    pill.appendChild(countEl);
+    document.body.appendChild(pill);
+    buildResumeBadge();
+
+    /* 상태 복원 */
+    var a = ensureAudio();
+    var saved = readState();
+    if (saved) {
+      trackIndex = normalizeIndex(saved.trackIndex);
+      volumeLevel = (typeof saved.volume === 'number' && isFinite(saved.volume))
+        ? clamp(saved.volume, MIN_VOLUME, MAX_VOLUME) : DEFAULT_VOLUME;
+      var savedTime = (typeof saved.currentTime === 'number' && isFinite(saved.currentTime))
+        ? Math.max(0, saved.currentTime) : 0;
+      pendingSeek = savedTime;
+      lastKnownTime = savedTime;
+      wantsPlaying = saved.isPlaying === true;
+      a.preload = wantsPlaying ? 'auto' : 'metadata';
+      a.src = track().src;
+    } else {
+      trackIndex = 0;
+      volumeLevel = DEFAULT_VOLUME;
+      wantsPlaying = false;
+      pendingSeek = null;
+      a.src = track().src;
+    }
+
+    updateTrackUI();
+    if (wantsPlaying) play(FADE_IN_RESUME_MS);
+    else render();
+  }
+
+  /* ---------- 저장 시점 ---------- */
+  window.addEventListener('pagehide', saveState);
+  window.addEventListener('beforeunload', saveState);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') saveState();
+  });
+
   window.MTMusic = {
-    play: play,
+    play: function () { return play(); },
     pause: pause,
     toggle: toggle,
-    isPlaying: isPlaying
+    next: next,
+    prev: prev,
+    isPlaying: isPlaying,
+    getState: function () {
+      return {
+        trackIndex: trackIndex,
+        trackId: track().id,
+        trackTitle: track().title,
+        currentTime: audio ? audio.currentTime : lastKnownTime,
+        isPlaying: isPlaying(),
+        pendingResume: pendingResume,
+        volume: volumeLevel,
+        playlistLength: PLAYLIST.length
+      };
+    },
+    playlist: function () {
+      return PLAYLIST.map(function (t) { return { id: t.id, title: t.title, mood: t.mood, src: t.src }; });
+    }
   };
 
   if (document.readyState === 'loading') {

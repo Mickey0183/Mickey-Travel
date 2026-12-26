@@ -1,7 +1,8 @@
 /* ============================================================
-   mickeytravelnote.kr · 정식 오픈 매거진 팝업 + 윈터 라운지 비트 플레이어
-   2026.12 — index.html 전용 (assets/magazine-launch.js · assets/music-player.js 와 함께 씁니다)
-   클래스는 모두 .mt-launch- / .mt-music- 접두사로 페이지 스타일과 겹치지 않게 합니다.
+   mickeytravelnote.kr · 정식 오픈 매거진 팝업
+   2026.12 — index.html 전용 (assets/magazine-launch.js 와 함께 씁니다)
+   클래스는 모두 .mt-launch- 접두사로 페이지 스타일과 겹치지 않게 합니다.
+   (음악 플레이어 .mt-music* 스타일은 assets/music-player.css 로 이동 — 모든 페이지 공용)
    ============================================================ */
 
 /* ---------- 스크롤 잠금 ---------- */
@@ -292,93 +293,6 @@ html.mt-launch-lock body { overflow: hidden; }
 .mt-launch-today:hover{ color: var(--ln-ink); border-color: var(--ln-ink); }
 .mt-launch-today:focus-visible{ outline: 2px solid var(--ln-accent); outline-offset: 2px; }
 
-/* ---------- 미니멀 플로팅 음악 컨트롤 ---------- */
-.mt-music{
-  position: fixed;
-  right: 16px;
-  bottom: 24px;
-  z-index: 72;
-  display: flex;
-  align-items: center;
-  pointer-events: none;
-}
-.mt-music-btn{
-  pointer-events: auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  padding: 9px 15px 9px 12px;
-  border-radius: 999px;
-  border: 1px solid rgba(213,201,182,.95);
-  background: rgba(255,253,248,.92);
-  -webkit-backdrop-filter: saturate(140%) blur(14px);
-  backdrop-filter: saturate(140%) blur(14px);
-  color: var(--ln-ink, #17130f);
-  box-shadow: 0 16px 32px -20px rgba(23,19,15,.7), 0 2px 6px -4px rgba(23,19,15,.25);
-  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', system-ui, 'Malgun Gothic', sans-serif;
-  font-size: 11.6px;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: .01em;
-  cursor: pointer;
-  transition: border-color .3s ease, transform .3s ease, box-shadow .3s ease, background .3s ease;
-}
-.mt-music-btn:hover{ border-color: #8C5E3C; transform: translateY(-1px); box-shadow: 0 20px 36px -20px rgba(23,19,15,.75); }
-.mt-music-btn:focus-visible{ outline: 2px solid #8C5E3C; outline-offset: 3px; }
-
-.mt-music-eq{
-  display: inline-flex;
-  align-items: flex-end;
-  gap: 2px;
-  width: 14px;
-  height: 13px;
-  flex: 0 0 auto;
-}
-.mt-music-eq i{
-  display: block;
-  width: 2.5px;
-  height: 4px;
-  border-radius: 2px;
-  background: #8C5E3C;
-  opacity: .55;
-  transform-origin: bottom;
-  transition: height .3s ease, opacity .3s ease;
-}
-.mt-music-btn.is-playing .mt-music-eq i{ opacity: 1; animation: mtMusicEq 1.05s ease-in-out infinite; }
-.mt-music-btn.is-playing .mt-music-eq i:nth-child(1){ animation-delay: -.2s; }
-.mt-music-btn.is-playing .mt-music-eq i:nth-child(2){ animation-delay: -.55s; animation-duration: .9s; }
-.mt-music-btn.is-playing .mt-music-eq i:nth-child(3){ animation-delay: -.1s; animation-duration: 1.2s; }
-.mt-music-btn.is-playing .mt-music-eq i:nth-child(4){ animation-delay: -.7s; animation-duration: .98s; }
-@keyframes mtMusicEq{
-  0%, 100% { height: 3px; }
-  50% { height: 13px; }
-}
-
-.mt-music-name,
-.mt-music-name-short{
-  font-family: "Cormorant Garamond", 'Noto Serif KR', Georgia, serif;
-  font-style: italic;
-  font-size: 14.5px;
-  font-weight: 400;
-  letter-spacing: .01em;
-  white-space: nowrap;
-}
-.mt-music-name-short{ display: none; }
-.mt-music-div{
-  width: 1px;
-  height: 12px;
-  background: rgba(213,201,182,.95);
-  flex: 0 0 auto;
-}
-.mt-music-state{
-  font-size: 10.4px;
-  font-weight: 600;
-  letter-spacing: .1em;
-  color: #8d8478;
-  white-space: nowrap;
-}
-.mt-music-btn.is-playing .mt-music-state{ color: #8C5E3C; }
-
 /* ---------- 모바일 ---------- */
 @media (max-width: 600px){
   .mt-launch{ padding: max(10px, env(safe-area-inset-top)) 10px max(10px, env(safe-area-inset-bottom)); align-items: center; }
@@ -397,12 +311,6 @@ html.mt-launch-lock body { overflow: hidden; }
   .mt-launch-actions{ margin-top: 16px; gap: 7px; max-width: none; }
   .mt-launch-btn{ padding: 13px 14px; font-size: 13px; }
   .mt-launch-today{ margin-top: 11px; font-size: 11px; }
-
-  .mt-music{ right: 12px; bottom: 20px; }
-  .mt-music-btn{ padding: 8px 12px 8px 10px; gap: 7px; }
-  .mt-music-name{ display: none; }
-  .mt-music-name-short{ display: inline; font-size: 12.4px; }
-  .mt-music-state{ font-size: 9.6px; letter-spacing: .04em; }
 }
 
 /* 아주 낮은 화면(가로 모드·작은 폰)에서는 커버를 줄여 버튼이 잘리지 않게 */
@@ -417,13 +325,11 @@ html.mt-launch-lock body { overflow: hidden; }
   .mt-launch-veil,
   .mt-launch-card,
   .mt-launch-x,
-  .mt-launch-btn,
-  .mt-music-btn{ transition: none; }
+  .mt-launch-btn{ transition: none; }
   .mt-launch-card{ transform: none; }
-  .mt-music-btn.is-playing .mt-music-eq i{ animation: none; height: 10px; }
 }
 
 /* ---------- 인쇄 ---------- */
 @media print{
-  .mt-launch, .mt-music{ display: none !important; }
+  .mt-launch{ display: none !important; }
 }
