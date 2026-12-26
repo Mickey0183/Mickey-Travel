@@ -1,0 +1,119 @@
+/* ============================================================
+   mickeytravelnote.kr · KO · EN · 中文 language switcher
+   - 초슬림 타이포 토글 (KO · EN · 中文) — 종이 질감 매거진 헤더용
+   - 가이드 카드의 '한국어 원문' 안내 칩
+   - 언어별 매거진 타이포그래피 보정 (EN: Cormorant Garamond · ZH: Noto Serif SC)
+   ============================================================ */
+
+/* ---------- typography per language ---------- */
+html[data-lang="en"]{
+  --display:"Cormorant Garamond","Noto Serif KR",Georgia,"Times New Roman",serif;
+}
+html[data-lang="en"] .ww-h1,
+html[data-lang="en"] .ww-h2,
+html[data-lang="en"] .paper-strip-title,
+html[data-lang="en"] .rc-title,
+html[data-lang="en"] .story-title,
+html[data-lang="en"] .deal h3,
+html[data-lang="en"] .partner-head h3,
+html[data-lang="en"] .desk-head h3,
+html[data-lang="en"] .trip-ad h3,
+html[data-lang="en"] .ww-guest-card h3,
+html[data-lang="en"] .ww-guest-links a,
+html[data-lang="en"] .ww-next-item strong,
+html[data-lang="en"] .book-name,
+html[data-lang="en"] .mt-launch .mt-launch-title{
+  font-weight:500;letter-spacing:-.012em;
+}
+html[data-lang="en"] .ww-h1{letter-spacing:-.02em;line-height:1.1}
+html[data-lang="en"] .ww-h2{letter-spacing:-.018em;line-height:1.18}
+html[data-lang="en"] .ww-lede{letter-spacing:0;max-width:31em}
+html[data-lang="en"] .ww-h1 em,html[data-lang="en"] .ww-h2 em{font-style:italic;font-weight:500}
+html[data-lang="en"] .paper-hero-cap{letter-spacing:.005em}
+html[data-lang="en"] .ww-tab,html[data-lang="en"] .ww-nav-a{letter-spacing:.01em}
+
+html[data-lang="zh"]{
+  --display:"Noto Serif SC","Gowun Batang","Noto Serif KR",serif;
+  --serif-ko:"Noto Serif SC","Noto Serif KR",Georgia,serif;
+  --sans:"Pretendard Variable",Pretendard,"Noto Sans SC","Noto Sans KR",sans-serif;
+}
+html[data-lang="zh"] .ww-h1,
+html[data-lang="zh"] .ww-h2,
+html[data-lang="zh"] .paper-strip-title,
+html[data-lang="zh"] .rc-title,
+html[data-lang="zh"] .story-title,
+html[data-lang="zh"] .ww-guest-card h3,
+html[data-lang="zh"] .mt-launch .mt-launch-title{
+  letter-spacing:-.01em;line-height:1.34;
+}
+html[data-lang="zh"] .ww-lede{letter-spacing:0;max-width:30em}
+html[data-lang="zh"] .ww-h1 em,html[data-lang="zh"] .ww-h2 em{font-style:normal}
+html[data-lang="zh"] .i18n-chip{font-style:normal;font-family:var(--serif-ko);letter-spacing:.02em}
+
+/* ---------- header language switcher ---------- */
+.ww-lang{
+  display:inline-flex;align-items:center;font-family:var(--serif);line-height:1;white-space:nowrap;
+}
+.ww-lang-btn{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;
+  height:34px;padding:0 5px;border:0;border-radius:0;background:none;cursor:pointer;
+  font-family:var(--serif);font-size:12px;font-weight:600;letter-spacing:.12em;line-height:1;
+  color:var(--muted);transition:color .25s var(--ease);
+}
+.ww-lang-btn:hover{color:var(--navy)}
+.ww-lang-btn.is-active{color:var(--terra)}
+.ww-lang-btn.is-active::after{
+  content:"";position:absolute;left:5px;right:5px;bottom:3px;height:1px;background:var(--terra);
+}
+.ww-lang-btn[data-set-lang="zh"]{font-family:var(--serif-ko);font-size:12px;letter-spacing:.04em}
+.ww-lang-sep{
+  display:inline-block;font-family:var(--serif);font-size:10.5px;line-height:1;
+  color:rgba(22,33,51,.32);transform:translateY(-1px);user-select:none;pointer-events:none;
+}
+.ww-lang--desk{margin-right:0;padding-right:8px;border-right:1px solid var(--hair)}
+
+/* header fit — KO·EN·中文 모두 1280px 셸 안에 정렬되도록 미세 조정 */
+.ww-head .ww-nav{gap:clamp(14px,1.8vw,26px);margin-right:clamp(6px,1.4vw,20px)}
+.ww-head .ww-head-cta{gap:8px}
+html[data-lang="en"] .ww-brand-name{letter-spacing:.17em}
+html[data-lang="en"] .ww-nav{gap:clamp(13px,1.45vw,20px)}
+html[data-lang="en"] .ww-nav-a{font-size:14px;letter-spacing:0}
+html[data-lang="en"] .ww-head-cta .ww-btn{font-size:13px;letter-spacing:.02em;padding:0 14px}
+
+/* 1220px 이하: 데스크톱 내비를 햄버거 메뉴로 접는다 (긴 영문 내비 가로 넘침 방지) */
+@media (max-width:1220px){
+  .ww-head .ww-nav{display:none}
+  .ww-head .ww-head-cta .ww-btn{display:none}
+  .ww-head .ww-burger{display:grid}
+  .ww-head .ww-head-in{height:72px}
+}
+
+/* mobile hamburger menu — language row */
+.ww-mobile-lang{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px 4px 2px;margin-top:4px;border-top:1px solid var(--hair);
+}
+.ww-mobile-lang .ww-lang-sep{font-size:12px}
+.ww-mobile-lang-label{
+  font-family:var(--serif);font-size:11px;font-weight:600;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--muted);
+}
+.ww-mobile-lang .ww-lang-btn{height:40px;padding:0 12px;font-size:13.5px;letter-spacing:.16em}
+.ww-mobile-lang .ww-lang-btn[data-set-lang="zh"]{letter-spacing:.06em}
+.ww-mobile-lang .ww-lang-btn.is-active::after{left:12px;right:12px;bottom:6px}
+
+@media (max-width:640px){
+  .ww-lang--desk{display:none}
+}
+
+/* ---------- "Full guide in Korean" chip under guide cards ---------- */
+.i18n-chip{
+  display:inline-flex;align-items:center;gap:7px;width:max-content;max-width:100%;margin-top:7px;
+  padding:3px 9px 3px 8px;border:1px solid var(--hair);border-radius:0;
+  background:rgba(245,240,230,.72);
+  font-family:var(--serif);font-style:italic;font-size:11px;font-weight:500;
+  letter-spacing:.045em;line-height:1.5;color:var(--muted);white-space:nowrap;
+}
+.i18n-chip::before{content:"";display:block;width:4px;height:4px;flex:0 0 auto;background:var(--terra)}
+.i18n-chip[hidden]{display:none}
+.paper-strip-text .i18n-chip{margin-top:1px;padding:2px 7px 2px 6px;font-size:10px}

@@ -143,7 +143,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Gowun+Batang:wght@400;700&family=Instrument+Serif:ital@0;1&family=Noto+Serif+KR:wght@200;300;400;500;600&family=Noto+Sans+KR:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Gowun+Batang:wght@400;700&family=Instrument+Serif:ital@0;1&family=Noto+Serif+KR:wght@200;300;400;500;600&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;500;600&family=Noto+Sans+SC:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/i18n.css">
 <link rel="stylesheet" href="assets/booking-cta.css">
 <link rel="stylesheet" href="assets/share.css">
 <link rel="stylesheet" href="assets/klook-widgets.css">
@@ -983,6 +984,13 @@
       <a class="ww-nav-a" href="#guestbook">방명록</a>
     </nav>
     <div class="ww-head-cta">
+      <div class="ww-lang ww-lang--desk" role="group" aria-label="언어 선택" data-lang-group>
+        <button class="ww-lang-btn is-active" type="button" data-set-lang="ko" lang="ko" aria-pressed="true">KO</button>
+        <span class="ww-lang-sep" aria-hidden="true">·</span>
+        <button class="ww-lang-btn" type="button" data-set-lang="en" lang="en" aria-pressed="false">EN</button>
+        <span class="ww-lang-sep" aria-hidden="true">·</span>
+        <button class="ww-lang-btn" type="button" data-set-lang="zh" lang="zh-CN" aria-pressed="false">中文</button>
+      </div>
       <a class="ww-btn ww-btn--sm ww-btn--outline" href="#deals">예약 혜택 보기</a>
       <button class="ww-burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="ww-mobile-menu">
         <svg class="ic-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -996,6 +1004,16 @@
     <a href="#staycation">호텔 &amp; 호캉스 <span class="ar" aria-hidden="true">→</span></a>
     <a href="#deals">여행 특가 <span class="ar" aria-hidden="true">→</span></a>
     <a href="#guestbook">방명록 <span class="ar" aria-hidden="true">→</span></a>
+    <div class="ww-mobile-lang">
+      <span class="ww-mobile-lang-label" data-mti="lang.menuLabel">언어</span>
+      <div class="ww-lang ww-lang--menu" role="group" aria-label="언어 선택" data-lang-group>
+        <button class="ww-lang-btn is-active" type="button" data-set-lang="ko" lang="ko" aria-pressed="true">KO</button>
+        <span class="ww-lang-sep" aria-hidden="true">·</span>
+        <button class="ww-lang-btn" type="button" data-set-lang="en" lang="en" aria-pressed="false">EN</button>
+        <span class="ww-lang-sep" aria-hidden="true">·</span>
+        <button class="ww-lang-btn" type="button" data-set-lang="zh" lang="zh-CN" aria-pressed="false">中文</button>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -1792,7 +1810,7 @@
         </div>
 
         <div class="mt-share-band-copy">
-          <h2 id="mt-share-band-title">이 여행 아카이브 <em>공유하기</em></h2>
+          <h2 id="mt-share-band-title">이 여행 아카이브 <em data-mti-key="share.titleEm">공유하기</em></h2>
           <p class="mt-share-lede">열다섯 편의 기록을 링크 하나로 보냅니다. 함께 떠나는 사람에게, 다음 여행을 정하는 사람에게. 동선과 사진, 예약 전에 확인할 것까지 그대로 열립니다.</p>
           <p class="mt-share-band-line"><span>2025—26 · USA &amp; Japan · Seoul &amp; Incheon · 15 Guides</span></p>
 
@@ -1873,6 +1891,7 @@
   </div>
 </footer>
 
+<script src="assets/i18n.js"></script>
 <script src="assets/partner-links.js"></script>
 <script src="assets/share.js"></script>
 <script src="/assets/music-player.js" defer></script>
@@ -1909,16 +1928,28 @@
     items.forEach(function (el) { io.observe(el); });
   })();
 
-  /* 할인코드 복사 — [data-copy] 버튼 */
+  /* 할인코드 복사 — [data-copy] 버튼 (KO·EN·中文 문구는 MTI18n) */
   (function () {
+    function tt(key, fallback) {
+      var i18n = window.MTI18n;
+      if (i18n && typeof i18n.t === 'function') {
+        var v = i18n.t(key);
+        if (v && v !== key) return v;
+      }
+      return fallback;
+    }
+    function setBtnText(btn, txt) {
+      /* 기존 텍스트 노드를 그대로 고쳐 번역기의 노드 참조를 유지한다 */
+      if (btn.firstChild && btn.firstChild.nodeType === 3) btn.firstChild.nodeValue = txt;
+      else btn.textContent = txt;
+    }
     document.addEventListener('click', function (e) {
       var btn = e.target.closest && e.target.closest('[data-copy]');
       if (!btn) return;
       var code = btn.getAttribute('data-copy');
-      var label = btn.textContent;
       function done(ok) {
-        btn.textContent = ok ? '복사됨 ✓' : '길게 눌러 복사';
-        setTimeout(function () { btn.textContent = label; }, 1800);
+        setBtnText(btn, ok ? tt('copy.done', '복사됨 ✓') : tt('copy.fail', '길게 눌러 복사'));
+        setTimeout(function () { setBtnText(btn, tt('copy.label', '복사')); }, 1800);
       }
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(code).then(function () { done(true); }, function () { done(false); });
@@ -1973,10 +2004,18 @@
     var burger = document.querySelector('.ww-burger');
     var menu = document.getElementById('ww-mobile-menu');
     if (!burger || !menu) return;
+    function tt(key, fallback) {
+      var i18n = window.MTI18n;
+      if (i18n && typeof i18n.t === 'function') {
+        var v = i18n.t(key);
+        if (v && v !== key) return v;
+      }
+      return fallback;
+    }
     function setOpen(open) {
       if (open) menu.removeAttribute('hidden'); else menu.setAttribute('hidden', '');
       burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-      burger.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+      burger.setAttribute('aria-label', open ? tt('menu.close', '메뉴 닫기') : tt('menu.open', '메뉴 열기'));
     }
     burger.addEventListener('click', function () {
       setOpen(menu.hasAttribute('hidden'));
@@ -1994,15 +2033,22 @@
     });
   })();
 
-  /* 지역 필터 탭 + 가이드 총편수 동적 집계 */
+  /* 지역 필터 탭 + 가이드 총편수 동적 집계 (KO·EN·中文 문구는 MTI18n) */
   (function () {
     var tabs = Array.prototype.slice.call(document.querySelectorAll('.ww-tab[data-filter]'));
     var grid = document.getElementById('ww-region-grid');
     var status = document.getElementById('ww-filter-status');
     if (!tabs.length || !grid) return;
     var cards = Array.prototype.slice.call(grid.querySelectorAll('.rc[data-region]'));
-    var LABEL = {};
-    tabs.forEach(function (b) { LABEL[b.getAttribute('data-filter')] = b.textContent.replace(/[0-9]+/g, '').trim(); });
+    function I(key, vars, fallback) {
+      var i18n = window.MTI18n;
+      if (i18n && typeof i18n.t === 'function') {
+        var v = i18n.t(key, vars);
+        if (v && v !== key) return v;
+      }
+      return fallback;
+    }
+    function labelOf(b) { return b.textContent.replace(/[0-9]+/g, '').trim(); }
     /* 실제 DOM 목록에서 전체 편수·지역별 편수 집계 (하드코딩 금지) */
     var counts = { all: cards.length };
     cards.forEach(function (c) {
@@ -2018,13 +2064,30 @@
       el.textContent = counts.all;
     });
     var breakdown = document.querySelector('[data-guide-breakdown]');
-    if (breakdown) {
+    function renderBreakdown() {
+      if (!breakdown) return;
       breakdown.textContent = tabs.filter(function (b) { return b.getAttribute('data-filter') !== 'all'; })
-        .map(function (b) { var f = b.getAttribute('data-filter'); return (LABEL[f] || '') + ' ' + (counts[f] || 0); })
+        .map(function (b) {
+          var f = b.getAttribute('data-filter');
+          var label = labelOf(b);
+          var count = counts[f] || 0;
+          return I('breakdown.item', { label: label, count: count }, label + ' ' + count);
+        })
         .join(' · ');
     }
+    function statusText(filter, shown) {
+      if (filter === 'all') {
+        return I('status.all', { total: counts.all }, '전체 ' + counts.all + '편');
+      }
+      var b = null;
+      tabs.forEach(function (t) { if (t.getAttribute('data-filter') === filter) b = t; });
+      var label = b ? labelOf(b) : '';
+      return I('status.filtered', { total: counts.all, label: label, shown: shown }, '전체 ' + counts.all + '편 중 ' + label + ' ' + shown + '편');
+    }
+    var currentFilter = 'all';
     function apply(filter) {
       if (filter !== 'all' && !(counts[filter] > 0)) filter = 'all';
+      currentFilter = filter;
       var shown = 0;
       cards.forEach(function (c) {
         var on = (filter === 'all') || (c.getAttribute('data-region') === filter);
@@ -2036,11 +2099,7 @@
         b.classList.toggle('is-active', on);
         b.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
-      if (status) {
-        status.textContent = filter === 'all'
-          ? '전체 ' + counts.all + '편'
-          : '전체 ' + counts.all + '편 중 ' + (LABEL[filter] || '') + ' ' + shown + '편';
-      }
+      if (status) status.textContent = statusText(filter, shown);
     }
     tabs.forEach(function (b) {
       b.addEventListener('click', function () { apply(b.getAttribute('data-filter')); });
@@ -2048,6 +2107,11 @@
     Array.prototype.slice.call(document.querySelectorAll('[data-guide-all]')).forEach(function (a) {
       a.addEventListener('click', function () { apply('all'); });
     });
+    document.addEventListener('mti18n:change', function () {
+      renderBreakdown();
+      apply(currentFilter);
+    });
+    renderBreakdown();
     apply('all');
   })();
 
