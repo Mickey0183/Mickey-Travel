@@ -514,6 +514,7 @@
     updateTrackUI();
     if (wantsPlaying) play(FADE_IN_RESUME_MS);
     else render();
+    bindVisualViewport();
   }
 
   /* ---------- 언어 전환 (KO·EN·中文) — 배지·버튼 문구 갱신 ---------- */
@@ -526,7 +527,74 @@
     if (prevBtn) prevBtn.setAttribute('aria-label', tr('music.prev', '이전 곡'));
     if (nextBtn) nextBtn.setAttribute('aria-label', tr('music.next', '다음 곡'));
     render();
+    syncVisualViewport();
   });
+
+  /* ---------- 핀치 확대 대응 — 확대·패닝 중에도 알약이 보이는 화면 안에 남도록 ----------
+     position:fixed 는 레이아웃 뷰포트 기준이라, 손가락으로 확대(visual viewport)하면
+     우하단 알약의 오른쪽·아래쪽이 화면 밖으로 밀려 잘린다. 확대 중에는
+     visualViewport 의 사각형 안 우하단으로 다시 붙여 준다. 확대가 풀리면 CSS 로 되돌린다. */
+  var vvBase = null;
+
+  function readVvBase() {
+    var pr = parseFloat(getComputedStyle(pill).right);
+    var pb = parseFloat(getComputedStyle(pill).bottom);
+    var br = resumeBadge ? parseFloat(getComputedStyle(resumeBadge).right) : pr;
+    var bb = resumeBadge ? parseFloat(getComputedStyle(resumeBadge).bottom) : pb;
+    if (!isFinite(pr) || pr < 0) pr = 12;
+    if (!isFinite(pb) || pb < 0) pb = 16;
+    if (!isFinite(br) || br < 0) br = pr;
+    if (!isFinite(bb) || bb < 0) bb = pb;
+    return { pr: pr, pb: pb, br: br, bb: bb };
+  }
+
+  function placeInVisualViewport(el, rightGap, bottomGap, vv) {
+    /* 아주 좁게 확대돼 보이는 폭이 여백보다 작아지면 여백을 줄이고 max-width로 말줄임 */
+    var gapX = Math.min(rightGap, Math.max(2, vv.width * 0.03));
+    var gapY = Math.min(bottomGap, Math.max(2, vv.height * 0.03));
+    el.style.left = (vv.offsetLeft + vv.width - gapX) + 'px';
+    el.style.top = (vv.offsetTop + vv.height - gapY) + 'px';
+    el.style.right = 'auto';
+    el.style.bottom = 'auto';
+    el.style.transform = 'translate(-100%, -100%)';
+    el.style.maxWidth = Math.max(120, Math.round(vv.width - gapX * 2)) + 'px';
+  }
+
+  function clearVisualViewportPlacement(el) {
+    el.style.left = '';
+    el.style.top = '';
+    el.style.right = '';
+    el.style.bottom = '';
+    el.style.transform = '';
+    el.style.maxWidth = '';
+  }
+
+  function syncVisualViewport() {
+    var vv = window.visualViewport;
+    if (!vv || !pill) return;
+    var zoomed = Math.abs(vv.scale - 1) > 0.01 || vv.offsetLeft > 0.5 || vv.offsetTop > 0.5;
+    if (!zoomed) {
+      if (vvBase) {
+        clearVisualViewportPlacement(pill);
+        if (resumeBadge) clearVisualViewportPlacement(resumeBadge);
+        vvBase = null;
+      }
+      return;
+    }
+    if (!vvBase) vvBase = readVvBase();
+    placeInVisualViewport(pill, vvBase.pr, vvBase.pb, vv);
+    if (resumeBadge) placeInVisualViewport(resumeBadge, vvBase.br, vvBase.bb, vv);
+  }
+
+  function bindVisualViewport() {
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', syncVisualViewport);
+      window.visualViewport.addEventListener('scroll', syncVisualViewport);
+    }
+    window.addEventListener('resize', syncVisualViewport);
+    window.addEventListener('orientationchange', function () { setTimeout(syncVisualViewport, 250); });
+    syncVisualViewport();
+  }
 
   /* ---------- 저장 시점 ---------- */
   window.addEventListener('pagehide', saveState);

@@ -308,7 +308,10 @@
   @media (max-width:520px){
     .hero h1{font-size:27px} .hero{padding:30px 16px 26px}
     .day{margin:22px 12px 0} section{padding:26px 13px 0}
-    .panel table{min-width:430px}
+    /* 표를 430px로 밀어내지 않고 화면 폭 안에서 줄바꿈 — 오른쪽 열이 잘리지 않는다 */
+    .panel table{min-width:0}
+    .panel table th, .panel table td{padding-left:4px; padding-right:4px}
+    .panel table td.num{white-space:normal}
     .day-body{padding:2px 14px 18px}
     .steps>li{padding-left:38px}
   }

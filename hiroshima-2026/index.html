@@ -267,7 +267,7 @@
   td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   tbody tr:nth-child(even) td{background:#fcfdff}
   tfoot td{font-weight:900;border-bottom:0;background:var(--emerald-t);color:#0a5a47}
-  .scroll{overflow-x:auto}
+  .scroll{overflow-x:auto; -webkit-overflow-scrolling:touch; max-width:100%}
 
   ul.tips,ul.check{margin:0;padding-left:18px;font-size:13.2px;color:var(--ink2)}
   ul.tips li,ul.check li{margin:7px 0}
@@ -628,8 +628,12 @@
   @media (max-width:520px){
     .hero h1{font-size:26px} .hero{padding:28px 16px 24px}
     .day{margin:20px 12px 0} section{padding:24px 12px 0}
+    /* '한눈에 보기' 표는 4열이 화면 안에 모두 들어오게 — 나머지 넓은 표는 .scroll 안에서 가로 스크롤 */
     .panel table{min-width:480px}
-    .panel .scroll{-webkit-overflow-scrolling:touch}
+    #overview .panel table{min-width:0}
+    #overview .panel table th, #overview .panel table td{padding-left:4px; padding-right:4px}
+    #overview .panel table th:first-child, #overview .panel table td:first-child{white-space:nowrap}
+    .panel .scroll{overflow-x:auto; -webkit-overflow-scrolling:touch}
   }
 
   @media print{
@@ -706,6 +710,27 @@
 }
 @media(max-width:360px){.trip-partner .trip-frame{width:255px;height:213px}.trip-partner iframe{transform:scale(.85);transform-origin:top left}}
 @media print{.trip-partner{display:none!important}}
+
+/* ============================================================
+   Overflow guard — 태블릿·폴더블·모바일에서 오른쪽 잘림 방지
+   · 어떤 폭에서도 본문이 화면 밖으로 나가지 않게 한다
+   · 넓은 표는 .scroll 안에서만 가로 스크롤
+   ============================================================ */
+html, body{ max-width:100%; overflow-x:clip; }
+body{ overflow-wrap:anywhere; }
+.wrap{ width:100%; max-width:840px; }
+.hero, section, .day, .panel, .updnote, .updnote-in, .callout, .point, .why, .board, .ride,
+.fcard, .hsrow, .book, .promo, .foot, .homebar, .nav, .sec-head, .chips{
+  max-width:100%; box-sizing:border-box;
+}
+.updnote-in p, .callout, .point, .why, .board, .desc, .sec-desc, .hsrow .hsbody, .fcard p, .promo p, .book p{
+  overflow-wrap:anywhere;
+}
+.updnote, .updnote-in{ min-width:0; }
+.scroll{ max-width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+table{ max-width:100%; }
+img, svg, video, iframe{ max-width:100%; }
+.kicker, .chip, .upd-tag, .badge{ max-width:100%; }
 
 </style>
 <link rel="stylesheet" href="/assets/music-player.css">
@@ -972,6 +997,7 @@
     <div class="grid2">
       <div class="panel">
         <h4><span class="ico">1️⃣</span>1번 승강장 — 공항 출발</h4>
+        <div class="scroll">
         <table class="hh">
           <thead><tr><th>시</th><th>분</th></tr></thead>
           <tbody>
@@ -991,10 +1017,12 @@
             <tr><td class="h">21</td><td class="m">20 35 50</td></tr>
           </tbody>
         </table>
+        </div>
         <p class="hhnote">버스센터까지 약 55분 · 2026.10.25~12.22 다이어. 15:55 → 16:50. <b>13:05·18:15는 2번 승강장</b>에서 출발합니다.</p>
       </div>
       <div class="panel">
         <h4><span class="ico">2️⃣</span>2번 승강장 — 공항 출발</h4>
+        <div class="scroll">
         <table class="hh">
           <thead><tr><th>시</th><th>분</th></tr></thead>
           <tbody>
@@ -1015,6 +1043,7 @@
             <tr><td class="h">21</td><td class="m">15 30 45 55</td></tr>
           </tbody>
         </table>
+        </div>
         <p class="hhnote">신칸센구치까지 45~50분. 첫차 07:20 · 막차 21:55. <span class="star">*</span>는 신칸센구치를 거쳐 <b>버스센터까지</b>(14:10·19:20 도착, 나카스지 미경유).</p>
       </div>
     </div>
