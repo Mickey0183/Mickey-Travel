@@ -14,12 +14,15 @@
   - 사진: `lescape-hocance/photos/` (12장, 웹용 가로 900px)
 
 GitHub Pages로 서비스되며, `.nojekyll`로 Jekyll 처리를 끄고 정적 파일을 그대로 올립니다.
+
+- **커스텀 도메인**: `https://mickeytravelnote.kr/` — 루트 `CNAME` 파일(`mickeytravelnote.kr`)로 연결합니다. DNS(가비아)는 `A` 4개(`185.199.108.153`·`185.199.109.153`·`185.199.110.153`·`185.199.111.153`)와 `www` `CNAME` → `mickey0183.github.io.`.
+- 이전 주소 `https://mickey0183.github.io/Mickey-Travel/` 는 GitHub Pages가 새 도메인으로 넘겨줍니다. `canonical`·`og:url`·`og:image`·`sitemap.xml`·`robots.txt`·`llms.txt`·`assets/share.js` 의 공유 주소는 모두 `https://mickeytravelnote.kr/` 기준입니다.
 새 여행 가이드는 `{지역}-{연도}/index.html` 형태의 폴더로 추가하고 `index.html`의 카드에 연결합니다.
 
 ## 할인 허브 (`deals/`) — 2026.12
 
 대문 히어로 바로 아래에 **"🎁 이달의 여행 할인 · 제휴 특가 허브"**(`#deals-hub`) 카드 4장을 두고,
-`전체 할인 모아보기 →` 로 전용 페이지 `deals/` (https://mickey0183.github.io/Mickey-Travel/deals/) 를 연결합니다.
+`전체 할인 모아보기 →` 로 전용 페이지 `deals/` (https://mickeytravelnote.kr/deals/) 를 연결합니다.
 
 - **필터**: `전체 · 일본 · 국내 호캉스 · 뉴욕 · 교통/액티비티`. 카드의 `data-cat` 값(공백 구분)으로 걸립니다.
 - **코드 복사**: `[data-copy="코드"]` 버튼 하나로 동작합니다(HTTPS·클립보드 권한 없으면 "길게 눌러 복사" 안내).
@@ -50,7 +53,7 @@ GitHub Pages로 서비스되며, `.nojekyll`로 Jekyll 처리를 끄고 정적 �
   미리보기 카드, 오른쪽에 [공유하기] · [링크 복사] · [X] · [네이버].
 - **대문 카드 10개**: 이미지 오른쪽 위 원형 버튼(`.mt-share-cardbtn`)을 누르면 그 이야기의 공유 모달이 열립니다.
   카드마다 `data-share-title` · `data-share-desc` · `data-share-img` · `data-share-url`(실제 주소
-  `https://mickey0183.github.io/Mickey-Travel/{slug}/`)을 넣어 두었습니다.
+  `https://mickeytravelnote.kr/{slug}/`)을 넣어 두었습니다.
 - **가이드 페이지**: 상단 `.homebar` 의 [공유] 버튼 + 방명록 위 `.mt-share-story` 카드.
   카드는 비어 있는 섹션에 `share.js` 가 `og:title` · `og:description` · `og:image` 를 읽어 채웁니다.
 - **[공유하기]** 는 `navigator.share` 가 있으면 기기 공유 창, 없으면 공유 모달. **[링크 복사]** 는 클립보드 +
