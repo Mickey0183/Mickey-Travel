@@ -1,9 +1,10 @@
 /* ============================================================
-   mickeytravelnote.kr · Quiet Winter Piano 플레이어
-   assets/christmas-winter-piano.mp3 (105초 · 1.6MB · 128kbps · 44.1kHz stereo · loop)
+   mickeytravelnote.kr · Winter Lounge Beats 플레이어
+   assets/christmas-upbeat-lounge.mp3 (105초 · 1.6MB · 128kbps · 44.1kHz stereo · loop)
+   모던 크리스마스 라운지 · 보컬 없음 · 약 110~116 BPM · -14 LUFS
 
    - 우측 하단 알약형 컨트롤(.mt-music) 하나만 둡니다. (스타일: assets/magazine-launch.css)
-   - 기본 볼륨 0.28, 재생 시 1.8초 페이드인, 일시정지 시 0.55초 페이드아웃 후 정지.
+   - 기본 볼륨 0.32, 재생 시 1.8초 페이드인, 일시정지 시 0.55초 페이드아웃 후 정지.
    - 브라우저가 자동재생을 막아도 에러 없이 조용히 대기합니다. 모든 재생은 클릭에서 시작됩니다.
    - window.MTMusic.play() / pause() / toggle() / isPlaying() 제공
      (정식 오픈 팝업의 '음악과 함께 둘러보기' 버튼이 play() 를 호출합니다.)
@@ -11,8 +12,8 @@
 (function () {
   'use strict';
 
-  var SRC = 'assets/christmas-winter-piano.mp3';
-  var TARGET_VOLUME = 0.28;
+  var SRC = 'assets/christmas-upbeat-lounge.mp3';
+  var TARGET_VOLUME = 0.32;
   var FADE_IN_MS = 1800;
   var FADE_OUT_MS = 550;
 
@@ -145,11 +146,11 @@
     btn.type = 'button';
     btn.className = 'mt-music-btn';
     btn.setAttribute('aria-pressed', 'false');
-    btn.setAttribute('aria-label', 'Quiet Winter Piano — 잔잔한 크리스마스 피아노 재생 및 일시정지');
+    btn.setAttribute('aria-label', 'Winter Lounge Beats — 세련된 크리스마스 라운지 뮤직 재생 및 일시정지');
     btn.innerHTML =
       '<span class="mt-music-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>' +
-      '<span class="mt-music-name">Quiet Winter Piano</span>' +
-      '<span class="mt-music-name-short">Quiet Piano</span>' +
+      '<span class="mt-music-name">Winter Lounge Beats</span>' +
+      '<span class="mt-music-name-short">Winter Lounge</span>' +
       '<span class="mt-music-div" aria-hidden="true"></span>' +
       '<span class="mt-music-state">재생</span>';
 
