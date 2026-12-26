@@ -10,17 +10,17 @@ html.mt-launch-lock body { overflow: hidden; }
 
 /* ---------- 오버레이 ---------- */
 .mt-launch{
-  --ln-paper: #fffdf8;
-  --ln-paper-2: #f6f2ea;
-  --ln-ink: #17130f;
-  --ln-ink-2: #48423a;
-  --ln-muted: #8d8478;
-  --ln-line: #e3dacb;
-  --ln-line-2: #d5c9b6;
-  --ln-accent: #a4452b;
-  --ln-cream: #f7efe2;
-  --ln-serif: "Instrument Serif", 'Noto Serif KR', Georgia, serif;
-  --ln-serif-ko: 'Noto Serif KR', "Instrument Serif", Georgia, serif;
+  --ln-paper: #FAF8F4;
+  --ln-paper-2: #F3EFE8;
+  --ln-ink: #1A1A18;
+  --ln-ink-2: #3F3C37;
+  --ln-muted: #6E6A63;
+  --ln-line: #E6E1D8;
+  --ln-line-2: #CFC8BA;
+  --ln-accent: #8C5E3C;
+  --ln-cream: #F3EFE8;
+  --ln-serif: "Cormorant Garamond", 'Noto Serif KR', Georgia, serif;
+  --ln-serif-ko: 'Noto Serif KR', "Cormorant Garamond", Georgia, serif;
   --ln-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', system-ui, 'Malgun Gothic', sans-serif;
   position: fixed;
   inset: 0;
@@ -103,7 +103,7 @@ html.mt-launch-lock body { overflow: hidden; }
   left: 0; right: 0; bottom: 0;
   height: 3px;
   z-index: 2;
-  background: linear-gradient(90deg, var(--ln-accent) 0%, #c1714a 38%, #e6bd82 100%);
+  background: linear-gradient(90deg, var(--ln-accent) 0%, #A97753 42%, #D9BF9C 100%);
   opacity: .92;
 }
 .mt-launch-issue{
@@ -151,7 +151,7 @@ html.mt-launch-lock body { overflow: hidden; }
   transition: background .3s ease, border-color .3s ease, transform .3s ease;
 }
 .mt-launch-x:hover{ background: rgba(20,17,14,.72); border-color: rgba(230,189,130,.7); transform: rotate(90deg); }
-.mt-launch-x:focus-visible{ outline: 2px solid #e6bd82; outline-offset: 2px; }
+.mt-launch-x:focus-visible{ outline: 2px solid #D9BF9C; outline-offset: 2px; }
 
 /* 본문 */
 .mt-launch-body{
@@ -323,8 +323,8 @@ html.mt-launch-lock body { overflow: hidden; }
   cursor: pointer;
   transition: border-color .3s ease, transform .3s ease, box-shadow .3s ease, background .3s ease;
 }
-.mt-music-btn:hover{ border-color: #a4452b; transform: translateY(-1px); box-shadow: 0 20px 36px -20px rgba(23,19,15,.75); }
-.mt-music-btn:focus-visible{ outline: 2px solid #a4452b; outline-offset: 3px; }
+.mt-music-btn:hover{ border-color: #8C5E3C; transform: translateY(-1px); box-shadow: 0 20px 36px -20px rgba(23,19,15,.75); }
+.mt-music-btn:focus-visible{ outline: 2px solid #8C5E3C; outline-offset: 3px; }
 
 .mt-music-eq{
   display: inline-flex;
@@ -339,7 +339,7 @@ html.mt-launch-lock body { overflow: hidden; }
   width: 2.5px;
   height: 4px;
   border-radius: 2px;
-  background: #a4452b;
+  background: #8C5E3C;
   opacity: .55;
   transform-origin: bottom;
   transition: height .3s ease, opacity .3s ease;
@@ -356,7 +356,7 @@ html.mt-launch-lock body { overflow: hidden; }
 
 .mt-music-name,
 .mt-music-name-short{
-  font-family: "Instrument Serif", 'Noto Serif KR', Georgia, serif;
+  font-family: "Cormorant Garamond", 'Noto Serif KR', Georgia, serif;
   font-style: italic;
   font-size: 14.5px;
   font-weight: 400;
@@ -377,7 +377,7 @@ html.mt-launch-lock body { overflow: hidden; }
   color: #8d8478;
   white-space: nowrap;
 }
-.mt-music-btn.is-playing .mt-music-state{ color: #a4452b; }
+.mt-music-btn.is-playing .mt-music-state{ color: #8C5E3C; }
 
 /* ---------- 모바일 ---------- */
 @media (max-width: 600px){
