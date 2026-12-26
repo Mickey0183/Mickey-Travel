@@ -346,9 +346,23 @@
     if (showNow) {
       fab.hidden = false;
 
+      function autoOpen() {
+        if (isOpen) return;
+        if (sGet(SESSION_KEY) !== '1' && lGet(TODAY_KEY) !== kstToday()) open('auto');
+      }
+
       if (testMode || (sGet(SESSION_KEY) !== '1' && lGet(TODAY_KEY) !== kstToday())) {
-        /* 대문이 그려진 뒤에 살짝 늦게 띄워 첫 화면 로딩을 방해하지 않게 함 */
-        window.setTimeout(function () { open('auto'); }, 650);
+        if (window.__mtLaunchActive) {
+          /* 정식 오픈 매거진 팝업이 먼저 떠 있으면, 그 팝업이 닫힌 뒤에 산타버스 팝업을 띄웁니다.
+             (assets/magazine-launch.js 가 닫힐 때 mtlaunch:closed 이벤트를 보냅니다) */
+          document.addEventListener('mtlaunch:closed', function onLaunchClosed() {
+            document.removeEventListener('mtlaunch:closed', onLaunchClosed);
+            window.setTimeout(autoOpen, 500);
+          });
+        } else {
+          /* 대문이 그려진 뒤에 살짝 늦게 띄워 첫 화면 로딩을 방해하지 않게 함 */
+          window.setTimeout(autoOpen, 650);
+        }
       }
     }
   }

@@ -145,6 +145,7 @@
 <link rel="stylesheet" href="assets/klook-widgets.css">
 <link rel="stylesheet" href="assets/chat-invite.css">
 <link rel="stylesheet" href="assets/christmas-event.css">
+<link rel="stylesheet" href="assets/magazine-launch.css">
 <noscript><style>[data-reveal]{opacity:1 !important;transform:none !important}</style></noscript>
 
 <style>
@@ -920,10 +921,117 @@
     *{animation:none !important;transition:none !important}
     [data-reveal]{opacity:1;transform:none}
   }
+
+  /* ============================================================
+     Issue 04 — Magazine edit (2026.12 · mickeytravelnote.kr 정식 오픈)
+     기존 editorial system 위에서 타이포·여백·섹션 리듬을 다듬습니다.
+     ============================================================ */
+  /* masthead strip */
+  .masthead{background:var(--paper);border-bottom:1px solid var(--line)}
+  .masthead .shell{display:flex;align-items:center;justify-content:space-between;gap:18px;height:36px;overflow:hidden;
+    font-size:9.8px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+  .masthead span:nth-child(2){font-family:var(--serif);font-style:italic;font-size:12.5px;letter-spacing:.04em;text-transform:none;color:var(--ink-2)}
+  @media (max-width:760px){
+    .masthead .shell{height:32px;font-size:8.8px;letter-spacing:.18em}
+    .masthead span:nth-child(2){display:none}
+  }
+
+  /* header issue tag */
+  .head-issue{margin-left:4px;margin-right:auto;padding-left:18px;border-left:1px solid var(--line);
+    font-family:var(--serif);font-style:italic;font-size:13.5px;letter-spacing:.02em;color:var(--muted);white-space:nowrap}
+  @media (max-width:1060px){ .head-issue{display:none} }
+
+  /* hero — cover story */
+  .hero h1{white-space:normal;text-wrap:balance}
+  .hero h1 .line{display:block}
+  .hero h1 .line + .line{margin-top:.02em}
+  .hero h1 .accent{display:inline-block;position:relative}
+  .hero h1 .accent::after{content:"";display:block;height:1px;margin-top:.16em;
+    background:linear-gradient(90deg,rgba(164,69,43,.6) 0%,rgba(164,69,43,.12) 78%,rgba(164,69,43,0) 100%)}
+  .hero .lede{max-width:35em}
+  @media (max-width:600px){ .hero .eyebrow{font-size:9.2px;letter-spacing:.2em;gap:9px} .hero .eyebrow::before{width:24px} }
+  @media (max-width:400px){ .hero h1{font-size:clamp(1.7rem,9.2vw,33px)} }
+
+  /* ticker */
+  .ticker .tlead{color:#e6bd82;font-weight:700;letter-spacing:.3em;padding-left:0}
+
+  /* section heads — double rule */
+  .sec-head{padding-top:16px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+  .sec-head .sec-label,.dh-head .sec-label,.hub .sec-label,.blogband .sec-label{color:var(--accent)}
+
+  /* archive block heads — numbered */
+  .block-head{padding-top:14px;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line)}
+  .block-head .bnum{flex:0 0 auto;padding-right:15px;border-right:1px solid var(--line);
+    font-family:var(--serif);font-style:italic;font-size:clamp(24px,2.8vw,31px);line-height:1;letter-spacing:.02em;color:var(--accent)}
+  .block-head h3 .ben{font-family:var(--serif);font-style:italic;font-weight:400;font-size:.62em;letter-spacing:.02em;color:var(--muted);margin-left:9px}
+  @media (max-width:600px){ .block-head .bnum{padding-right:11px;font-size:23px} .block-head h3 .ben{display:block;margin:3px 0 0} }
+
+  /* guide cards — issue index + featured story */
+  .guides{counter-reset:story}
+  .gcard{counter-increment:story;background:linear-gradient(180deg,#fffdf8 0%,#fdfaf2 100%)}
+  .gcard .gmedia::after{content:"N° " counter(story,decimal-leading-zero);position:absolute;right:12px;bottom:12px;z-index:3;
+    font-family:var(--serif);font-style:italic;font-size:13px;letter-spacing:.06em;color:rgba(247,239,226,.94);
+    text-shadow:0 1px 12px rgba(10,8,6,.7)}
+  .gflag{position:absolute;left:12px;bottom:12px;z-index:3;padding:6px 10px;background:rgba(164,69,43,.94);color:#fff;
+    font-size:9px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;line-height:1}
+  @media (min-width:681px){
+    .guides > .gcard.is-lead{grid-column:1 / -1;flex-direction:row}
+    .guides > .gcard.is-lead .gmedia{flex:0 0 56%;aspect-ratio:16 / 10.4;border-bottom:0;border-right:1px solid var(--line)}
+    .guides > .gcard.is-lead .gbody{padding:32px clamp(28px,3.4vw,44px) 30px;min-width:0}
+    .guides > .gcard.is-lead .gbody h3{font-size:clamp(23px,2.5vw,30px)}
+    .guides > .gcard.is-lead .gbody p.desc{font-size:14px}
+    .guides > .gcard.is-lead .gbody .gdate{left:16px;top:16px}
+    .guides > .gcard.is-lead .gflag{left:16px;bottom:16px}
+    .guides > .gcard.is-lead .gmedia::after{right:16px;bottom:16px}
+  }
+
+  /* domestic feature cards — hairline */
+  .domestic-duo .featured{border-top:2px solid var(--ink)}
+
+  /* editor's note */
+  .blogband .sec-label{margin-bottom:16px}
+
+  /* hub */
+  .hub h2{max-width:22em}
 </style>
 </head>
 <body>
 <a class="skip" href="#deals-hub">본문으로 건너뛰기</a>
+
+<!-- 정식 오픈 매거진 팝업 — assets/magazine-launch.js · assets/magazine-launch.css -->
+<div class="mt-launch" data-mt-launch hidden>
+  <div class="mt-launch-veil" data-mt-launch-veil data-mt-launch-close aria-hidden="true"></div>
+  <section class="mt-launch-card" data-mt-launch-card role="dialog" aria-modal="true" aria-labelledby="mt-launch-title" aria-describedby="mt-launch-desc" tabindex="-1">
+    <button class="mt-launch-x" type="button" data-mt-launch-close aria-label="팝업 닫기">×</button>
+    <figure class="mt-launch-cover">
+      <img src="assets/hero-christmas-tree.jpg" alt="눈 내리는 겨울 광장 한가운데 선 금빛 크리스마스 트리" width="1600" height="900" decoding="async">
+      <figcaption class="mt-launch-issue">Issue 04 · Winter 2026</figcaption>
+      <span class="mt-launch-cover-rule" aria-hidden="true"></span>
+    </figure>
+    <div class="mt-launch-body">
+      <span class="mt-launch-seal" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="18.3" stroke="currentColor" stroke-width="1"/>
+          <circle cx="20" cy="20" r="14" stroke="currentColor" stroke-width=".55" opacity=".45"/>
+          <path d="M20 6.2 24.5 20 20 33.8 15.5 20Z" stroke="currentColor" stroke-width=".9" stroke-linejoin="round"/>
+          <path d="M20 6.2 24.5 20H15.5Z" fill="currentColor"/>
+          <circle cx="20" cy="20" r="1.5" fill="currentColor"/>
+          <path d="M4.9 20h3.1M32 20h3.1" stroke="currentColor" stroke-width=".9" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="mt-launch-kicker">Grand Opening</span>
+      <p class="mt-launch-domain">mickeytravelnote.kr</p>
+      <h2 class="mt-launch-title" id="mt-launch-title">정식 오픈</h2>
+      <p class="mt-launch-tagline">직접 걸은 도시, <span class="accent">오래 남는 문장</span></p>
+      <p class="mt-launch-desc" id="mt-launch-desc">겨울의 첫 호를 엽니다. 나이아가라폭포의 물안개부터 히로시마의 겨울 아침까지, 직접 걸어 확인한 도시의 이야기를 한 권의 매거진으로 정리했습니다. 잔잔한 겨울 피아노와 함께 천천히 둘러보세요.</p>
+      <div class="mt-launch-actions">
+        <button class="mt-launch-btn primary" type="button" data-mt-launch-music><span class="ic" aria-hidden="true">♪</span>음악과 함께 둘러보기</button>
+        <button class="mt-launch-btn ghost" type="button" data-mt-launch-quiet>조용히 둘러보기</button>
+      </div>
+      <button class="mt-launch-today" type="button" data-mt-launch-today>오늘 하루 보지 않기</button>
+    </div>
+  </section>
+</div>
 
 <header class="site-head">
   <div class="shell">
@@ -943,6 +1051,7 @@
         <span class="ko">여행노트</span>
       </span>
     </a>
+    <span class="head-issue" aria-hidden="true">Issue 04 · Winter 2026</span>
     <nav class="head-nav" aria-label="주요 메뉴">
       <a class="navlink" href="#overseas">해외여행</a>
       <a class="navlink" href="#domestic">국내 · 호캉스</a>
@@ -953,20 +1062,27 @@
   </div>
 </header>
 
+<div class="masthead" aria-hidden="true">
+  <div class="shell">
+    <span>Vol. 04 — Winter 2026</span>
+    <span>Seoul · Hiroshima · Tokyo · Sapporo · Niagara</span>
+    <span>mickeytravelnote.kr</span>
+  </div>
+</div>
 
 <section class="hero">
   <div class="shell">
     <div class="hero-text">
-      <span class="eyebrow">Travel Archive · 2025—26</span>
-      <h1>가본 곳만, <span class="accent">정확하게</span></h1>
-      <p class="lede">나이아가라폭포, 히로시마의 낮과 밤, 도쿄, 삿포로. 그리고 도쿄와 상하이의 디즈니랜드, 서울 명동·장충동과 인천 영종도에서의 하룻밤. 확인한 것만 담았습니다.</p>
+      <span class="eyebrow">Curated by Mickey · Travel Archive</span>
+      <h1><span class="line">직접 걸은 도시,</span><span class="line accent">오래 남는 문장</span></h1>
+      <p class="lede">나이아가라폭포의 물안개, 히로시마의 겨울 아침, 도쿄와 삿포로의 골목, 그리고 서울과 영종도에서의 하룻밤. 다녀온 계절의 결이 남은 풍경과 이동, 머문 자리만 담아 편집한 여행 매거진입니다.</p>
       <div class="hero-actions">
-        <a class="btn solid" href="#overseas">해외여행 가이드 <span class="ar">→</span></a>
+        <a class="btn solid" href="#overseas">이번 호의 이야기 <span class="ar">→</span></a>
         <a class="btn line" href="#domestic">국내 · 호캉스 <span class="ar">→</span></a>
       </div>
       <div class="hero-meta">
-        <div><b>13</b><small>Guides &amp; Notes</small></div>
-        <div><b>183</b><small>Photos</small></div>
+        <div><b>13</b><small>Stories</small></div>
+        <div><b>183</b><small>Photographs</small></div>
         <div><b>22</b><small>Days</small></div>
         <div><b>2025—26</b><small>Season</small></div>
       </div>
@@ -1054,9 +1170,9 @@
   <div class="shell">
     <div class="dh-head" data-reveal>
       <div>
-        <span class="sec-label">Deal Hub · 2026.12</span>
-        <h2 id="dealhub-title">🎁 이달의 여행 할인 · 제휴 특가 허브</h2>
-        <p class="dh-sub">지금 실제로 열려 있는 제휴 특가만 모았습니다. 기간과 적용 조건을 확인하고 바로 연결하세요. 아래 가이드의 예약 버튼과 같은 링크입니다.</p>
+        <span class="sec-label">Hotel &amp; Deals — 2026.12</span>
+        <h2 id="dealhub-title">이달의 호텔 &amp; 특가 편집</h2>
+        <p class="dh-sub">지금 실제로 열려 있는 호텔·티켓·패스 제휴 특가만 골랐습니다. 기간과 적용 조건을 확인하고 바로 연결하세요. 아래 가이드의 예약 버튼과 같은 링크입니다.</p>
       </div>
       <a class="dh-all" href="./deals/">전체 할인 모아보기 <span aria-hidden="true">→</span></a>
     </div>
@@ -1131,6 +1247,7 @@
 
 <div class="ticker" aria-hidden="true">
   <div class="shell">
+    <span class="tlead">In This Issue</span>
     <span><strong>예약 노트</strong> 트립닷컴 12월 할인코드</span>
     <span><strong>히로시마</strong> 2026.12.10 — 12.13 · 3박 4일</span>
     <span>미야지마 · 이쓰쿠시마</span>
@@ -1173,28 +1290,29 @@
     <div class="shell">
       <div class="sec-head" data-reveal>
         <div>
-          <span class="sec-label">01 — Archive</span>
-          <h2>여행 아카이브</h2>
-          <p class="sub">해외는 나이아가라폭포 1박 2일과 히로시마·도쿄·삿포로 기록 여덟 편(히로시마는 계획·밤·러닝·온천·평화기념관 다섯 편), 디즈니랜드 두 편, 국내는 서울 명동·장충동과 인천 영종도 호캉스 네 편. 직접 다녀오고 확인한 것만 정리해, 해외여행과 국내여행 · 호캉스로 나눠 두었습니다.</p>
+          <span class="sec-label">Curated Guides — Issue 04</span>
+          <h2>다녀온 계절의 여행 아카이브</h2>
+          <p class="sub">해외는 나이아가라폭포 1박 2일과 히로시마·도쿄·삿포로 기록 여덟 편(히로시마는 계획·밤·러닝·온천·평화기념관 다섯 편), 디즈니랜드 두 편. 국내는 서울 명동·장충동과 인천 영종도 호캉스 네 편입니다. 직접 걸어 확인한 것만, 해외여행과 국내여행 · 호캉스로 나눠 담았습니다.</p>
         </div>
         <span class="aside">USA &amp; Japan · 2025—26</span>
       </div>
 
       <div class="archive-block" id="overseas">
         <div class="block-head" data-reveal>
-          <span class="bicon" aria-hidden="true">✈️</span>
+          <span class="bnum" aria-hidden="true">01</span>
           <div class="btext">
-            <h3>해외여행</h3>
+            <h3>해외여행 <span class="ben">Overseas</span></h3>
             <p>나이아가라폭포 · 히로시마 낮과 밤 · 평화기념관 · 도쿄 · 삿포로 · 디즈니랜드 두 편</p>
           </div>
           <span class="bcount">10 Notes</span>
         </div>
 
         <div class="guides">
-          <article class="gcard mt-share-card" data-reveal>
+          <article class="gcard is-lead mt-share-card" data-reveal>
             <a class="gmedia" href="./hiroshima-2026/" aria-label="히로시마 가이드 열기">
               <span class="gdate">2026.12.10 — 12.13 · 3박 4일</span>
               <img src="hiroshima-2026/images/castle.jpg" alt="히로시마성 천守각" width="760" height="1013" loading="lazy">
+              <span class="gflag">Featured Story</span>
             </a>
             <button class="mt-share-cardbtn" type="button" data-mt-share-card data-share-title="히로시마 3박 4일 · 동선·이동·맛집 가이드" data-share-desc="2026.12.10~13 · 미야지마 관광 + 천연온천. 시간대별 동선, 전차·페리 타는 법, 맛집 지도 링크." data-share-img="https://mickeytravelnote.kr/hiroshima-2026/images/castle.jpg" data-share-url="https://mickeytravelnote.kr/hiroshima-2026/" aria-label="히로시마 3박 4일 · 동선·이동·맛집 가이드 공유하기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5.5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="18.5" r="2.6"/><path d="M8.4 10.7 15.6 6.8M8.4 13.3l7.2 3.9"/></svg></button>
             <div class="gbody">
@@ -1523,9 +1641,9 @@
 
       <div class="archive-block" id="domestic">
         <div class="block-head" data-reveal>
-          <span class="bicon" aria-hidden="true">🏨</span>
+          <span class="bnum" aria-hidden="true">02</span>
           <div class="btext">
-            <h3>국내여행 · 호캉스</h3>
+            <h3>국내여행 · 호캉스 <span class="ben">Staycation</span></h3>
             <p>서울 명동·남대문과 인천 영종도 — 호텔 가이드와 미식 동선</p>
           </div>
           <span class="bcount">05 Notes</span>
@@ -1751,9 +1869,9 @@
 
   <section class="hub" id="plan">
     <div class="shell">
-      <span class="sec-label">02 — Plan &amp; Book</span>
-      <h2>여행 준비, 예약까지</h2>
-      <p class="lead">여행 전에 한 번씩 열어 보는 링크들.</p>
+      <span class="sec-label">Travel Desk — Plan &amp; Book</span>
+      <h2>다음 여행을 위한 데스크</h2>
+      <p class="lead">항공권부터 숙소, 입장권과 교통패스까지 — 여행 전에 한 번씩 열어 보는 링크들입니다.</p>
 
       <!-- Klook 제휴 검색 위젯 + 신칸센 배너 -->
       <div class="kl-wrap kl-search" id="klook-search">
@@ -1862,6 +1980,7 @@
     <div class="shell">
       <div class="inner" data-reveal>
         <div>
+          <span class="sec-label">Editor’s Note</span>
           <p class="quote">가이드에 담지 못한 풍경은<br><span class="accent">블로그</span>에 이어집니다</p>
           <p>시부야 스카이 옥상의 바람, 미야지마의 아침, 오코노미야키집 앞의 줄, 돌아오는 페리 위에서 찍은 사진까지. 여행 중에 남긴 기록은 네이버 블로그에 씁니다.</p>
         </div>
@@ -1891,7 +2010,7 @@
   </section>
   <section class="mt-share-band" aria-labelledby="mt-share-band-title">
     <div class="mt-share-shell">
-      <span class="mt-share-eyebrow">03 — Share the archive</span>
+      <span class="mt-share-eyebrow">Share The Archive — Issue 04</span>
 
       <div class="mt-share-band-grid">
         <div class="mt-share-preview">
@@ -1902,7 +2021,7 @@
                 <img src="assets/hero-christmas-tree.jpg" alt="눈 내리는 겨울 광장 한가운데 선 금빛 크리스마스 트리" width="1600" height="900" loading="lazy">
               </div>
               <div class="mt-share-preview-body">
-                <span class="mt-share-preview-kicker">Mickey Travel · 가본 곳만, 정확하게</span>
+                <span class="mt-share-preview-kicker">Mickey Travel · 직접 걸은 도시, 오래 남는 문장</span>
                 <span class="mt-share-preview-title">미키 여행노트 <em>· Mickey Travel Notes</em></span>
                 <span class="mt-share-preview-meta">11 Guides · 183 Photos · 2025—26</span>
                 <span class="mt-share-preview-url"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.2 12h17.6M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>mickeytravelnote.kr</span>
@@ -1918,7 +2037,7 @@
           <p class="mt-share-band-line"><span>2025—26 · USA &amp; Japan · Seoul &amp; Incheon · 11 Guides</span></p>
 
           <div class="mt-share-actions" data-mt-share-source
-               data-share-title="미키 여행노트 · 가본 곳만, 정확하게"
+               data-share-title="미키 여행노트 · 직접 걸은 도시, 오래 남는 문장"
                data-share-desc="나이아가라폭포와 히로시마의 낮·밤, 도쿄, 삿포로, 디즈니랜드 두 편과 서울·인천 호캉스 네 편. 직접 다녀오고 확인한 11편의 여행 기록."
                data-share-img="https://mickeytravelnote.kr/assets/hero-christmas-tree.jpg"
                data-share-url="https://mickeytravelnote.kr/">
@@ -1966,7 +2085,7 @@
           </span>
         </div>
         <p style="margin:16px 0 0;font-size:12.5px;line-height:1.9;max-width:26em;color:rgba(247,239,226,.6)">
-          직접 다녀오고 확인한 정보만 정리합니다. 동선·이동·맛집까지, 떠나기 전에 읽는 가이드.
+          직접 걸은 도시, 오래 남는 문장. 다녀오고 확인한 동선·이동·머문 자리만 편집한 여행 매거진.
         </p>
       </div>
       <div class="foot-col">
@@ -2007,6 +2126,8 @@
 <script src="assets/cover-slider.js"></script>
 <script src="assets/share.js"></script>
 <script src="assets/chat-invite.js" defer></script>
+<script src="assets/music-player.js" defer></script>
+<script src="assets/magazine-launch.js" defer></script>
 <script src="assets/christmas-event.js" defer></script>
 <script type="text/javascript">
   /* 클룩 제휴 위젯(검색 위젯·신칸센 배너) 로더 */
