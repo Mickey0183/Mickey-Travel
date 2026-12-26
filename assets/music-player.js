@@ -88,6 +88,18 @@
   function lGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
   function lSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
 
+  /* KO·EN·中文 문구 — assets/i18n.js (MTI18n) 가 있으면 사용, 없으면 한국어 기본값 */
+  function tr(key, fallback, vars) {
+    try {
+      var I = window.MTI18n;
+      if (I && typeof I.t === 'function') {
+        var v = I.t(key, vars || null, fallback);
+        if (v && v !== key) return v;
+      }
+    } catch (e) {}
+    return fallback;
+  }
+
   /* ---------- 저장 / 복원 ---------- */
   function saveState() {
     var t = lastKnownTime;
@@ -382,8 +394,8 @@
     resumeBadge.type = 'button';
     resumeBadge.className = 'mt-music-resume';
     resumeBadge.hidden = true;
-    resumeBadge.setAttribute('aria-label', '음악 이어 듣기 — 여기를 누르거나 화면을 탭하면 이어서 재생됩니다');
-    resumeBadge.textContent = '탭하여 이어 듣기';
+    resumeBadge.setAttribute('aria-label', tr('music.resumeAria', '음악 이어 듣기 — 여기를 누르거나 화면을 탭하면 이어서 재생됩니다'));
+    resumeBadge.textContent = tr('music.resumeBadge', '탭하여 이어 듣기');
     resumeBadge.addEventListener('click', function (e) {
       e.stopPropagation();
       resumeFromGesture();
@@ -400,9 +412,10 @@
     playBtn.classList.toggle('is-pending', waiting);
     playBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
     var t = track();
-    playBtn.setAttribute('aria-label',
-      t.title + ' — ' + (playing ? '일시정지' : '재생') + ' (트랙 ' + (trackIndex + 1) + '/' + PLAYLIST.length + ')');
-    if (stateEl) stateEl.textContent = playing ? '일시정지' : '재생';
+    var stateWord = playing ? tr('music.pause', '일시정지') : tr('music.play', '재생');
+    var trackLabel = tr('music.trackLabel', '트랙 ' + (trackIndex + 1) + '/' + PLAYLIST.length, { n: trackIndex + 1, total: PLAYLIST.length });
+    playBtn.setAttribute('aria-label', t.title + ' — ' + stateWord + ' (' + trackLabel + ')');
+    if (stateEl) stateEl.textContent = stateWord;
     if (resumeBadge) resumeBadge.hidden = !waiting;
   }
 
@@ -430,12 +443,12 @@
     pill.className = 'mt-music';
     pill.setAttribute('data-mt-music', '');
     pill.setAttribute('role', 'group');
-    pill.setAttribute('aria-label', 'mickeytravelnote 플레이리스트 음악 플레이어');
+    pill.setAttribute('aria-label', tr('music.playerAria', 'mickeytravelnote 플레이리스트 음악 플레이어'));
 
     prevBtn = document.createElement('button');
     prevBtn.type = 'button';
     prevBtn.className = 'mt-music-skip mt-music-prev';
-    prevBtn.setAttribute('aria-label', '이전 곡');
+    prevBtn.setAttribute('aria-label', tr('music.prev', '이전 곡'));
     prevBtn.innerHTML = SVG_PREV;
     prevBtn.addEventListener('click', prev);
 
@@ -456,7 +469,7 @@
     nextBtn = document.createElement('button');
     nextBtn.type = 'button';
     nextBtn.className = 'mt-music-skip mt-music-next';
-    nextBtn.setAttribute('aria-label', '다음 곡');
+    nextBtn.setAttribute('aria-label', tr('music.next', '다음 곡'));
     nextBtn.innerHTML = SVG_NEXT;
     nextBtn.addEventListener('click', next);
 
@@ -502,6 +515,18 @@
     if (wantsPlaying) play(FADE_IN_RESUME_MS);
     else render();
   }
+
+  /* ---------- 언어 전환 (KO·EN·中文) — 배지·버튼 문구 갱신 ---------- */
+  document.addEventListener('mti18n:change', function () {
+    if (resumeBadge) {
+      resumeBadge.textContent = tr('music.resumeBadge', '탭하여 이어 듣기');
+      resumeBadge.setAttribute('aria-label', tr('music.resumeAria', '음악 이어 듣기 — 여기를 누르거나 화면을 탭하면 이어서 재생됩니다'));
+    }
+    if (pill) pill.setAttribute('aria-label', tr('music.playerAria', 'mickeytravelnote 플레이리스트 음악 플레이어'));
+    if (prevBtn) prevBtn.setAttribute('aria-label', tr('music.prev', '이전 곡'));
+    if (nextBtn) nextBtn.setAttribute('aria-label', tr('music.next', '다음 곡'));
+    render();
+  });
 
   /* ---------- 저장 시점 ---------- */
   window.addEventListener('pagehide', saveState);
