@@ -329,6 +329,20 @@
   .ww-nav-a.is-active{color:var(--navy);font-weight:700}
   .ww-nav-a.is-active::after{transform:scaleX(1)}
   .ww-head-cta{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+  /* 공유하기 — 헤더 아이콘 버튼 (넓은 PC 화면 · 좁은 화면은 모바일 메뉴와 히어로의 '공유하기' 글자 버튼) */
+  .ww-sharebtn{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:42px;height:42px;padding:0;border:1px solid var(--hair);border-radius:2px;background:transparent;
+    color:var(--navy);cursor:pointer;
+    transition:background .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease);
+  }
+  .ww-sharebtn svg{width:17px;height:17px;flex:0 0 auto;display:block;color:var(--terra);transition:color .3s var(--ease)}
+  .ww-sharebtn:hover{background:var(--terra);border-color:var(--terra);color:#FBF6EC}
+  .ww-sharebtn:hover svg{color:#FBF6EC}
+  .ww-sharebtn:focus-visible{outline:2px solid var(--terra);outline-offset:2px}
+  @media (max-width:1220px){
+    .ww-head .ww-head-cta .ww-sharebtn{display:none}
+  }
 
   .ww-burger{
     display:none;place-items:center;width:44px;height:44px;padding:0;
@@ -346,6 +360,12 @@
     padding:15px 4px;border-bottom:1px solid var(--hair-soft);font-family:var(--serif-ko);font-size:16px;font-weight:500;color:var(--navy);}
   .ww-mobile a span.ar{color:var(--terra);font-size:13px}
   .ww-mobile a.is-active{color:var(--terra)}
+  .ww-mobile button.ww-mobile-share{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;
+    padding:15px 4px;border:0;border-bottom:1px solid var(--hair-soft);border-radius:0;background:none;
+    text-align:left;cursor:pointer;font-family:var(--serif-ko);font-size:16px;font-weight:500;color:var(--terra);
+  }
+  .ww-mobile button.ww-mobile-share .ar{color:var(--terra);font-size:13px}
 
   /* ============================================================
      HERO — magazine cover: big photo left, copy + ferry sketch right
@@ -392,6 +412,8 @@
   }
   .ww-lede-line{display:inline}
   .ww-hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:clamp(22px,2.2vw,32px)}
+  .ww-hero-share{background:none;border-top:0;border-left:0;border-right:0;cursor:pointer;font-family:var(--serif-ko)}
+  .ww-hero-share svg{width:15px;height:15px;flex:0 0 auto;display:block;color:var(--terra)}
 
   .paper-ferry{margin-top:auto;padding-top:clamp(16px,2vw,26px);display:flex;justify-content:flex-end}
   .paper-ferry-frame{
@@ -773,23 +795,6 @@
   .mt-share-cardbtn:focus-visible{outline:2px solid var(--terra);outline-offset:2px}
 
   /* ============================================================
-     LAUNCH POPUP — align shared asset to paper palette
-     ============================================================ */
-  .mt-launch{
-    --ln-paper:#F5F0E6;--ln-paper-2:#EFE8DA;--ln-ink:#162133;--ln-ink-2:#3C4656;
-    --ln-muted:#6E6B62;--ln-line:rgba(22,33,51,.16);--ln-line-2:rgba(22,33,51,.34);--ln-accent:#8C4A32;--ln-cream:#F5F0E6;
-  }
-  .mt-launch-btn{border-radius:2px}
-  .mt-launch-btn.primary{background:var(--navy);color:#F5F0E6;border-color:var(--navy)}
-  .mt-launch-btn.primary:hover{background:var(--terra);border-color:var(--terra);color:#FBF6EC}
-  .mt-launch-btn.ghost{border-color:rgba(22,33,51,.36);color:var(--navy)}
-  .mt-launch-btn.ghost:hover{border-color:var(--navy);background:rgba(22,33,51,.05)}
-  .mt-launch-today{border-bottom-color:rgba(22,33,51,.36)}
-  .mt-launch .mt-launch-title{font-family:var(--display);font-weight:400;font-size:clamp(28px,3.1vw,40px);line-height:1.24;letter-spacing:-.04em;word-break:keep-all}
-  .mt-launch .mt-launch-desc{line-height:1.9}
-  .mt-launch .mt-launch-sign{display:inline-block;margin-top:10px;font-family:var(--ln-serif-ko);color:var(--terra);letter-spacing:.02em}
-
-  /* ============================================================
      FOOTER — back cover, midnight navy + crest emblem
      ============================================================ */
   .site-footer{
@@ -933,34 +938,22 @@
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 
-<!-- 정식 오픈 매거진 팝업 — assets/magazine-launch.js · assets/magazine-launch.css -->
+<!-- 정식 오픈 팝업 "드디어 사이트 오픈!" — assets/magazine-launch.js · assets/magazine-launch.css -->
 <div class="mt-launch" data-mt-launch hidden>
   <div class="mt-launch-veil" data-mt-launch-veil data-mt-launch-close aria-hidden="true"></div>
   <section class="mt-launch-card" data-mt-launch-card role="dialog" aria-modal="true" aria-labelledby="mt-launch-title" aria-describedby="mt-launch-desc" tabindex="-1">
     <button class="mt-launch-x" type="button" data-mt-launch-close aria-label="팝업 닫기">×</button>
-    <figure class="mt-launch-cover">
-      <img src="assets/hero-christmas-tree.jpg" alt="눈 내리는 겨울 광장 한가운데 선 금빛 크리스마스 트리" width="1600" height="900" decoding="async">
-      <figcaption class="mt-launch-issue">Issue 04 · Winter 2026</figcaption>
-      <span class="mt-launch-cover-rule" aria-hidden="true"></span>
+    <figure class="mt-launch-art">
+      <img src="assets/grand-opening-bg.jpg" alt="손을 흔들며 환하게 웃는 세 명의 여행자와 색종이·우표·나침반 일러스트" width="1200" height="675" decoding="async" fetchpriority="high">
     </figure>
-    <div class="mt-launch-body">
-      <span class="mt-launch-seal" aria-hidden="true">
-        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="20" cy="20" r="18.3" stroke="currentColor" stroke-width="1"/>
-          <circle cx="20" cy="20" r="14" stroke="currentColor" stroke-width=".55" opacity=".45"/>
-          <path d="M20 6.2 24.5 20 20 33.8 15.5 20Z" stroke="currentColor" stroke-width=".9" stroke-linejoin="round"/>
-          <path d="M20 6.2 24.5 20H15.5Z" fill="currentColor"/>
-          <circle cx="20" cy="20" r="1.5" fill="currentColor"/>
-          <path d="M4.9 20h3.1M32 20h3.1" stroke="currentColor" stroke-width=".9" stroke-linecap="round"/>
-        </svg>
-      </span>
-      <span class="mt-launch-kicker">Grand Opening</span>
-      <p class="mt-launch-domain">mickeytravelnote.kr</p>
-      <h2 class="mt-launch-title" id="mt-launch-title">미키 여행노트를 엽니다</h2>
-      <p class="mt-launch-desc" id="mt-launch-desc">여행은 계획하는 순간부터 시작된다고 믿습니다.<br>첫 자유여행을 준비하는 분들을 위해 직접 다녀온 일정과 길 찾는 방법을 나눕니다.<br><span class="mt-launch-sign">— 미키</span></p>
+    <div class="mt-launch-copy">
+      <p class="mt-launch-eyebrow">GRAND OPENING · 2026</p>
+      <h2 class="mt-launch-title" id="mt-launch-title"><span class="mt-launch-title-brand">미키 여행노트</span><span class="mt-launch-title-main">드디어 사이트 오픈!</span></h2>
+      <p class="mt-launch-desc" id="mt-launch-desc">직접 다녀온 자유여행 가이드 15편과 여행 특가·할인코드를 한곳에 담았어요.</p>
       <div class="mt-launch-actions">
         <button class="mt-launch-btn primary" type="button" data-mt-launch-music><span class="ic" aria-hidden="true">♪</span>음악과 함께 둘러보기</button>
         <button class="mt-launch-btn ghost" type="button" data-mt-launch-quiet>조용히 둘러보기</button>
+        <button class="mt-launch-btn share" type="button" data-mt-launch-share data-share-title="미키 여행노트 · 직접 걸은 도시, 오래 남는 문장" data-share-desc="나이아가라폭포와 히로시마의 낮·밤, 도쿄, 삿포로, 디즈니랜드 두 편과 서울·인천 호캉스 네 편. 직접 다녀오고 확인한 15편의 여행 기록." data-share-url="https://mickeytravelnote.kr/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5.5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="18.5" r="2.6"/><path d="M8.4 10.7 15.6 6.8M8.4 13.3l7.2 3.9"/></svg>공유하기</button>
       </div>
       <button class="mt-launch-today" type="button" data-mt-launch-today>오늘 하루 보지 않기</button>
     </div>
@@ -991,6 +984,7 @@
         <span class="ww-lang-sep" aria-hidden="true">·</span>
         <button class="ww-lang-btn" type="button" data-set-lang="zh" lang="zh-CN" aria-pressed="false">中文</button>
       </div>
+      <button class="ww-sharebtn" type="button" data-mt-share-quick data-share-title="미키 여행노트 · 직접 걸은 도시, 오래 남는 문장" data-share-desc="나이아가라폭포와 히로시마의 낮·밤, 도쿄, 삿포로, 디즈니랜드 두 편과 서울·인천 호캉스 네 편. 직접 다녀오고 확인한 15편의 여행 기록." data-share-url="https://mickeytravelnote.kr/" aria-label="미키 여행노트 공유하기" title="공유하기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5.5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="18.5" r="2.6"/><path d="M8.4 10.7 15.6 6.8M8.4 13.3l7.2 3.9"/></svg></button>
       <a class="ww-btn ww-btn--sm ww-btn--outline" href="#deals">예약 혜택 보기</a>
       <button class="ww-burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="ww-mobile-menu">
         <svg class="ic-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -1004,6 +998,7 @@
     <a href="#staycation">호텔 &amp; 호캉스 <span class="ar" aria-hidden="true">→</span></a>
     <a href="#deals">여행 특가 <span class="ar" aria-hidden="true">→</span></a>
     <a href="#guestbook">방명록 <span class="ar" aria-hidden="true">→</span></a>
+    <button class="ww-mobile-share" type="button" data-mt-share-quick data-share-title="미키 여행노트 · 직접 걸은 도시, 오래 남는 문장" data-share-desc="나이아가라폭포와 히로시마의 낮·밤, 도쿄, 삿포로, 디즈니랜드 두 편과 서울·인천 호캉스 네 편. 직접 다녀오고 확인한 15편의 여행 기록." data-share-url="https://mickeytravelnote.kr/"><span>공유하기</span><span class="ar" aria-hidden="true">↗</span></button>
     <div class="ww-mobile-lang">
       <span class="ww-mobile-lang-label" data-mti="lang.menuLabel">언어</span>
       <div class="ww-lang ww-lang--menu" role="group" aria-label="언어 선택" data-lang-group>
@@ -1034,6 +1029,7 @@
         <div class="ww-hero-actions">
           <a class="ww-btn" href="#regions">자유여행 가이드 보기 <span aria-hidden="true">→</span></a>
           <a class="ww-textlink" href="#deals">여행 특가·혜택 <span aria-hidden="true">→</span></a>
+          <button class="ww-textlink ww-hero-share" type="button" data-mt-share-quick data-share-title="미키 여행노트 · 직접 걸은 도시, 오래 남는 문장" data-share-desc="나이아가라폭포와 히로시마의 낮·밤, 도쿄, 삿포로, 디즈니랜드 두 편과 서울·인천 호캉스 네 편. 직접 다녀오고 확인한 15편의 여행 기록." data-share-url="https://mickeytravelnote.kr/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5.5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="18.5" r="2.6"/><path d="M8.4 10.7 15.6 6.8M8.4 13.3l7.2 3.9"/></svg>공유하기</button>
         </div>
         <div class="paper-ferry" aria-hidden="true"><span class="paper-ferry-frame"><img src="assets/ferry-sketch.png" alt="" width="1344" height="756" loading="lazy" decoding="async"></span></div>
       </div>
@@ -2146,6 +2142,20 @@
       setActive(active);
     }, { rootMargin: '-38% 0px -55% 0px', threshold: 0 });
     secs.forEach(function (s) { if (s) io.observe(s); });
+  })();
+
+  /* 헤더 공유 아이콘 버튼의 aria-label·title — KO·EN·中文 */
+  (function () {
+    var btn = document.querySelector('.ww-sharebtn');
+    if (!btn) return;
+    function label() {
+      var i = window.MTI18n;
+      var txt = (i && typeof i.t === 'function') ? i.t('share.aria', '미키 여행노트 공유하기') : '미키 여행노트 공유하기';
+      btn.setAttribute('aria-label', txt);
+      btn.setAttribute('title', txt);
+    }
+    document.addEventListener('mti18n:change', label);
+    label();
   })();
 </script>
 </body>

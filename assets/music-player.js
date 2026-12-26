@@ -313,6 +313,21 @@
     else play();
   }
 
+  /* '이어 듣기'(자동재생 차단 → 첫 탭 대기)만 조용히 해제한다.
+     실제로 소리가 나고 있으면 건드리지 않는다. 정식 오픈 팝업을 X·배경·Esc 로 닫을 때 사용. */
+  function cancelResume() {
+    if (isPlaying()) return;
+    playToken++;
+    wantsPlaying = false;
+    pendingResume = false;
+    resumeInFlight = false;
+    hideResumeBadge();
+    cancelFade();
+    try { if (audio) { audio.pause(); audio.volume = 0; } } catch (e) {}
+    render();
+    saveState();
+  }
+
   function isPlaying() {
     return !!(audio && !audio.paused && !audio.ended);
   }
@@ -364,8 +379,12 @@
   function onFirstGesture(e) {
     if (!pendingResume) { disarmResumeGesture(); return; }
     var t = e && e.target;
+    var el = t && t.nodeType === 1 ? t : (t && t.parentNode);
     /* 플레이어 버튼·배지 자체는 각자 클릭 핸들러가 재생을 시작한다 */
-    if (t && t.nodeType === 1 && t.closest && (t.closest('[data-mt-music]') || t.closest('.mt-music-resume'))) return;
+    if (el && el.closest && (el.closest('[data-mt-music]') || el.closest('.mt-music-resume'))) return;
+    /* 정식 오픈 팝업 안의 클릭은 '이어 듣기' 제스처로 보지 않는다.
+       (팝업의 '조용히 둘러보기' 클릭이 닫히는 순간 음악을 재생시켜 버리던 버그) */
+    if (el && el.closest && el.closest('[data-mt-launch]')) return;
     resumeFromGesture();
   }
 
@@ -606,6 +625,7 @@
   window.MTMusic = {
     play: function () { return play(); },
     pause: pause,
+    cancelResume: cancelResume,
     toggle: toggle,
     next: next,
     prev: prev,

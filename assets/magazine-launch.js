@@ -1,13 +1,17 @@
 /* ============================================================
-   mickeytravelnote.kr · 정식 오픈 매거진 팝업
+   mickeytravelnote.kr · Grand Opening 팝업 ("드디어 사이트 오픈!")
    Mickey-Travel 대문 — index.html 안의 [data-mt-launch] 마크업과 함께 씁니다.
 
    - 첫 방문(세션)에 한 번 자동으로 뜹니다. '오늘 하루 보지 않기'는 KST 날짜 기준 localStorage 저장.
    - ?launch=1 쿼리로는 저장값과 상관없이 언제든 테스트할 수 있습니다.
-   - '음악과 함께 둘러보기' → window.MTMusic.play() 호출 후 닫힘 (assets/music-player.js)
-   - '조용히 둘러보기' / X / 배경 클릭 / Esc → 소리 없이 닫힘
+   - 버튼 4개
+       · '음악과 함께 둘러보기' → window.MTMusic.play() 호출 후 팝업 닫힘
+       · '조용히 둘러보기'       → window.MTMusic.pause() 로 음악을 끄고 닫힘 (닫힌 뒤에도 재생되지 않음)
+       · '공유하기'              → window.MTShare.quickShare(): Web Share API 우선, 미지원 PC 는
+                                   https://mickeytravelnote.kr/ 링크 복사 + '링크를 복사했어요!' 토스트
+       · '오늘 하루 보지 않기'   → localStorage 저장 후 닫힘
+   - X / 배경 클릭 / Esc → 조용히 닫힘. 이때도 '이어 듣기' 대기 중이던 음악은 시작되지 않게 정리합니다.
    - 닫히면 document 에 'mtlaunch:closed' 이벤트를 보냅니다.
-     (assets/christmas-event.js 의 산타버스 팝업이 이 신호를 기다렸다가 뜹니다.)
    ============================================================ */
 (function () {
   'use strict';
@@ -35,6 +39,26 @@
 
   function forced() {
     try { return /(^|[?&])launch=1(&|$)/.test(window.location.search); } catch (e) { return false; }
+  }
+
+  /* ---------- 음악 — '조용히 둘러보기' 버그 수정 ----------
+     이전 버그: 예전 방문에서 음악을 켜 두었으면(localStorage isPlaying:true) 페이지가 뜰 때
+     MTMusic 이 '이어 듣기'를 시도하다 자동재생 차단(NotAllowedError)을 받고
+     "첫 탭/클릭이면 이어서 재생" 대기 상태(pendingResume)로 들어갑니다.
+     그 상태에서 팝업의 '조용히 둘러보기'를 누르면, 그 클릭이 '첫 탭'으로 잡혀
+     팝업이 닫히는 순간 음악이 재생되기 시작했습니다.
+     → (1) music-player.js 의 첫 탭 감지가 팝업 안 클릭은 무시하고
+        (2) 조용히 닫는 모든 경로에서 MTMusic.pause()(또는 cancelResume())로 대기를 해제합니다. */
+  function musicPause() {
+    try {
+      if (window.MTMusic && typeof window.MTMusic.pause === 'function') window.MTMusic.pause();
+    } catch (e) {}
+  }
+  function musicCancelResume() {
+    try {
+      if (window.MTMusic && typeof window.MTMusic.cancelResume === 'function') window.MTMusic.cancelResume();
+      else if (window.MTMusic && typeof window.MTMusic.pause === 'function' && !window.MTMusic.isPlaying()) window.MTMusic.pause();
+    } catch (e) {}
   }
 
   function open() {
@@ -83,12 +107,43 @@
     return list;
   }
 
+  /* ---------- 공유하기 — share.js 의 같은 헬퍼 재사용 ---------- */
+  function doShare(btn) {
+    var share = window.MTShare;
+    if (share && typeof share.quickShare === 'function') {
+      var p = share.quickShare(btn);
+      if (p && typeof p.then === 'function') {
+        p.then(function (result) {
+          /* 기기의 공유 시트에서 실제로 공유를 마쳤을 때만 팝업을 닫는다 (취소·복사는 열어 둔 채 토스트) */
+          if (result === 'shared') close('share');
+        }, function () {});
+      }
+      return;
+    }
+    /* share.js 가 없을 때의 최소 대체 — 링크 복사 + 토스트 */
+    var url = (btn && btn.getAttribute('data-share-url')) || 'https://mickeytravelnote.kr/';
+    var done = function () {
+      if (share && typeof share.toast === 'function') share.toast('링크를 복사했어요!');
+    };
+    try {
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(done, function () {});
+      else {
+        var ta = document.createElement('textarea');
+        ta.value = url; ta.style.cssText = 'position:fixed;top:0;left:-9999px;opacity:0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta); done();
+      }
+    } catch (e) {}
+  }
+
   /* ---------- 이벤트 ---------- */
   root.addEventListener('click', function (e) {
     var t = e.target && e.target.nodeType === 1 ? e.target : (e.target && e.target.parentNode);
     if (!t || !t.closest) return;
 
     if (t.closest('[data-mt-launch-music]')) {
+      /* 사용자가 고른 '음악과 함께' — 대기 상태가 아니라 실제 재생을 시작하고 닫는다 */
       if (window.MTMusic && typeof window.MTMusic.play === 'function') {
         try { window.MTMusic.play(); } catch (err) {}
       }
@@ -97,15 +152,22 @@
       return;
     }
     if (t.closest('[data-mt-launch-quiet]')) {
+      musicPause();               /* 음악이 꺼진 채로 유지 — 재생 상태 저장까지 false 로 */
       close('quiet');
+      return;
+    }
+    if (t.closest('[data-mt-launch-share]')) {
+      doShare(t.closest('[data-mt-launch-share]'));
       return;
     }
     if (t.closest('[data-mt-launch-today]')) {
       lSet(HIDE_KEY, kstToday());
+      musicCancelResume();
       close('today');
       return;
     }
     if (t.closest('[data-mt-launch-close]') || t === root.querySelector('[data-mt-launch-veil]')) {
+      musicCancelResume();
       close('close');
     }
   });
@@ -114,6 +176,7 @@
     if (!isOpen) return;
     if (e.key === 'Escape' || e.key === 'Esc') {
       e.preventDefault();
+      musicCancelResume();
       close('esc');
       return;
     }
@@ -133,7 +196,6 @@
   });
 
   /* ---------- 노출 판단 ---------- */
-  /* christmas-event.js 가 이 값을 보고, 정식 오픈 팝업 뒤로 산타버스 팝업을 미룹니다. */
   var testMode = forced();
   if (testMode) sDel(SESSION_KEY);
   var hideToday = lGet(HIDE_KEY) === kstToday();

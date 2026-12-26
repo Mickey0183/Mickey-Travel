@@ -26,6 +26,17 @@
   var toastTimer = null;
 
   /* ---------------------------------------------------------------- utils */
+  /* KO·EN·中文 문구 — assets/i18n.js (MTI18n) 가 있으면 사용, 없으면 한국어 기본값 */
+  function tr(key, fallback) {
+    try {
+      var I = window.MTI18n;
+      if (I && typeof I.t === 'function') {
+        var v = I.t(key, fallback);
+        if (v && v !== key) return v;
+      }
+    } catch (e) {}
+    return fallback;
+  }
   function esc(s) {
     return String(s == null ? '' : s)
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -168,7 +179,7 @@
     if (svg) svg.outerHTML = ICON.check;
     if (label) {
       if (!btn.dataset.mtLabel) btn.dataset.mtLabel = label.textContent;
-      label.textContent = '복사됨';
+      label.textContent = tr('share.copiedBtn', '복사됨');
     }
     clearTimeout(btn._mtTimer);
     btn._mtTimer = setTimeout(function () {
@@ -192,10 +203,10 @@
     }
     if (action === 'copy') {
       copyText(data.url).then(function () {
-        toast('링크가 복사되었습니다');
+        toast(tr('share.copied', '링크를 복사했어요!'));
         flashCopied(btn);
       }).catch(function () {
-        toast('복사가 되지 않았습니다. 주소를 직접 선택해 주세요.');
+        toast(tr('share.copyFail', '복사가 되지 않았습니다. 주소를 직접 선택해 주세요.'));
       });
       return;
     }
@@ -208,6 +219,42 @@
       openIntent('https://share.naver.com/web/shareView?url=' + encodeURIComponent(data.url) +
         '&title=' + encodeURIComponent(data.title));
     }
+  }
+
+  /* ------------------------------------------------------------ quick share */
+  /* 한 번에 보내기 — Web Share API(navigator.share) 우선, 미지원 PC 브라우저는 링크 복사 + 토스트.
+     결과를 Promise 로 돌려준다: 'shared' | 'copied' | 'cancelled' | 'failed'
+     - 정식 오픈 팝업의 '공유하기', 헤더·모바일 메뉴·히어로의 [data-mt-share-quick] 버튼이 함께 씁니다. */
+  function copyAndToast(url) {
+    return copyText(url).then(function () {
+      toast(tr('share.copied', '링크를 복사했어요!'));
+      return 'copied';
+    }, function () {
+      toast(tr('share.copyFail', '복사가 되지 않았습니다. 주소를 직접 선택해 주세요.'));
+      return 'failed';
+    });
+  }
+
+  function quickShare(el) {
+    var data = resolve(el || null);
+    var url = data.url || SITE;
+    if (nativeAvailable(data)) {
+      try {
+        var p = navigator.share({ title: data.title, text: data.desc, url: url });
+        if (p && typeof p.then === 'function') {
+          return p.then(function () {
+            return 'shared';
+          }, function (err) {
+            if (err && err.name === 'AbortError') return 'cancelled';
+            return copyAndToast(url);
+          });
+        }
+        return Promise.resolve('shared');
+      } catch (e) {
+        return copyAndToast(url);
+      }
+    }
+    return copyAndToast(url);
   }
 
   /* --------------------------------------------------------------- modal */
@@ -344,6 +391,12 @@
       closeModal();
       return;
     }
+    var quick = t.closest('[data-mt-share-quick]');
+    if (quick) {
+      e.preventDefault();
+      quickShare(quick);
+      return;
+    }
     var opener = t.closest('[data-mt-share-card],[data-mt-share-page]');
     if (opener) {
       e.preventDefault();
@@ -376,6 +429,8 @@
     open: openModal,
     close: closeModal,
     toast: toast,
+    quickShare: quickShare,
+    copy: copyText,
     site: SITE
   };
 })();
