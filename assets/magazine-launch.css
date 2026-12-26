@@ -296,7 +296,7 @@ html.mt-launch-lock body { overflow: hidden; }
 .mt-music{
   position: fixed;
   right: 16px;
-  bottom: 66px; /* 카톡 특가방 독(.mt-chat-dock, bottom:16px) 위에 쌓입니다 */
+  bottom: 24px;
   z-index: 72;
   display: flex;
   align-items: center;
@@ -398,7 +398,7 @@ html.mt-launch-lock body { overflow: hidden; }
   .mt-launch-btn{ padding: 13px 14px; font-size: 13px; }
   .mt-launch-today{ margin-top: 11px; font-size: 11px; }
 
-  .mt-music{ right: 12px; bottom: 60px; }
+  .mt-music{ right: 12px; bottom: 20px; }
   .mt-music-btn{ padding: 8px 12px 8px 10px; gap: 7px; }
   .mt-music-name{ display: none; }
   .mt-music-name-short{ display: inline; font-size: 12.4px; }
