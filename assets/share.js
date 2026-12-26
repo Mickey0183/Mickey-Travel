@@ -8,7 +8,7 @@
 (function () {
   'use strict';
 
-  var SITE = 'https://mickey0183.github.io/Mickey-Travel/';
+  var SITE = 'https://mickeytravelnote.kr/';
 
   var ICON = {
     share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5.5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="18.5" r="2.6"/><path d="M8.4 10.7 15.6 6.8M8.4 13.3l7.2 3.9"/></svg>',
@@ -240,7 +240,7 @@
                 '<span class="mt-share-mark">N</span>네이버</button>' +
             '</div>' +
           '</div>' +
-          '<p class="mt-share-dialog-note">공유 링크는 mickey0183.github.io 주소로 열립니다. ' +
+          '<p class="mt-share-dialog-note">공유 링크는 mickeytravelnote.kr 주소로 열립니다. ' +
             '직접 다녀오고 확인한 기록만 담았습니다.</p>' +
         '</div>' +
       '</div>';
