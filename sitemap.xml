@@ -24,6 +24,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+
+  <url>
+    <loc>https://mickeytravelnote.kr/qingdao-2025/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
   <url>
     <loc>https://mickeytravelnote.kr/lescape-hocance/</loc>
     <lastmod>2026-12-06</lastmod>
