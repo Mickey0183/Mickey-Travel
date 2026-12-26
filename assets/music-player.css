@@ -1,0 +1,230 @@
+/* ============================================================
+   mickeytravelnote.kr · 플레이리스트 음악 플레이어 (.mt-music)
+   assets/music-player.js 가 만드는 우측 하단 알약형 컨트롤 전용 스타일.
+   딥 네이비 × 샴페인 골드 × 웜 아이보리 (PR #48 톤) — 모든 페이지 공용.
+   이전(‹) · 재생/일시정지 · 다음(›) + 트랙 번호(1/2) · 곡명.
+   ============================================================ */
+.mt-music{
+  position: fixed;
+  right: 16px;
+  bottom: 24px;
+  z-index: 72;
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  max-width: calc(100vw - 24px);
+  padding: 5px 12px 5px 5px;
+  border-radius: 999px;
+  border: 1px solid rgba(184,147,82,.55);
+  background: rgba(250,248,244,.94);
+  -webkit-backdrop-filter: saturate(140%) blur(14px);
+  backdrop-filter: saturate(140%) blur(14px);
+  color: #101B2D;
+  box-shadow: 0 16px 32px -22px rgba(16,27,45,.7), 0 2px 6px -4px rgba(16,27,45,.22);
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", system-ui, "Malgun Gothic", sans-serif;
+  font-size: 11.6px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: .01em;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+.mt-music *,
+.mt-music *::before,
+.mt-music *::after{ box-sizing: border-box; }
+
+.mt-music button{
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 이전 / 다음 — 슬림한 라운드 버튼, 2곡이어도 끊김 없이 순환 */
+.mt-music-skip{
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 50%;
+  color: #142136;
+  line-height: 0;
+  transition: background .25s ease, color .25s ease, transform .25s ease;
+}
+.mt-music-skip svg{ display: block; width: 14px; height: 14px; }
+.mt-music-skip:hover{ background: rgba(184,147,82,.16); color: #8E6A2E; }
+.mt-music-skip:active{ transform: scale(.94); }
+.mt-music-skip:focus-visible{ outline: 2px solid #B89352; outline-offset: 2px; }
+
+/* 재생 / 일시정지 — 이퀄라이저 + 곡명 + 상태 */
+.mt-music-btn{
+  flex: 0 1 auto;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 999px;
+  color: #101B2D;
+  font-size: 11.6px;
+  font-weight: 600;
+  letter-spacing: .01em;
+  line-height: 1;
+  transition: color .25s ease;
+}
+.mt-music-btn:hover{ color: #8E6A2E; }
+.mt-music-btn:focus-visible{ outline: 2px solid #B89352; outline-offset: 2px; }
+
+.mt-music-eq{
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  width: 14px;
+  height: 13px;
+  flex: 0 0 auto;
+}
+.mt-music-eq i{
+  display: block;
+  width: 2.5px;
+  height: 4px;
+  border-radius: 2px;
+  background: #B89352;
+  opacity: .55;
+  transform-origin: bottom;
+  transition: height .3s ease, opacity .3s ease;
+}
+.mt-music-btn.is-playing .mt-music-eq i{ opacity: 1; animation: mtMusicEq 1.05s ease-in-out infinite; }
+.mt-music-btn.is-playing .mt-music-eq i:nth-child(1){ animation-delay: -.2s; }
+.mt-music-btn.is-playing .mt-music-eq i:nth-child(2){ animation-delay: -.55s; animation-duration: .9s; }
+.mt-music-btn.is-playing .mt-music-eq i:nth-child(3){ animation-delay: -.1s; animation-duration: 1.2s; }
+.mt-music-btn.is-playing .mt-music-eq i:nth-child(4){ animation-delay: -.7s; animation-duration: .98s; }
+@keyframes mtMusicEq{
+  0%, 100% { height: 3px; }
+  50% { height: 13px; }
+}
+
+.mt-music-name,
+.mt-music-name-short{
+  font-family: "Cormorant Garamond", "Noto Serif KR", Georgia, serif;
+  font-style: italic;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: .01em;
+  color: #101B2D;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 200px;
+}
+.mt-music-name-short{ display: none; max-width: 112px; }
+
+.mt-music-state{
+  font-size: 10.4px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  color: #6F7480;
+  white-space: nowrap;
+}
+.mt-music-btn.is-playing .mt-music-state,
+.mt-music-btn.is-pending .mt-music-state{ color: #8E6A2E; }
+
+.mt-music-div{
+  width: 1px;
+  height: 12px;
+  margin: 0 8px 0 4px;
+  background: rgba(184,147,82,.55);
+  flex: 0 0 auto;
+}
+.mt-music-count{
+  flex: 0 0 auto;
+  padding-right: 2px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: .03em;
+  color: #6F7480;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.mt-music-count b{ color: #8E6A2E; font-weight: 600; }
+
+/* 모바일 자동재생 차단 시 — 첫 탭으로 이어 듣기 안내 배지 */
+.mt-music-resume{
+  position: fixed;
+  right: 16px;
+  bottom: 80px;
+  z-index: 73;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  max-width: calc(100vw - 24px);
+  margin: 0;
+  padding: 9px 14px 9px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(227,201,143,.85);
+  background: linear-gradient(180deg, #D9BE86 0%, #B89352 100%);
+  color: #101B2D;
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", system-ui, "Malgun Gothic", sans-serif;
+  font-size: 11.6px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 14px 28px -16px rgba(16,27,45,.65), 0 0 0 0 rgba(201,169,110,.55);
+  animation: mtMusicPulse 2.4s ease-out infinite;
+  -webkit-tap-highlight-color: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.mt-music-resume[hidden]{ display: none !important; }
+.mt-music-resume::before{
+  content: "♪";
+  display: inline-block;
+  font-size: 12px;
+  line-height: 1;
+  color: #101B2D;
+}
+.mt-music-resume:hover{ background: linear-gradient(180deg, #E3C98F 0%, #C9A96E 100%); }
+.mt-music-resume:focus-visible{ outline: 2px solid #101B2D; outline-offset: 2px; }
+@keyframes mtMusicPulse{
+  0% { box-shadow: 0 14px 28px -16px rgba(16,27,45,.65), 0 0 0 0 rgba(201,169,110,.55); }
+  70% { box-shadow: 0 14px 28px -16px rgba(16,27,45,.65), 0 0 0 10px rgba(201,169,110,0); }
+  100% { box-shadow: 0 14px 28px -16px rgba(16,27,45,.65), 0 0 0 0 rgba(201,169,110,0); }
+}
+
+/* ---------- 모바일 ---------- */
+@media (max-width: 600px){
+  .mt-music{ right: 12px; bottom: 20px; padding: 4px 10px 4px 4px; gap: 0; }
+  .mt-music-skip{ width: 24px; height: 24px; }
+  .mt-music-skip svg{ width: 13px; height: 13px; }
+  .mt-music-btn{ gap: 6px; height: 28px; padding: 0 5px; }
+  .mt-music-name{ display: none; }
+  .mt-music-name-short{ display: inline; font-size: 13px; max-width: 96px; }
+  .mt-music-state{ font-size: 9.4px; letter-spacing: .04em; }
+  .mt-music-div{ margin: 0 6px 0 2px; }
+  .mt-music-count{ font-size: 11.5px; }
+  .mt-music-resume{ right: 12px; bottom: 68px; padding: 8px 12px 8px 10px; font-size: 11px; }
+}
+
+/* ---------- 모션 줄이기 ---------- */
+@media (prefers-reduced-motion: reduce){
+  .mt-music-skip,
+  .mt-music-btn{ transition: none; }
+  .mt-music-btn.is-playing .mt-music-eq i{ animation: none; height: 10px; }
+  .mt-music-resume{ animation: none; }
+}
+
+/* ---------- 인쇄 ---------- */
+@media print{
+  .mt-music, .mt-music-resume{ display: none !important; }
+}
