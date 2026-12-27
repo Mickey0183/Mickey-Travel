@@ -181,21 +181,23 @@
     padding:clamp(26px,4vw,44px) var(--pad) clamp(40px,5vw,68px);
   }
   .hero-rule{
-    display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+    display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 12px;
     padding:9px 0 8px;border-top:1px solid rgba(217,190,134,.6);border-bottom:1px solid rgba(217,190,134,.35);
     font-size:9.5px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-3);
   }
+  .hero-rule span{white-space:nowrap}
   .hero-rule span:nth-child(2){color:#E7C9A0}
-  .hero-rule span:nth-child(3){font-family:var(--display);font-style:italic;font-size:12px;letter-spacing:.12em;font-weight:500;color:var(--gold-3)}
+  .hero-rule span:nth-child(3){font-family:var(--display);font-style:italic;font-size:12px;letter-spacing:.12em;font-weight:500;color:var(--gold-3);font-variant-numeric:lining-nums tabular-nums;flex:0 0 auto}
   .hero-head{margin-top:clamp(28px,4vw,52px)}
   .hero-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:clamp(22px,2.8vw,34px)}
   .hero-eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:10.5px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-3)}
   .hero-eyebrow::before{content:"";width:34px;height:1px;background:var(--gold);opacity:.85}
   .hero-title{
-    margin-top:16px;font-family:var(--display);font-weight:500;
+    margin-top:16px;font-family:'Gowun Batang','Pretendard',serif;font-weight:500;font-style:normal;
+    font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1,"tnum" 1;
     font-size:clamp(34px,5.8vw,82px);line-height:1.12;letter-spacing:-.03em;color:#FBF7EE;
   }
-  .hero-title em{font-style:italic;color:var(--gold-3);font-weight:500}
+  .hero-title em{font-style:normal;color:#D4B26A;font-weight:500}
   .hero-br-m{display:none}
   .hero-lede{margin-top:20px;max-width:33em;font-size:clamp(15px,1.5vw,17px);line-height:1.85;color:rgba(245,240,230,.88);font-family:var(--serif-ko)}
   .hero-meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:12px;color:rgba(245,240,230,.72);letter-spacing:.02em}
