@@ -960,6 +960,30 @@
   .ww-eyebrow,.paper-field,.paper-strip-break,.paper-strip-no,.ww-tab-n,.ww-tab-status,.paper-hero-cap .no,.rc-kicker,.rc-links{
     font-style:normal !important;
   }
+
+  /* ============================================================
+     SPECIAL ISSUE · 2027 새해 5개국 특집 — 에디토리얼 스트립 (new-year-2027/)
+     실제 가이드 16편 집계(.rc)와 별개로 두는 특집 배너
+     ============================================================ */
+  .ny-strip{background:var(--navy-2);color:var(--paper);border-top:1px solid var(--gold-2);border-bottom:1px solid var(--gold-2)}
+  .ny-strip-in{max-width:var(--shell);margin:0 auto;padding:0 var(--pad)}
+  .ny-strip-link{display:flex;align-items:center;gap:12px 18px;width:100%;min-height:54px;padding:12px 0;color:var(--paper)}
+  .ny-strip-label{flex:0 0 auto;display:inline-flex;align-items:center;gap:9px;font-family:var(--sans);font-size:10px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-3);white-space:nowrap}
+  .ny-strip-label::before{content:"";width:20px;height:1px;background:var(--gold);opacity:.8}
+  .ny-strip-title{font-family:var(--display);font-weight:500;font-size:clamp(14px,1.55vw,17.5px);letter-spacing:-.015em;color:var(--paper);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .25s var(--ease)}
+  .ny-strip-arrow{flex:0 0 auto;margin-left:auto;padding-left:8px;font-size:16px;line-height:1;color:var(--gold-3);transition:transform .25s var(--ease),color .25s var(--ease)}
+  .ny-strip-link:hover .ny-strip-title{color:var(--gold-3)}
+  .ny-strip-link:hover .ny-strip-arrow{transform:translateX(4px);color:var(--paper)}
+  @media (max-width:640px){
+    .ny-strip-link{gap:8px 12px;min-height:0;padding:11px 0}
+    .ny-strip-label{font-size:8.5px;letter-spacing:.18em;gap:6px}
+    .ny-strip-label::before{width:12px}
+    .ny-strip-title{font-size:13px;letter-spacing:-.02em}
+  }
+  @media (max-width:380px){
+    .ny-strip-label{font-size:8px;letter-spacing:.12em}
+    .ny-strip-title{font-size:12px}
+  }
 </style>
 </head>
 <body>
@@ -1104,6 +1128,15 @@
     </div>
   </div>
 </section>
+
+<!-- SPECIAL ISSUE · 2027 새해 5개국 특집 매거진 (new-year-2027/) -->
+<aside class="ny-strip" aria-label="2027 새해 5개국 특집 매거진">
+  <div class="ny-strip-in">
+    <a class="ny-strip-link" href="./new-year-2027/">
+      <span class="ny-strip-label">SPECIAL ISSUE · 2027</span> <span class="ny-strip-title">새해를 맞이하는 5가지 풍경</span> <span class="ny-strip-arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
+</aside>
 
 <main id="main">
 
