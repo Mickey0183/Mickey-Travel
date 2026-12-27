@@ -33,9 +33,10 @@ html[data-lang="en"] .paper-hero-cap{letter-spacing:.005em}
 html[data-lang="en"] .ww-tab,html[data-lang="en"] .ww-nav-a{letter-spacing:.01em}
 
 html[data-lang="zh"]{
+  /* 하이브리드 폰트 — 큰 제목(--display)만 Noto Serif SC 세리프, 본문은 Pretendard + 중국어 글리프 폴백 Noto Sans SC */
   --display:"Noto Serif SC","Gowun Batang","Noto Serif KR",serif;
-  --serif-ko:"Noto Serif SC","Noto Serif KR",Georgia,serif;
-  --sans:"Pretendard Variable",Pretendard,"Noto Sans SC","Noto Sans KR",sans-serif;
+  --serif-ko:"Pretendard","Pretendard Variable","Noto Sans SC","Noto Sans KR",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+  --sans:"Pretendard","Pretendard Variable","Noto Sans SC","Noto Sans KR",sans-serif;
 }
 html[data-lang="zh"] .ww-h1,
 html[data-lang="zh"] .ww-h2,
