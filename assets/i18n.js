@@ -1090,9 +1090,9 @@
   "Naver",
   "Naver"
  ],
- "휴대폰에서는 기기의 공유 창이 열리고, 데스크톱에서는 공유 카드가 열립니다. 복사되는 주소는": [
-  "On phones the device share sheet opens; on desktop a share card opens. The copied address is ",
-  "手机上会打开系统分享面板，桌面端会打开分享卡片。复制的地址是 "
+ "휴대폰에서는 아래에서 올라오는 공유 시트가, 데스크톱에서는 공유 카드가 열립니다. 복사되는 주소는": [
+  "On phones a share sheet slides up from the bottom; on desktop a share card opens. The copied address is ",
+  "手机上会从底部弹出分享面板，桌面端会打开分享卡片。复制的地址是 "
  ],
  "입니다.": [
   ".",
@@ -1395,6 +1395,76 @@
   "미키 여행노트 공유하기",
   "Share Mickey Travel Notes",
   "分享米奇旅行笔记"
+ ],
+ "share.ticketKicker": [
+  "이 기록 공유하기",
+  "Share this note",
+  "分享这篇笔记"
+ ],
+ "share.close": [
+  "공유 시트 닫기",
+  "Close share sheet",
+  "关闭分享面板"
+ ],
+ "share.copy": [
+  "복사",
+  "Copy",
+  "复制"
+ ],
+ "share.copyAria": [
+  "공유 링크 복사",
+  "Copy share link",
+  "复制分享链接"
+ ],
+ "share.copiedBang": [
+  "복사됨!",
+  "Copied!",
+  "已复制！"
+ ],
+ "share.toLabel": [
+  "보낼 곳",
+  "Share to",
+  "分享到"
+ ],
+ "share.native": [
+  "기기 공유",
+  "Device share",
+  "系统分享"
+ ],
+ "share.nativeFail": [
+  "기기의 공유 창을 열 수 없습니다. 링크를 복사해 보내세요.",
+  "Couldn't open the device share sheet. Copy the link instead.",
+  "无法打开系统分享，请复制链接发送。"
+ ],
+ "share.x": [
+  "X (트위터)",
+  "X (Twitter)",
+  "X（推特）"
+ ],
+ "share.facebook": [
+  "페이스북",
+  "Facebook",
+  "Facebook"
+ ],
+ "share.email": [
+  "이메일",
+  "Email",
+  "邮件"
+ ],
+ "share.kakao": [
+  "카카오톡 복사",
+  "Copy for KakaoTalk",
+  "复制到 KakaoTalk"
+ ],
+ "share.kakaoCopied": [
+  "카카오톡·단톡방에 붙여넣어 보내세요!",
+  "Paste it into KakaoTalk or a group chat — ready to send!",
+  "粘贴到 KakaoTalk 或群聊发送吧！"
+ ],
+ "share.note": [
+  "공유 링크는 mickeytravelnote.kr 주소로 열립니다. 직접 다녀오고 확인한 기록만 담았습니다.",
+  "Shared links open at mickeytravelnote.kr — only places visited and verified firsthand.",
+  "分享链接将在 mickeytravelnote.kr 打开。只收录亲自到访并确认过的记录。"
  ]
 };
   var META = {
