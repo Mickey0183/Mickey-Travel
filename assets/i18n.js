@@ -82,9 +82,9 @@
   "View Booking Perks",
   "查看预订优惠"
  ],
- "캐나다 쪽에서 바라본 나이아가라폭포": [
-  "Niagara Falls seen from the Canadian side",
-  "从加拿大一侧眺望尼亚加拉瀑布"
+ "브루클린 브리지와 맨해튼 야경": [
+  "Brooklyn Bridge and the Manhattan skyline at night",
+  "布鲁克林大桥与曼哈顿夜景"
  ],
  "여행은 자유롭게,": [
   "Travel freely,",

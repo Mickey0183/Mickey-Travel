@@ -142,7 +142,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Gowun+Batang:wght@400;700&family=Instrument+Serif:ital@0;1&family=Noto+Serif+KR:wght@200;300;400;500;600&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;500;600&family=Noto+Sans+SC:wght@400;500&display=swap">
 <link rel="stylesheet" href="assets/i18n.css">
 <link rel="stylesheet" href="assets/booking-cta.css">
@@ -184,10 +184,11 @@
     --line-2:rgba(22,33,51,.3);
     --accent:#8C4A32;
     --accent-deep:#6E3624;
-    --serif:"Cormorant Garamond","Noto Serif KR",Georgia,"Times New Roman",serif;
-    --serif-ko:"Noto Serif KR","Cormorant Garamond",Georgia,serif;
+    /* 하이브리드 폰트 — 큰 제목·워드마크만 세리프(--display·Cormorant), 본문·메뉴·버튼·배지·표·카드 요약은 Pretendard */
+    --serif:"Pretendard","Pretendard Variable","Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,"Malgun Gothic",sans-serif;
+    --serif-ko:"Pretendard","Pretendard Variable","Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,"Malgun Gothic",sans-serif;
     --display:"Gowun Batang","Noto Serif KR","Cormorant Garamond",Georgia,serif;
-    --sans:"Pretendard Variable",Pretendard,"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,"Malgun Gothic",sans-serif;
+    --sans:"Pretendard","Pretendard Variable","Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,"Malgun Gothic",sans-serif;
     --shell:1280px;
     --pad:clamp(18px,4vw,44px);
     --ease:cubic-bezier(.22,.61,.36,1);
@@ -389,6 +390,11 @@
     transition:transform 1.6s var(--ease);
   }
   .paper-hero-photo:hover img{transform:scale(1.035)}
+  /* 히어로 와이드 영상 — 브루클린 브리지 15초 무음 루프 (프레임·비율은 기존 매거진 커버 그대로, object-fit: cover) */
+  .paper-hero-photo video{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;
+    display:block;background:var(--navy-2);
+  }
   .paper-hero-cap{
     display:flex;align-items:baseline;gap:8px;
     font-family:var(--serif-ko);font-size:12.8px;font-weight:500;letter-spacing:.01em;color:var(--ink-2);
@@ -922,6 +928,9 @@
     html{scroll-behavior:auto}
     [data-reveal]{opacity:1;transform:none;transition:none}
     .paper-hero-photo img,.rc-media img,.sc-media-main img,.sc-media-sub img,.klook-strip img,.paper-strip-thumb img{transition:none}
+    /* 모션 최소화 설정 — 히어로 영상은 숨기고 같은 프레임의 정적 poster만 표시 */
+    .paper-hero-photo video{display:none}
+    .paper-hero-photo{background:var(--navy-2) url("/assets/hero-nyc-poster.jpg") center/cover no-repeat}
   }
   @media print{
     body::before,.ww-head,.ww-mobile,.mt-music,.mt-launch,.mt-share-band{display:none!important}
@@ -933,6 +942,24 @@
      자유여행 탐색 흐름 — anchors & popup type
      ============================================================ */
   #regions{scroll-margin-top:16px}
+
+  /* ============================================================
+     하이브리드 폰트 — 제목 세리프 + 본문 Pretendard (2026-12-26 비교 캡처 2번 승인안)
+     :root 의 --serif·--serif-ko 를 Pretendard 로 바꾸고, 큰 제목·브랜드 워드마크만 세리프 유지
+     ============================================================ */
+  .ww-brand-name,.foot-brand-name{
+    font-family:"Cormorant Garamond","Noto Serif KR",Georgia,"Times New Roman",serif !important;
+  }
+  .ww-h1,.ww-h2,.paper-strip-title,.paper-strip-name,.rc-title,.story-title,.deal h3{
+    font-family:var(--display) !important;
+  }
+  .paper-strip-title [data-guide-total]{
+    font-family:"Cormorant Garamond","Noto Serif KR",Georgia,serif !important;font-style:italic;
+  }
+  /* Pretendard에는 이탤릭이 없어 합성 기울임 대신 정자 */
+  .ww-eyebrow,.paper-field,.paper-strip-break,.paper-strip-no,.ww-tab-n,.ww-tab-status,.paper-hero-cap .no,.rc-kicker,.rc-links{
+    font-style:normal !important;
+  }
 </style>
 </head>
 <body>
@@ -1017,10 +1044,10 @@
   <div class="ww-shell">
     <div class="paper-hero-grid">
       <figure class="paper-hero-fig">
-        <a class="paper-hero-photo" href="./niagara-falls/" aria-label="나이아가라폭포 1박 2일 가이드 열기">
-          <img src="niagara-falls/images/hero-wide.webp" alt="캐나다 쪽에서 바라본 나이아가라 폭포와 스카이론 타워" width="1800" height="1012" fetchpriority="high" decoding="async">
-        </a>
-        <figcaption class="paper-hero-cap"><span class="no">01</span><span class="sep" aria-hidden="true">/</span><span>캐나다 쪽에서 바라본 나이아가라폭포</span></figcaption>
+        <div class="paper-hero-photo">
+          <video class="paper-hero-video" src="/assets/hero-nyc-loop.mp4" poster="/assets/hero-nyc-poster.jpg" width="1280" height="600" autoplay muted loop playsinline preload="metadata" aria-label="브루클린 브리지와 맨해튼 야경을 담은 15초 무음 루프 영상"></video>
+        </div>
+        <figcaption class="paper-hero-cap"><span class="no">01</span><span class="sep" aria-hidden="true">/</span><span>브루클린 브리지와 맨해튼 야경</span></figcaption>
       </figure>
       <div class="paper-hero-copy">
         <p class="ww-eyebrow">INDEPENDENT TRAVEL, MADE SIMPLE.</p>
@@ -1288,15 +1315,15 @@
       <article class="rc" data-region="americas-china">
         <div class="rc-media">
           <a href="./qingdao-2025/" aria-label="밤에 조명이 켜진 五四广场의 붉은 조형물 五月的风 — 칭다오 3박 4일 가이드 열기">
-            <img src="qingdao-2025/photos/hero-maywind-night.jpg" alt="밤에 조명이 켜진 五四广场의 붉은 조형물 五月的风" width="1400" height="1167" loading="lazy" decoding="async">
+            <img src="qingdao-2025/photos/hero-maywind-night.jpg?v=20261227" alt="밤에 조명이 켜진 五四广场의 붉은 조형물 五月的风" width="1400" height="1167" loading="lazy" decoding="async">
           </a>
           <span class="rc-badge">중국 · 칭다오</span>
-          <button class="mt-share-cardbtn" type="button" data-mt-share-card data-share-title="칭다오 3박 4일 — 붉은 조형물과 바다의 도시" data-share-desc="五四广场 야경, 栈桥·中山路·천주교 성당, 타이둥 야시장, 샤오위산 바다 전망." data-share-img="https://mickeytravelnote.kr/qingdao-2025/photos/hero-maywind-night.jpg" data-share-url="https://mickeytravelnote.kr/qingdao-2025/" aria-label="칭다오 3박 4일 공유하기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5.5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="18.5" r="2.6"/><path d="M8.4 10.7 15.6 6.8M8.4 13.3l7.2 3.9"/></svg></button>
+          <button class="mt-share-cardbtn" type="button" data-mt-share-card data-share-title="칭다오 3박 4일 — 붉은 조형물과 바다의 도시" data-share-desc="五四广场 야경, 栈桥·中山路·천주교 성당, 타이둥 야시장, 샤오위산 바다 전망." data-share-img="https://mickeytravelnote.kr/qingdao-2025/photos/hero-maywind-night.jpg?v=20261227" data-share-url="https://mickeytravelnote.kr/qingdao-2025/" aria-label="칭다오 3박 4일 공유하기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5.5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="18.5" r="2.6"/><path d="M8.4 10.7 15.6 6.8M8.4 13.3l7.2 3.9"/></svg></button>
         </div>
         <div class="rc-body">
           <p class="rc-kicker">Qingdao · 3 Nights 4 Days · 2025.05</p>
           <h3 class="rc-title">칭다오 3박 4일, 붉은 조형물과 바다의 도시</h3>
-          <p class="rc-dek">웨스틴 칭다오에 묵고 五四广场 야경, 栈桥·中山路·천주교 성당, 타이둥 야시장과 샤오위산 바다 전망까지. 사진과 시각으로 재구성한 실제 동선.</p>
+          <p class="rc-dek">샹그릴라 칭다오에 묵고 五四广场 야경, 栈桥·中山路·천주교 성당, 타이둥 야시장과 샤오위산 바다 전망까지. 사진과 시각으로 재구성한 실제 동선.</p>
           <div class="rc-foot">
             <a class="rc-cta" href="./qingdao-2025/">가이드 보기 <span aria-hidden="true">→</span></a>
             <span class="rc-links"><a href="./qingdao-2025/#book">예약 링크</a><a href="https://www.trip.com/t/SAXfsDCiiX2" target="_blank" rel="sponsored nofollow noopener noreferrer">항공권 예약 <span aria-hidden="true">↗</span></a></span>
@@ -2161,6 +2188,26 @@
       setActive(active);
     }, { rootMargin: '-38% 0px -55% 0px', threshold: 0 });
     secs.forEach(function (s) { if (s) io.observe(s); });
+  })();
+
+  /* 히어로 영상 — 모션 최소화(prefers-reduced-motion) 설정에서는 재생을 멈추고 정적 poster만 표시 */
+  (function () {
+    var heroVideo = document.querySelector('.paper-hero-video');
+    if (!heroVideo) return;
+    var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    function syncHeroVideo() {
+      if (mq && mq.matches) {
+        try { heroVideo.pause(); heroVideo.currentTime = 0; } catch (e) {}
+      } else {
+        var played = heroVideo.play();
+        if (played && played.catch) played.catch(function () {});
+      }
+    }
+    syncHeroVideo();
+    if (mq) {
+      if (mq.addEventListener) mq.addEventListener('change', syncHeroVideo);
+      else if (mq.addListener) mq.addListener(syncHeroVideo);
+    }
   })();
 
   /* 헤더 공유 아이콘 버튼의 aria-label·title — KO·EN·中文 */
