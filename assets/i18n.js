@@ -1273,6 +1273,62 @@
  "Paradise City & Cimer": [
   "Hotel & Cimer guide · Yeongjongdo",
   "Paradise City & Cimer"
+ ],
+ "지금 떠나기 좋은": [
+  "This season's",
+  "此刻值得出发的"
+ ],
+ "겨울·새해": [
+  "winter & new year",
+  "冬日·新年"
+ ],
+ "큐레이션": [
+  "curation",
+  "精选"
+ ],
+ "해넘이와 새해 첫날, 그리고 겨울 호캉스. 이번 시즌에 가장 잘 어울리는 세 편의 가이드만 골라 담았습니다.": [
+  "Sunset, New Year's Day and a winter hotel stay — three guides picked for this season.",
+  "日落、新年第一天，还有冬日酒店度假——精选本季最应景的三篇指南。"
+ ],
+ "새해 5개국 특집": [
+  "New Year in 5 Countries",
+  "五国迎新年特辑"
+ ],
+ "첫 종소리 국내 10곳": [
+  "10 Places for the First Bell",
+  "国内十处新年钟声"
+ ],
+ "겨울 호캉스 · 칭다오": [
+  "Winter Hotel Stay · Qingdao",
+  "冬季酒店度假 · 青岛"
+ ],
+ "연말 카운트다운, 올해는 바다 건너서": [
+  "This year's countdown is across the sea",
+  "跨年倒计时，今年去海的另一边"
+ ],
+ "2027년 첫날, 가장 가깝게 맞는 새해의 종소리": [
+  "The nearest place to hear the first bell of 2027",
+  "2027年的第一天，在最近的地方听新年第一声钟响"
+ ],
+ "비행기 1시간 반, 5성급 호캉스와 야경의 도시": [
+  "1.5 hours by plane — a five-star stay and a city of night views",
+  "飞行1个半小时，五星级酒店度假与夜景之城"
+ ],
+ "AI 생성 예시 이미지": [
+  "AI-generated illustrative image",
+  "AI 生成示例图"
+ ],
+ "사진 Christophe95 · CC BY-SA 4.0": [
+  "Photo Christophe95 · CC BY-SA 4.0",
+  "照片 Christophe95 · CC BY-SA 4.0"
+ ],
+ "샹그릴라 칭다오 로비": [
+  "Shangri-La Qingdao lobby",
+  "青岛香格里拉大堂"
+ ],
+ "진행 중인 할인 코드 전체 보기": [
+  "See all active discount codes",
+  "查看全部进行中的优惠码"
  ]
 };
   var UI = {
