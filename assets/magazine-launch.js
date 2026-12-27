@@ -7,8 +7,8 @@
    - 버튼 4개
        · '음악과 함께 둘러보기' → window.MTMusic.play() 호출 후 팝업 닫힘
        · '조용히 둘러보기'       → window.MTMusic.pause() 로 음악을 끄고 닫힘 (닫힌 뒤에도 재생되지 않음)
-       · '공유하기'              → window.MTShare.quickShare(): Web Share API 우선, 미지원 PC 는
-                                   https://mickeytravelnote.kr/ 링크 복사 + '링크를 복사했어요!' 토스트
+       · '공유하기'              → window.MTShare.quickShare(): 새 공유 시트(공유하기)를 연다.
+                                   시트에서 기기 공유를 마치면 'shared'로 resolve 되어 팝업도 함께 닫힌다.
        · '오늘 하루 보지 않기'   → localStorage 저장 후 닫힘
    - X / 배경 클릭 / Esc → 조용히 닫힘. 이때도 '이어 듣기' 대기 중이던 음악은 시작되지 않게 정리합니다.
    - 닫히면 document 에 'mtlaunch:closed' 이벤트를 보냅니다.
@@ -107,7 +107,7 @@
     return list;
   }
 
-  /* ---------- 공유하기 — share.js 의 같은 헬퍼 재사용 ---------- */
+  /* ---------- 공유하기 — share.js 의 같은 헬퍼 재사용 (새 공유 시트가 열린다) ---------- */
   function doShare(btn) {
     var share = window.MTShare;
     if (share && typeof share.quickShare === 'function') {
