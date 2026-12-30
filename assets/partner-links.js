@@ -200,6 +200,12 @@
         url: 'https://myrealt.rip/1MNhl21',
         raw: true
       },
+      /* 롤링힐스 호텔 화성 — 사용자가 보내준 전용 예약 링크 (2026-12-30, 상품 ID 2680935) */
+      'rollinghills-hotel': {
+        label: '롤링힐스 호텔 화성 겨울방학 특가 (마이리얼트립 전용 예약 링크)',
+        url: 'https://myrealt.rip/1MNso87',
+        raw: true
+      },
 
       /* 삿포로 — 블로그 원문에 걸린 실제 파트너 링크 */
       'sapporo-hotel': {
@@ -553,21 +559,21 @@
       var key = el.getAttribute('data-trip');
       el.setAttribute('href', tripUrl(key));
       el.setAttribute('target', '_blank');
-      el.setAttribute('rel', 'sponsored nofollow noopener');
+      el.setAttribute('rel', 'sponsored nofollow noopener noreferrer');
     });
 
     Array.prototype.forEach.call(scope.querySelectorAll('[data-mrt]'), function (el) {
       var key = el.getAttribute('data-mrt');
       el.setAttribute('href', finalUrl(key));
       el.setAttribute('target', '_blank');
-      el.setAttribute('rel', 'sponsored nofollow noopener');
+      el.setAttribute('rel', 'sponsored nofollow noopener noreferrer');
     });
 
     Array.prototype.forEach.call(scope.querySelectorAll('[data-aff]'), function (el) {
       var url = affUrl(el.getAttribute('data-aff'));
       if (url) el.setAttribute('href', url);
       el.setAttribute('target', '_blank');
-      el.setAttribute('rel', 'sponsored nofollow noopener');
+      el.setAttribute('rel', 'sponsored nofollow noopener noreferrer');
     });
   }
 
