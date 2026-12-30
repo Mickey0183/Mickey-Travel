@@ -194,6 +194,12 @@
         url: 'https://myrealt.rip/1GuYyf7',
         raw: true
       },
+      /* 노보텔 앰배서더 서울 용산 — 사용자가 보내준 전용 예약 링크 (2026-12-30) */
+      'novotel-yongsan-hotel': {
+        label: '노보텔 앰배서더 서울 용산 (마이리얼트립 전용 예약 링크)',
+        url: 'https://myrealt.rip/1MNhl21',
+        raw: true
+      },
 
       /* 삿포로 — 블로그 원문에 걸린 실제 파트너 링크 */
       'sapporo-hotel': {
