@@ -222,9 +222,9 @@
   "Book flights",
   "预订机票"
  ],
- "히로시마 남자 둘 · 밤의 12선": [
-  "Hiroshima for Two Guys · 12 Nights Out",
-  "广岛两个男人的夜晚 · 12选"
+ "히로시마 친구와 맛집 여행": [
+  "Hiroshima Food Trip with Friends",
+  "和朋友一起的广岛美食之旅"
  ],
  "브루펍에서 일본주, 야키토리에서 굴, 위스키 바까지. 호텔에서 걸어갈 수 있는 사흘 밤의 열두 곳과 문 앞 다섯 곳을 정리했습니다.": [
   "Sake at a brewpub, oysters at a yakitori counter, then a whisky bar. Twelve spots within walking distance of the hotel — plus five right outside the door.",
