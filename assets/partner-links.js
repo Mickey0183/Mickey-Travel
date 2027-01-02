@@ -206,6 +206,12 @@
         url: 'https://myrealt.rip/1MNso87',
         raw: true
       },
+      /* 앰배서더 서울 풀만 — 사용자가 보내준 새 전용 예약 링크 (2027-01-02, 상품 ID 2680384) */
+      'ambassador-pullman-hotel': {
+        label: '앰배서더 서울 풀만 (마이리얼트립 전용 예약 링크)',
+        url: 'https://myrealt.rip/1NAMn70',
+        raw: true
+      },
 
       /* 삿포로 — 블로그 원문에 걸린 실제 파트너 링크 */
       'sapporo-hotel': {
