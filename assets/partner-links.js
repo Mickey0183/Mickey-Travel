@@ -453,6 +453,10 @@
         'tokyo-disney-transfer': {
           label: '도쿄 프라이빗 이동 서비스, 디즈니 (클룩 6612)',
           url: 'https://affiliate.klook.com/sl/nVVaS5c'
+        },
+        'hiroshima-miyajima-tour': {
+          label: '미야지마 반나절 프라이빗 투어 · 공인 가이드 (클룩 147358)',
+          url: 'https://affiliate.klook.com/sl/1nMAKsV'
         }
       }
     }

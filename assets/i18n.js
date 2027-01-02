@@ -690,9 +690,9 @@
   "Book Direct · Book now",
   "Book Direct · 直接预订"
  ],
- "트립닷컴 — 항공권 · 호텔 · 기차, 새 전용 링크": [
-  "Trip.com — flights · hotels · trains, new dedicated link",
-  "Trip.com — 机票 · 酒店 · 火车，全新专属链接"
+ "트립닷컴 — 항공권 · 호텔 · 기차": [
+  "Trip.com — flights · hotels · trains",
+  "Trip.com — 机票 · 酒店 · 火车"
  ],
  "호텔 · 항공": [
   "Hotels · Flights",
