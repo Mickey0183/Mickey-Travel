@@ -186,6 +186,161 @@
   .footnav a:hover{border-color:var(--sea)}
   .sig{font-family:var(--latin);font-style:italic;font-size:14px;color:#8a7358;margin-top:26px;letter-spacing:.02em}
 
+  /* ---------- affiliate product cards ---------- */
+  .aff-grid{display:grid;gap:14px;margin:20px 0 8px}
+  @media(min-width:700px){.aff-grid{grid-template-columns:1fr 1fr}.aff-card.is-feature{grid-column:1 / -1}}
+  .aff-card{position:relative;display:flex;flex-direction:column;background:var(--paper2);border:1px solid var(--line);border-radius:18px;padding:20px 20px 18px;overflow:hidden;box-shadow:0 18px 40px -34px rgba(20,32,44,.62)}
+  .aff-card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--gold) 0%,#e3c891 55%,var(--copper) 100%)}
+  .aff-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 10px;margin-bottom:9px}
+  .aff-brand{font-family:var(--latin);font-style:italic;font-size:15px;letter-spacing:.03em;color:var(--copper);line-height:1.2}
+  .aff-tag{font-size:10.6px;font-weight:600;letter-spacing:.03em;color:#5d4a30;background:var(--gold-soft);border:1px solid #e2d2b1;border-radius:999px;padding:3px 10px;white-space:nowrap}
+  .aff-card h3{font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:-.02em;line-height:1.42;margin:0 0 8px;color:var(--ink)}
+  .aff-card p{font-size:13.2px;line-height:1.72;color:var(--ink2);margin:0 0 11px}
+  .aff-card p.aff-sub{font-size:12.2px;line-height:1.7;color:var(--faint);margin-top:-4px}
+  .aff-price{font-size:15.5px;font-weight:700;color:var(--ink);letter-spacing:-.01em;margin:0 0 8px;line-height:1.4}
+  .aff-price small{font-size:11.4px;font-weight:500;color:var(--faint);margin-left:5px;letter-spacing:0}
+  .aff-facts{list-style:none;margin:0 0 14px;padding:0;font-size:12.5px;line-height:1.66;color:var(--sub)}
+  .aff-facts li{position:relative;padding-left:12px;margin:0 0 3px}
+  .aff-facts li b{font-weight:600;color:var(--ink2);margin-right:4px}
+  .aff-facts li::before{content:"";position:absolute;left:1px;top:.68em;width:4px;height:4px;border-radius:50%;background:var(--gold)}
+  .aff-foot{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px}
+  .aff-go{display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:8px 16px;border-radius:999px;background:var(--deep);color:#f8eed9;font-family:inherit;font-size:12.2px;font-weight:600;line-height:1.25;letter-spacing:.01em;-webkit-tap-highlight-color:transparent;transition:background .22s ease,color .22s ease}
+  .aff-go .ar{font-size:12px;line-height:1}
+  .aff-go:hover,.aff-go:focus-visible{background:var(--deep2);color:#fff}
+  .aff-go:active{transform:translateY(1px)}
+  .aff-rate{font-size:11.4px;color:var(--faint);line-height:1.5}
+  /* direct-use feature card — deep navy × gold */
+  .aff-card.is-feature{background:radial-gradient(120% 150% at 100% 0,rgba(195,160,106,.22) 0%,rgba(195,160,106,0) 56%),linear-gradient(135deg,#0b1c26 0%,#123243 100%);border-color:rgba(195,160,106,.46);box-shadow:0 24px 48px -30px rgba(11,28,38,.82);color:var(--gold-soft)}
+  .aff-card.is-feature::before{background:linear-gradient(90deg,#8a6a3c 0%,#e3c891 50%,#8a6a3c 100%)}
+  .aff-card.is-feature .aff-brand{color:var(--gold)}
+  .aff-card.is-feature .aff-tag{color:#14202c;background:linear-gradient(180deg,#f0dfba 0%,#c3a06a 100%);border-color:transparent;font-weight:700}
+  .aff-card.is-feature h3{color:#fcf4e3}
+  .aff-card.is-feature p{color:rgba(242,232,212,.9)}
+  .aff-card.is-feature p.aff-sub{color:rgba(239,227,201,.66)}
+  .aff-card.is-feature .aff-price{color:#fcf4e3}
+  .aff-card.is-feature .aff-price small,.aff-card.is-feature .aff-rate{color:rgba(239,227,201,.68)}
+  .aff-card.is-feature .aff-facts{color:rgba(242,232,212,.86)}
+  .aff-card.is-feature .aff-facts li b{color:#fcf4e3}
+  .aff-card.is-feature .aff-facts li::before{background:var(--gold)}
+  .aff-card.is-feature .aff-foot{border-top-color:rgba(195,160,106,.34)}
+  .aff-card.is-feature .aff-go{background:linear-gradient(180deg,#ecd9ae 0%,#c3a06a 100%);color:#14202c}
+  .aff-card.is-feature .aff-go:hover,.aff-card.is-feature .aff-go:focus-visible{background:#f5e6c6;color:#0b1c26}
+  @media(max-width:420px){
+    .aff-card{padding:18px 16px 16px}
+    .aff-card h3{font-size:18px}
+    .aff-top{gap:5px 8px}
+  }
+
+  /* ---------- expanded travel guide ---------- */
+  .sub-h{margin:34px 0 10px;font-family:var(--serif);font-size:19px;line-height:1.4;font-weight:600;letter-spacing:-.02em;scroll-margin-top:60px}
+  .sub-h .en{font-family:var(--latin);font-style:italic;font-weight:400;font-size:14px;color:var(--copper);letter-spacing:.03em;margin-left:7px}
+  .aff-official{font-size:11.6px;line-height:1.62;color:var(--faint);margin:-2px 0 10px;letter-spacing:-.005em}
+  .aff-card.is-feature .aff-official{color:rgba(239,227,201,.66)}
+  .aff-card.aff-span{grid-column:1 / -1}
+  .tbl.wrap td:first-child{white-space:normal}
+  .tlink{color:var(--sea);border-bottom:1px solid #cfe0e2;font-weight:600}
+  .tlink:hover{border-color:var(--sea)}
+  .tl{list-style:none;margin:14px 0 6px;padding:0;border-top:1px solid var(--line)}
+  .tl li{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13.2px;line-height:1.66}
+  .tl li b{font-family:var(--latin);font-style:italic;font-size:14px;color:var(--copper);letter-spacing:.02em;line-height:1.55;white-space:nowrap}
+  .tl li strong{display:block;font-family:inherit;font-size:13.6px;font-weight:700;color:var(--ink);margin-bottom:2px}
+  .tl li span{color:var(--ink2)}
+  .faq-list{margin-top:8px;border-top:1px solid var(--line)}
+  details.faq{border-bottom:1px solid var(--line)}
+  details.faq summary{list-style:none;cursor:pointer;display:flex;gap:10px;align-items:flex-start;padding:14px 2px;font-size:13.8px;font-weight:600;line-height:1.6;color:var(--ink);letter-spacing:-.01em}
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::before{content:"Q";font-family:var(--latin);font-style:italic;color:var(--copper);font-size:15px;line-height:1.5;flex:0 0 auto}
+  details.faq summary::after{content:"+";margin-left:auto;color:var(--copper);font-size:17px;font-weight:400;line-height:1.25;flex:0 0 auto}
+  details.faq[open] summary::after{content:"−"}
+  details.faq .a{padding:0 2px 16px 22px;font-size:13.2px;line-height:1.75;color:var(--ink2)}
+  details.faq .a p{margin:0 0 8px}
+  details.faq .a p:last-child{margin-bottom:0}
+  .src{font-size:11.6px;color:var(--faint);line-height:1.75;margin:10px 0 0}
+  .src a{color:var(--sea);border-bottom:1px solid #cfe0e2}
+  .src a:hover{border-color:var(--sea)}
+  @media(max-width:420px){
+    .tl li{grid-template-columns:80px 1fr;gap:9px}
+    .tl li b{font-size:13px}
+    .sub-h{font-size:18px}
+  }
+
+  /* ---------- quick view drawer & friend share ---------- */
+  .homebar a.nf-topbtn{display:inline-flex;align-items:center;min-height:30px;padding:5px 11px;border:1px solid #e2d2b1;border-radius:999px;background:var(--gold-soft);color:#5d4a30;font-size:11.5px;font-weight:700;line-height:1.2;letter-spacing:0;white-space:nowrap}
+  .homebar a.nf-topbtn:hover{background:#e8dcc4}
+  .nf-cta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 16px;margin:20px 0 0;padding:16px 18px;border:1px solid rgba(195,160,106,.42);border-radius:18px;background:radial-gradient(120% 140% at 100% 0,rgba(195,160,106,.18) 0%,rgba(195,160,106,0) 55%),linear-gradient(135deg,#0b1c26 0%,#123243 100%);color:var(--gold-soft);box-shadow:0 20px 40px -34px rgba(11,28,38,.8)}
+  .nf-cta-k{display:block;font-family:var(--latin);font-style:italic;font-size:12px;letter-spacing:.08em;color:var(--gold);margin-bottom:2px}
+  .nf-cta strong{display:block;font-family:var(--serif);font-size:16.5px;font-weight:600;line-height:1.45;color:#fcf4e3;letter-spacing:-.01em}
+  .nf-cta-b{display:flex;flex-wrap:wrap;gap:7px}
+  .nf-cta-btn{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 15px;border-radius:999px;border:1px solid rgba(239,227,201,.42);background:transparent;color:#f4e6cb;font-family:inherit;font-size:12px;font-weight:600;line-height:1.25;cursor:pointer;-webkit-tap-highlight-color:transparent;text-decoration:none}
+  .nf-cta-btn:hover{background:rgba(255,255,255,.09)}
+  .nf-cta-btn--solid{background:linear-gradient(180deg,#ecd9ae 0%,#c3a06a 100%);border-color:transparent;color:#14202c;font-weight:700}
+  .nf-cta-btn--solid:hover{background:#f5e6c6}
+  .nf-cta--end{margin:28px 0 0}
+  body.nf-locked{overflow:hidden}
+  .nf-drawer{position:fixed;inset:0;z-index:8000;display:flex;align-items:stretch;justify-content:flex-end}
+  .nf-drawer[hidden]{display:none}
+  .nf-scrim{position:absolute;inset:0;background:rgba(7,17,26,.56);opacity:0;transition:opacity .28s ease;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+  .nf-drawer.is-open .nf-scrim{opacity:1}
+  .nf-panel{position:relative;z-index:1;display:flex;flex-direction:column;width:min(440px,100vw);height:100%;max-height:100vh;background:var(--paper);border-left:1px solid rgba(195,160,106,.5);border-radius:16px 0 0 16px;box-shadow:-24px 0 60px rgba(7,17,26,.35);transform:translateX(28px);opacity:0;transition:transform .3s ease,opacity .3s ease;overflow:hidden;outline:none}
+  .nf-drawer.is-open .nf-panel{transform:none;opacity:1}
+  .nf-grip{display:none}
+  .nf-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:22px 22px 12px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fffdf8 0%,var(--paper) 100%)}
+  .nf-kicker{display:block;font-family:var(--latin);font-style:italic;font-size:12px;letter-spacing:.08em;color:var(--copper);margin-bottom:3px}
+  .nf-head h2{font-size:21px;margin:0;line-height:1.35}
+  .nf-close{flex:0 0 auto;width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--paper2);color:var(--ink2);cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .nf-close:hover{background:var(--sand);color:var(--ink)}
+  .nf-body{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 22px 24px;overscroll-behavior:contain}
+  .nf-desc{font-size:12.8px;line-height:1.7;color:var(--sub);margin:0 0 12px}
+  .nf-list{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-direction:column;gap:9px}
+  .nf-item{position:relative;display:block;background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:12px 13px 12px 16px;overflow:hidden}
+  .nf-item::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--gold),var(--copper))}
+  .nf-item .nf-brand{display:block;font-size:10.6px;font-weight:700;letter-spacing:.05em;color:var(--copper);margin-bottom:2px}
+  .nf-item .nf-name{display:block;font-size:14px;font-weight:700;line-height:1.45;color:var(--ink);letter-spacing:-.01em;margin-bottom:2px}
+  .nf-item .nf-meta{display:block;font-size:11.6px;line-height:1.6;color:var(--sub)}
+  .nf-row{display:flex;align-items:center;flex-wrap:wrap;gap:7px 9px;margin-top:9px}
+  .nf-go{display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:6px 13px;border-radius:999px;background:var(--deep);color:#f8eed9;font-size:11.6px;font-weight:600;line-height:1.25;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:background .2s ease}
+  .nf-go:hover{background:var(--deep2);color:#fff}
+  .nf-go--line{background:transparent;color:var(--ink);border:1px solid rgba(122,104,84,.4)}
+  .nf-go--line:hover{background:var(--sand);color:var(--ink)}
+  .nf-detail{border:0;background:none;padding:4px 2px;color:var(--sea);font-family:inherit;font-size:11.8px;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px;-webkit-tap-highlight-color:transparent}
+  .nf-item.is-feature{background:radial-gradient(120% 150% at 100% 0,rgba(195,160,106,.22) 0%,rgba(195,160,106,0) 56%),linear-gradient(135deg,#0b1c26 0%,#123243 100%);border-color:rgba(195,160,106,.46)}
+  .nf-item.is-feature .nf-brand{color:var(--gold)}
+  .nf-item.is-feature .nf-name{color:#fcf4e3}
+  .nf-item.is-feature .nf-meta{color:rgba(239,227,201,.76)}
+  .nf-item.is-feature .nf-go{background:linear-gradient(180deg,#ecd9ae 0%,#c3a06a 100%);color:#14202c}
+  .nf-item.is-feature .nf-go:hover{background:#f5e6c6}
+  .nf-item.is-feature .nf-detail{color:#e3c891}
+  .nf-share{margin:0 0 12px;padding:15px 15px 14px;border:1px solid rgba(195,160,106,.42);border-radius:16px;background:#fcf8ef}
+  .nf-share-k{display:block;font-family:var(--latin);font-style:italic;font-size:12px;letter-spacing:.07em;color:var(--copper);margin-bottom:2px}
+  .nf-share-t{display:block;font-family:var(--serif);font-size:17px;font-weight:600;color:var(--ink);line-height:1.4;margin-bottom:5px}
+  .nf-share p{font-size:12.2px;line-height:1.68;color:var(--sub);margin:0 0 11px}
+  .nf-share-btns{display:flex;flex-wrap:wrap;gap:7px}
+  .nf-share-btn,.nf-ticket-btn{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 15px;border-radius:999px;font-family:inherit;font-size:12px;font-weight:700;line-height:1.25;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .nf-share-btn{border:1px solid var(--deep);background:var(--deep);color:#f8eed9}
+  .nf-share-btn:hover{background:var(--deep2)}
+  .nf-ticket-btn{border:1px solid rgba(122,104,84,.4);background:var(--paper2);color:var(--ink)}
+  .nf-ticket-btn:hover{background:var(--sand)}
+  .nf-note{font-size:11px;line-height:1.65;color:var(--faint);margin:0}
+  .nf-toast{position:fixed;left:50%;bottom:28px;z-index:9600;transform:translate(-50%,12px);display:inline-flex;align-items:center;gap:8px;max-width:calc(100vw - 32px);padding:12px 18px;border-radius:14px;background:var(--deep);color:#fcf4e3;border:1px solid rgba(195,160,106,.6);font-family:inherit;font-size:12.6px;font-weight:600;line-height:1.45;text-align:center;box-shadow:0 18px 36px -18px rgba(7,17,26,.7);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease}
+  .nf-toast.is-on{opacity:1;transform:translate(-50%,0)}
+  @media(max-width:640px){
+    .nf-drawer{align-items:flex-end;justify-content:center}
+    .nf-panel{width:100%;height:auto;max-height:88vh;border-left:0;border-top:1px solid rgba(195,160,106,.5);border-radius:20px 20px 0 0;box-shadow:0 -22px 50px rgba(7,17,26,.32);transform:translateY(26px);padding-bottom:env(safe-area-inset-bottom)}
+    .nf-drawer.is-open .nf-panel{transform:none}
+    .nf-grip{display:block;width:42px;height:4px;border-radius:999px;background:#d8cfbe;margin:9px auto 0;flex:0 0 auto}
+    .nf-head{padding:12px 18px 10px}
+    .nf-head h2{font-size:19px}
+    .nf-body{padding:12px 18px 20px}
+  }
+  @media(max-width:420px){
+    .nf-cta{padding:14px 15px}
+    .nf-cta strong{font-size:15px}
+    .homebar a.nf-topbtn{padding:5px 9px;font-size:11px}
+  }
+  @media print{
+    .nf-cta,.nf-drawer,.nf-toast,.nf-topbtn{display:none!important}
+  }
+
   @media(max-width:760px){
     .hero .veil{background:linear-gradient(180deg,rgba(6,12,20,.50) 0%,rgba(6,12,20,.34) 32%,rgba(7,14,23,.82) 70%,rgba(6,12,20,.96) 100%)}
   }
@@ -220,6 +375,7 @@
 <div class="homebar">
   <a class="home" href="../"><span class="ar">←</span> 미키 여행노트</a>
   <div class="mt-share-topwrap">
+    <a class="nf-topbtn" href="#s12" data-nf-open>추천 상품</a>
     <button class="mt-share-topbtn" type="button" data-mt-share-page data-share-url="https://mickeytravelnote.kr/niagara-falls/" aria-label="이 페이지 공유하기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5.5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="18.5" r="2.6"/><path d="M8.4 10.7 15.6 6.8M8.4 13.3l7.2 3.9"/></svg><span>공유</span></button>
     <a class="pdf" href="#" onclick="window.print();return false;">PDF 저장 ↓</a>
   </div>
@@ -261,8 +417,27 @@
     <a class="chip" href="#s09">2일차</a>
     <a class="chip" href="#s10">비용</a>
     <a class="chip" href="#s11">예약 체크</a>
-    <a class="chip" href="#s12">계절</a>
+    <a class="chip" href="#s12">예약 상품</a>
+    <a class="chip" href="#s13">폭죽·조명</a>
+    <a class="chip" href="#s14">추천 동선</a>
+    <a class="chip" href="#s15">클리프턴 힐</a>
+    <a class="chip" href="#s16">토론토 출발</a>
+    <a class="chip" href="#s17">뉴욕 출발</a>
+    <a class="chip" href="#s18">캐나다 vs 미국</a>
+    <a class="chip" href="#s19">계절</a>
+    <a class="chip" href="#s20">FAQ</a>
   </nav>
+
+  <div class="nf-cta" aria-label="추천 상품 같이 보기와 공유">
+    <div>
+      <span class="nf-cta-k">Niagara · Quick pick &amp; share</span>
+      <strong>추천 상품만 모아 보기 · 친구에게 공유하기</strong>
+    </div>
+    <div class="nf-cta-b">
+      <a class="nf-cta-btn nf-cta-btn--solid" href="#s12" data-nf-open>추천 상품 같이 보기</a>
+      <button type="button" class="nf-cta-btn" data-nf-share>친구에게 공유하기</button>
+    </div>
+  </div>
 
   <!-- ================= 01 ================= -->
   <section id="s01" class="sec first">
@@ -462,7 +637,7 @@
 
     <ul class="tips">
       <li><b>저니 비하인드 더 폴스</b><span>폭포 뒤 터널로 내려가는 코스는 연중 운영합니다. 성인 CAD 33, 3~12세 CAD 21.50(세금 별도)이고, 겨울에는 아래쪽 전망대가 얼음으로 닫힐 수 있습니다.</span></li>
-      <li><b>이동</b><span>폭포 주변은 위고(WEGO) 버스로 돕니다. 성인 24시간 CAD 16, 48시간 CAD 20이고 세금 포함입니다.</span></li>
+      <li><b>이동</b><span>폭포 주변은 위고(WEGO) 버스로 돕니다. 성인 24시간 CAD 17, 48시간 CAD 20이고 세금 포함입니다(2027년 1월 확인).</span></li>
       <li><b>클리프턴 힐</b><span>폭포에서 걸어 10분 거리에 놀이시설과 식당이 모여 있습니다. 아이와 함께라면 저녁 전에 한 번 들를 만합니다.</span></li>
       <li><b>사진</b><span>물안개가 계속 날립니다. 렌즈를 닦을 천과 방수 커버를 챙기면 사진이 훨씬 잘 나옵니다.</span></li>
     </ul>
@@ -584,22 +759,449 @@
 
   <!-- ================= 12 ================= -->
   <section id="s12" class="sec">
-    <div class="sec-head"><span class="sec-num">12</span><h2>계절 — 12월에 간다면 달라지는 것</h2></div>
+    <div class="sec-head"><span class="sec-num">12</span><h2>함께 예약할 만한 나이아가라 액티비티</h2></div>
+    <p class="lede">이 페이지의 1박 2일 투어와 별개로, 나이아가라에서 따로 예약할 수 있는 상품입니다. 제가 실제로 이용한 마이리얼트립 투어, 클룩의 헬리콥터 투어와 스카이론 타워 전망대 티켓, 그리고 토론토에서 출발하는 일일 투어까지 함께 정리했습니다.</p>
+
+    <div class="aff-grid">
+      <article class="aff-card is-feature">
+        <div class="aff-top"><span class="aff-brand">MyRealTrip</span><span class="aff-tag">직접 이용한 상품</span></div>
+        <h3>타미스 · 나이아가라 1박 2일 — 스카이론 스테이크 · 쉐라톤급 호텔</h3>
+        <div class="aff-official">마이리얼트립 상품명 · [타미스]❄나이아가라 1박2일｜스카이론 스테이크·쉐라톤급 호텔 폭포뷰 객실 포함(뉴욕출발)</div>
+        <p>2026년 8월 아이와 함께 실제로 이용한, 이 페이지의 주인공 상품입니다. 새벽 5시 뉴저지 출발, 스카이론 타워 3코스 런치, 캐나다 쉐라톤급 호텔 1박, 이튿날 호텔 조식까지 포함됩니다. 이동은 길지만 폭포 옆에서 하룻밤을 자고 아침 산책까지 할 수 있어 1박 2일을 골랐습니다.</p>
+        <p class="aff-sub">다만 8월에 제가 묵은 방은 폭포뷰가 아니었습니다. 방 뷰 조건과 추가 비용은 예약 전에 확인하세요(본문 08번). 11/1~3/31 투어는 전원 폭포뷰 객실입니다.</p>
+        <ul class="aff-facts">
+          <li><b>일정</b>1박 2일(41시간) · 한국어 가이드 · 최소 11인 출발</li>
+          <li><b>포함</b>차량·기사·가이드 팁 · 캐나다 호텔 1박 · 스카이론 전망대 3코스 런치 · 2일차 호텔 조식</li>
+          <li><b>요금</b>674,752원~ (1인 · 2인 1실 · 쿠폰가)</li>
+          <li><b>추천</b>뉴욕·뉴저지에서 출발해 폭포 옆에서 1박 하고, 한국어 가이드와 스카이론 3코스 런치를 원하는 가족·커플</li>
+          <li><b>팁</b>최소 11인 출발이라 7일 전 확정 여부, 2일 전 확정 메일이 옵니다. 스카이론 특식 팁 $20은 현장 현금 별도입니다.</li>
+        </ul>
+        <div class="aff-foot">
+          <a class="aff-go" href="https://myrealt.rip/1N18N13" target="_blank" rel="noopener noreferrer sponsored">마이리얼트립에서 보기 <span class="ar" aria-hidden="true">↗</span></a>
+          <span class="aff-rate">4.9 / 5 · 후기 9개 · 상품번호 3509784</span>
+        </div>
+      </article>
+
+      <article class="aff-card">
+        <div class="aff-top"><span class="aff-brand">Klook</span><span class="aff-tag">헬리콥터 · 크루즈 · 점심</span></div>
+        <h3>나이아가라 폭포 헬리콥터 &amp; 스카이론 타워</h3>
+        <div class="aff-official">클룩 상품번호 44602 · 옵션 ‘헬리콥터 탑승 1일 체험’</div>
+        <p>헬리콥터로 폭포 상공을 12분간 날고, 시티 크루즈와 저니 비하인드 더 폴스, 스카이론 타워 전망대와 점심까지 하루에 묶은 약 4시간 30분 투어입니다. 09:00에 스카이론 주차장 B구역에서 출발해 13:30에 돌아옵니다.</p>
+        <div class="aff-price">₩466,500<small>1인 · 클룩 표시가 (2027.1.2)</small></div>
+        <ul class="aff-facts">
+          <li><b>포함</b>12분 헬리콥터 비행 · 시티 크루즈(5~11월, 겨울엔 나이아가라 테이크스 플라이트로 대체) · 저니 비하인드 더 폴스 · 스카이론 타워 점심 · 가이드 드라이빙 투어 · 호텔 픽업(선택)</li>
+          <li><b>진행</b>영어 가이드 · 조인 그룹(최대 7인) · 24시간 전 전액 환불 · 예약 즉시 확정</li>
+          <li><b>참고</b>날씨에 따라 헬리콥터가 취소될 수 있고(바우처 또는 부분 환불), 탑승객 1인당 체중 272kg까지입니다.</li>
+          <li><b>추천</b>캐나다 쪽에 머물며 하루만 쓰고, 헬리콥터·크루즈·저니·스카이론 점심을 한 번에 해결하고 싶은 분</li>
+          <li><b>팁</b>시즌에 따라 크루즈 대신 테이크스 플라이트가 들어가니 예약 전에 그날 포함 내용을 확인하세요.</li>
+        </ul>
+        <div class="aff-foot">
+          <a class="aff-go" href="https://affiliate.klook.com/sl/1ynNiTB" target="_blank" rel="noopener noreferrer sponsored">클룩에서 보기 <span class="ar" aria-hidden="true">↗</span></a>
+          <span class="aff-rate">5.0 / 5 · 후기 2건 · 100+명 선택</span>
+        </div>
+      </article>
+
+      <article class="aff-card">
+        <div class="aff-top"><span class="aff-brand">Klook</span><span class="aff-tag">스카이론 타워 전망대</span></div>
+        <h3>캐나다 나이아가라 폭포 스카이론 타워 전망대 티켓</h3>
+        <div class="aff-official">클룩 상품번호 98140 · 일반 입장권</div>
+        <p>1박 2일 투어의 점심과 별개로, 전망대만 오르고 싶을 때 따로 예약하는 입장권입니다. 유리 외벽 엘리베이터로 52초 만에 775피트(236m) 상공에 올라 폭포 세 개와 캐나다·미국 양쪽 풍경을 한눈에 봅니다.</p>
+        <div class="aff-price">₩18,800~<small>일반가 ₩23,500 · 2027.1.2</small></div>
+        <ul class="aff-facts">
+          <li><b>포함</b>스카이론 타워 전망대 입장 (실내·실외)</li>
+          <li><b>예약</b>지정한 날짜에만 사용 · 24시간 전 취소 가능 · 예약 즉시 확정</li>
+          <li><b>운영</b>08:00~23:59 (2027년 1월 2일 확인 기준)</li>
+          <li><b>추천</b>투어 점심과 별개로 전망대만 오르거나, 해 질 녘·폭죽 시간을 위에서 보고 싶은 분</li>
+          <li><b>팁</b>불꽃 시간에 맞추려면 20~30분 전에 올라가 창가 자리를 잡으세요. 실내 전망대가 있어 겨울에도 편합니다.</li>
+        </ul>
+        <div class="aff-foot">
+          <a class="aff-go" href="https://affiliate.klook.com/sl/gWDMY7q" target="_blank" rel="noopener noreferrer sponsored">클룩에서 보기 <span class="ar" aria-hidden="true">↗</span></a>
+          <span class="aff-rate">4.7 / 5 · 후기 25건 · 900+명 선택</span>
+        </div>
+      </article>
+    </div>
+    <p class="note-inline">가격과 포함 사항은 2027년 1월 2일 마이리얼트립(상품 3509784)과 클룩(상품 44602·98140·100670) 페이지에서 확인한 값입니다. 날짜·옵션·환율에 따라 달라지니 예약 화면에서 다시 확인하세요.</p>
+
+    <h3 class="sub-h">상품 한눈에 비교<span class="en">Compare</span></h3>
+    <table class="tbl multi wrap">
+      <thead><tr><th>상품</th><th>구성·소요</th><th>가격 (2027.1.2)</th><th>이런 분께</th><th>예약처</th></tr></thead>
+      <tbody>
+        <tr><td>타미스 나이아가라 1박 2일</td><td data-l="구성·소요">차량·한국어 가이드·호텔 1박·스카이론 3코스 런치·호텔 조식 / 1박 2일(41시간)</td><td data-l="가격">674,752원~ (1인·2인 1실 쿠폰가)</td><td data-l="이런 분께">뉴욕·뉴저지 출발, 폭포 옆 1박, 한국어 가이드</td><td data-l="예약처">마이리얼트립 3509784 <span class="pill warm">직접 이용</span></td></tr>
+        <tr><td>나이아가라 폭포 헬리콥터 &amp; 스카이론 타워</td><td data-l="구성·소요">헬리콥터 12분·시티 크루즈(계절)·저니 비하인드 더 폴스·스카이론 점심·드라이빙 투어 / 4시간 30분</td><td data-l="가격">₩466,500 (1인)</td><td data-l="이런 분께">캐나다 현지에서 하루를 알차게, 헬리콥터 체험</td><td data-l="예약처">클룩 44602</td></tr>
+        <tr><td>스카이론 타워 전망대 티켓</td><td data-l="구성·소요">전망대 일반 입장(실내·실외) / 자유 관람</td><td data-l="가격">₩18,800~ (일반가 ₩23,500)</td><td data-l="이런 분께">전망대만, 또는 야경·폭죽을 위에서 보고 싶을 때</td><td data-l="예약처">클룩 98140</td></tr>
+        <tr><td>토론토 출발 일일 투어</td><td data-l="구성·소요">호텔 픽업·가이드·메이플 시럽 시음·폭포 자유시간 3~4시간 / 약 9시간</td><td data-l="가격">₩100,300~ (옵션별 상이)</td><td data-l="이런 분께">토론토 숙박객, 차 없이 하루 다녀오기</td><td data-l="예약처">클룩 100670 · <a class="tlink" href="#s16">16번 상세</a></td></tr>
+      </tbody>
+    </table>
+    <div class="bk">
+      <a href="https://affiliate.klook.com/sl/1KczYtw" target="_blank" rel="noopener noreferrer sponsored"><span class="ic" aria-hidden="true">◎</span>토론토 출발 일일 투어 보기<span class="ar" aria-hidden="true">↗</span></a>
+    </div>
+    <p class="note-inline">타미스 1박 2일 상품은 01번·11번의 기존 마이리얼트립 버튼과 위의 ‘직접 이용한 상품’ 카드가 같은 상품(3509784)으로 연결됩니다. 두 링크 모두 제휴 링크이며 상품과 요금은 같습니다.</p>
+
+    <div class="callout">
+      <span class="t">어떤 상품을 고를까</span>
+      <ul>
+        <li><b>뉴욕에서 출발해 하룻밤</b> — 타미스 1박 2일. 이동이 길어 1박으로 나누는 편이 낫습니다.</li>
+        <li><b>이미 캐나다 쪽에 있고 하루만</b> — 클룩 헬리콥터 &amp; 스카이론 타워 투어.</li>
+        <li><b>전망대·야경이 목표</b> — 스카이론 타워 전망대 티켓만 따로. 저녁 폭죽 시간에 맞추기 좋습니다.</li>
+        <li><b>토론토에서 차 없이</b> — 클룩 토론토 출발 일일 투어. 자세한 내용은 16번에 정리했습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= 13 ================= -->
+  <section id="s13" class="sec">
+    <div class="sec-head"><span class="sec-num">13</span><h2>저녁의 나이아가라 — 폭죽과 야간 조명</h2></div>
+    <p class="lede">폭포의 낮이 끝나면 매일 밤 조명이 들어오고, 시즌에는 폭죽이 협곡 위로 올라갑니다. 조명과 폭죽은 다른 프로그램입니다. 조명은 1년 내내 매일, 폭죽은 시즌·요일별로 열립니다. 아래는 2027년 1월 2일 나이아가라 파크스와 나이아가라 폴스 투어리즘 공식 안내로 확인한 내용입니다.</p>
+
+    <h3 class="sub-h">폭죽 일정 — 시즌과 요일별 시간<span class="en">Fireworks</span></h3>
+    <table class="tbl multi">
+      <thead><tr><th>기간</th><th>시간</th><th>메모</th></tr></thead>
+      <tbody>
+        <tr><td>여름 시즌 (2026)</td><td data-l="시간">5월 15일 – 10월 12일 · 매일 밤 22:00</td><td data-l="메모">2026 시즌 공식 일정. 2027년 여름 일정은 2027년 1월 2일 현재 아직 발표되지 않았습니다.</td></tr>
+        <tr><td>겨울 축제 초반</td><td data-l="시간">2026년 11월 14일 – 12월 12일 · 금·토 20:00</td><td data-l="메모">Winter Festival of Lights 기간</td></tr>
+        <tr><td>연말 연휴</td><td data-l="시간">2026년 12월 18일 – 2027년 1월 2일 · 매일 밤 20:00</td><td data-l="메모">매일 진행</td></tr>
+        <tr><td>새해 전야</td><td data-l="시간">2026년 12월 31일 · 21:00, 자정</td><td data-l="메모">자정 불꽃은 9분으로 확대</td></tr>
+        <tr><td>시즌 피날레</td><td data-l="시간">2027년 1월 8일 – 9일 · 금·토 20:00</td><td data-l="메모">Winter Festival of Lights 마지막 불꽃</td></tr>
+        <tr><td>특별 확대</td><td data-l="시간">캐나다 데이(7월 1일) · 독립기념일(7월 4일)</td><td data-l="메모">일반 5분 → 9분 확대 (나이아가라 폴스 투어리즘 안내)</td></tr>
+      </tbody>
+    </table>
+    <ul class="tips" style="margin-top:18px">
+      <li><b>길이</b><span>일반 불꽃은 약 5분입니다. 짧기 때문에 시작 시간에 맞춰 미리 자리를 잡는 게 중요합니다.</span></li>
+      <li><b>발사 위치</b><span>아메리칸 폭포와 호스슈 폭포 사이 나이아가라 협곡에서 쏩니다. 폭포를 등지지 말고 폭포 쪽을 향해 서야 폭죽과 폭포가 한 화면에 들어옵니다.</span></li>
+      <li><b>취소·변동</b><span>강한 바람 등 안전 문제로 취소될 수 있습니다. 나이아가라 파크스 취소 안내 자동전화 <b>1.877.642.7275</b>, 현장 직원, 공식 소셜 공지를 확인하세요.</span></li>
+      <li><b>무료</b><span>퀸 빅토리아 파크 같은 공공 구역에서 보는 폭죽은 무료입니다. 스카이론 타워·스카이휠처럼 유료 시설에서 보면 해당 입장료가 필요합니다.</span></li>
+    </ul>
+    <p class="src">출처: <a href="https://www.niagaraparks.com/events/falls-fireworks/" target="_blank" rel="noopener">Niagara Parks — Falls Fireworks</a> · <a href="https://www.niagarafallstourism.com/fireworks/" target="_blank" rel="noopener">Niagara Falls Tourism — Fireworks</a> (2027년 1월 2일 확인)</p>
+
+    <h3 class="sub-h">야간 조명 — 매일 밤, 계절별 점등 시간<span class="en">Illumination</span></h3>
+    <p>조명은 폭죽이 없는 날에도 매일 밤 켜집니다. 해가 지는 시각에 맞춰 점등 시간이 계절마다 다르고, 소등 시간도 1시 또는 2시로 달라집니다. 아래는 나이아가라 파크스의 연간 안내표입니다.</p>
+    <table class="tbl">
+      <thead><tr><th>기간</th><th>점등 – 소등</th></tr></thead>
+      <tbody>
+        <tr><td>1월 1일 – 1월 31일</td><td class="num">17:00 – 01:00</td></tr>
+        <tr><td>2월 1일 – 3월 11일</td><td class="num">17:30 – 01:00</td></tr>
+        <tr><td>3월 12일 – 3월 31일</td><td class="num">19:30 – 02:00</td></tr>
+        <tr><td>4월 1일 – 5월 14일</td><td class="num">20:00 – 02:00</td></tr>
+        <tr><td>5월 15일 – 7월 31일</td><td class="num">20:30 – 02:00</td></tr>
+        <tr><td>8월 1일 – 8월 15일</td><td class="num">20:00 – 02:00</td></tr>
+        <tr><td>8월 16일 – 8월 31일</td><td class="num">19:30 – 02:00</td></tr>
+        <tr><td>9월 1일 – 9월 19일</td><td class="num">19:00 – 02:00</td></tr>
+        <tr><td>9월 20일 – 9월 30일</td><td class="num">18:30 – 02:00</td></tr>
+        <tr><td>10월 1일 – 10월 15일</td><td class="num">18:15 – 02:00</td></tr>
+        <tr><td>10월 16일 – 10월 31일</td><td class="num">18:00 – 02:00</td></tr>
+        <tr><td>11월 1일 – 12월 31일</td><td class="num">16:30 – 02:00</td></tr>
+      </tbody>
+    </table>
+    <ul class="tips" style="margin-top:18px">
+      <li><b>어디서</b><span>조명은 퀸 빅토리아 플레이스 옆 조명 타워, 테이블 락 센터 지붕, 아메리칸 폭포 맞은편 협곡에 있는 LED에서 비춥니다. 2016년에 기존 조명을 LED로 교체해 밝기와 색의 폭이 훨씬 넓어졌습니다.</span></li>
+      <li><b>색</b><span>밤마다 색이 바뀌고, 자선 행사·기념일에는 지정한 색으로 잠시 바뀝니다. 시간은 추정치라 날씨와 빛 조건에 따라 달라질 수 있습니다.</span></li>
+      <li><b>계절</b><span>11~12월은 16:30이면 켜져 저녁 내내 조명을 볼 수 있고, 한여름에는 20:30에 켜집니다. 여름에 갈 계획이라면 일몰 이후로 일정을 잡으세요.</span></li>
+    </ul>
+    <p class="src">출처: <a href="https://www.niagaraparks.com/events/falls-illumination/" target="_blank" rel="noopener">Niagara Parks — Falls Illumination</a> · <a href="https://www.niagarafallstourism.com/illumination/" target="_blank" rel="noopener">Niagara Falls Tourism — Illumination</a> (2027년 1월 2일 확인)</p>
+
+    <h3 class="sub-h">어디서 보나 — 폭죽·야경 명당 비교<span class="en">Best views</span></h3>
+    <table class="tbl multi wrap">
+      <thead><tr><th>장소</th><th>보기</th><th>장점</th><th>주의·도착 권장</th></tr></thead>
+      <tbody>
+        <tr><td>퀸 빅토리아 파크 <span class="pill">공식 추천</span></td><td data-l="보기">폭죽이 협곡에서 발사돼 폭포와 함께 정면으로 보입니다.</td><td data-l="장점">무료. 잔디밭이나 파라펫 벽 어디서나 볼 수 있고 테이블 락 바로 옆입니다.</td><td data-l="주의·도착">가장 인기 있는 곳. 폭죽 30~60분 전에 도착해 자리를 잡으세요.</td></tr>
+        <tr><td>테이블 락 센터 · 저니 비하인드 더 폴스 물가</td><td data-l="보기">폭포 바로 앞에서 물안개·소리와 함께 폭죽을 봅니다.</td><td data-l="장점">폭포의 위압감이 가장 가까운 자리. 걸어서 바로 갈 수 있습니다.</td><td data-l="주의·도착">물안개로 젖기 쉬워 방수팩·우비가 필요합니다. 30분 전 도착.</td></tr>
+        <tr><td>스카이론 타워 전망대</td><td data-l="보기">775피트 상공에서 360°로 조명과 폭죽을 내려다봅니다.</td><td data-l="장점">비·바람의 영향을 덜 받고, 폭포와 야경을 위에서 담을 수 있습니다.</td><td data-l="주의·도착">유료 입장권 필요. 일몰 30~45분 전에 올라가고, 끝난 뒤 하행 엘리베이터가 붐빕니다.</td></tr>
+        <tr><td>오크스 가든 시어터</td><td data-l="보기">폭포 옆 정원에서 조명이 켜진 폭포와 파크웨이를 봅니다.</td><td data-l="장점">무료이고 비교적 한산합니다.</td><td data-l="주의·도착">폭포 바로 앞은 아니어서 산책 겸 들르기 좋습니다.</td></tr>
+        <tr><td>나이아가라 스카이휠 (클리프턴 힐)</td><td data-l="보기">175피트(약 53m) 높이의 곤돌라에서 야경과 조명을 봅니다.</td><td data-l="장점">냉·난방 곤돌라라 연중 운행합니다.</td><td data-l="주의·도착">유료. 한 바퀴 8~12분이라 불꽃 시간에 맞춰 탑승하세요.</td></tr>
+        <tr><td>폴스뷰 호텔 객실</td><td data-l="보기">창밖으로 조명과 폭죽이 보입니다.</td><td data-l="장점">사람에 밀리지 않고 편하게 봅니다.</td><td data-l="주의·도착">객실 뷰를 꼭 확인하세요. 폭포뷰 객실은 요금이 높습니다.</td></tr>
+        <tr><td>퀸 빅토리아 플레이스 레스토랑 테라스</td><td data-l="보기">저녁 식사와 함께 폭포·폭죽을 봅니다.</td><td data-l="장점">나이아가라 파크스가 꼽는 자리입니다.</td><td data-l="주의·도착">예약이 필요합니다.</td></tr>
+      </tbody>
+    </table>
+    <p class="src">출처: <a href="https://www.niagaraparks.com/events/falls-fireworks/" target="_blank" rel="noopener">Niagara Parks — Falls Fireworks FAQ</a> · <a href="https://www.niagarafallstourism.com/fireworks/" target="_blank" rel="noopener">Niagara Falls Tourism — Top Places to Watch</a> · <a href="https://www.skylon.com/the-view/fireworks/" target="_blank" rel="noopener">Skylon Tower — Fireworks</a></p>
+
+    <div class="callout sea">
+      <span class="t">폭죽과 조명은 별개입니다</span>
+      폭죽이 취소되는 날에도 조명은 매일 밤 켜집니다. 바람이 많이 부는 날에는 폭죽을 기대하지 말고 조명 산책과 실내 코스(클리프턴 힐 미드웨이 등)로 일정을 바꾸는 편이 좋습니다.
+    </div>
+
+    <h3 class="sub-h">겨울 축제 — Winter Festival of Lights<span class="en">2026.11.14 – 2027.1.10</span></h3>
+    <div class="card">
+      <div class="body">
+        <div class="kicker">44th Annual · FREE</div>
+        <h3>44회 윈터 페스티벌 오브 라이츠 <span class="pill warm">2026.11.14 – 2027.1.10</span></h3>
+        <p class="small">나이아가라 파크웨이(클리프턴 힐~더퍼린 아일랜드) 8km 구간과 폴스뷰·런디스 레인에 300만 개가 넘는 전구와 75개 이상의 조명 디스플레이가 설치됩니다. 입장은 무료이고, 조명은 축제 기간 매일 <b>17:00~자정</b> 켜집니다. 더퍼린 아일랜드에서는 자발적 기부를 받습니다.</p>
+        <ul class="tips">
+          <li><b>걷기</b><span>테이블 락이나 클리프턴 힐에 차를 두고 조명 산책로를 걸어 보세요.</span></li>
+          <li><b>운전</b><span>차가 있다면 런디스 레인과 더퍼린 아일랜드를 먼저 운전해 둘러본 뒤, 테이블 락이나 클리프턴 힐에 주차해 걸어 다니는 코스를 나이아가라 폴스 투어리즘이 권합니다.</span></li>
+          <li><b>주차</b><span>폭죽 시간에는 테이블 락 주변 주차장이 붐빕니다. WEGO나 도보 이동이 편합니다.</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="src">출처: <a href="https://www.niagaraparks.com/events/winter-festival-of-lights/" target="_blank" rel="noopener">Niagara Parks — 44th Annual Winter Festival of Lights</a> · <a href="https://www.niagarafallstourism.com/wfol/" target="_blank" rel="noopener">Niagara Falls Tourism — Winter Festival of Lights</a></p>
+
+    <h3 class="sub-h">야경·폭죽 사진 팁<span class="en">Night photography</span></h3>
+    <ul class="tips">
+      <li><b>고정</b><span>스마트폰은 야간 모드로, 양손으로 고정하거나 난간·가방에 기대어 흔들림을 줄이세요. 작은 삼각대가 있으면 더 좋습니다.</span></li>
+      <li><b>구도</b><span>디지털 줌 대신 1배·광각으로 폭포와 스카이론 타워를 함께 넣으면 나이아가라다운 사진이 됩니다. 폭죽은 5분뿐이니 첫 발 전에 구도와 초점을 미리 잡아 두세요.</span></li>
+      <li><b>노출</b><span>화면을 탭해 초점을 맞추고 밝기를 살짝 낮추면 불꽃의 색이 날아가지 않습니다. 불꽃은 연속 촬영이나 4K 영상으로 담아도 좋습니다.</span></li>
+      <li><b>물안개</b><span>테이블 락 쪽은 물안개가 계속 날립니다. 렌즈 닦을 천과 방수 파우치를 챙기세요.</span></li>
+      <li><b>시간</b><span>조명은 1시~2시까지 켜져 있습니다. 불꽃이 끝나고 사람이 빠진 뒤에 천천히 조명 사진을 찍기 좋습니다.</span></li>
+      <li><b>겨울</b><span>추운 날은 배터리가 빨리 닳습니다. 보조배터리와 터치 장갑을 챙기세요.</span></li>
+    </ul>
+  </section>
+
+  <!-- ================= 14 ================= -->
+  <section id="s14" class="sec">
+    <div class="sec-head"><span class="sec-num">14</span><h2>낮부터 밤까지 — 추천 동선</h2></div>
+    <p class="lede">폭포를 낮에만 보고 돌아가면 밤의 조명과 폭죽을 놓칩니다. 캐나다 쪽에서 하루를 보낸다면 오전 폭포 체험 → 오후 스카이론 타워 → 늦은 오후 클리프턴 힐 → 저녁 조명·폭죽 순서가 동선이 짧습니다. 1박 2일 투어로 온 날에는 투어 일정표를 우선하세요.</p>
+    <ul class="tl">
+      <li><b>09:00</b><div><strong>테이블 락 · 저니 비하인드 더 폴스</strong><span>폭포가 가장 가까운 자리에서 시작합니다. 오전 일찍이 사람이 적습니다. 겨울에는 실내인 저니 비하인드 더 폴스와 나이아가라 테이크스 플라이트가 중심입니다.</span></div></li>
+      <li><b>11:00</b><div><strong>나이아가라 시티 크루즈</strong><span>보통 4~11월 운항합니다(2026년은 5월 1일 개항). 폭포 바로 아래까지 들어갔다 옵니다. 11월 이후에는 배가 쉬니 대신 실내 전망과 전시를 보세요.</span></div></li>
+      <li><b>12:30</b><div><strong>점심</strong><span>테이블 락 주변 또는 클리프턴 힐에서 먹습니다. 1박 2일 상품이면 이 시간대가 스카이론 타워 3코스 런치일 수 있으니 투어 일정을 확인하세요.</span></div></li>
+      <li><b>14:00</b><div><strong>스카이론 타워 전망대</strong><span>낮에 한 번 올라가 폭포 세 개를 한눈에 봅니다. 전망대만 볼 거면 12번의 전망대 티켓을 쓰면 됩니다.</span></div></li>
+      <li><b>15:30</b><div><strong>클리프턴 힐</strong><span>스카이휠·미드웨이·고카트를 아이와 함께. 비가 오면 실내인 그레이트 캐나디언 미드웨이로 옮기세요(15번 참고).</span></div></li>
+      <li><b>17:30</b><div><strong>저녁</strong><span>해가 지기 전에 식사를 마치고 퀸 빅토리아 파크 쪽으로 이동합니다.</span></div></li>
+      <li><b>일몰</b><div><strong>조명이 켜지는 시간</strong><span>계절에 따라 16:30~20:30 사이에 조명이 들어옵니다(13번 표 참고). 퀸 빅토리아 파크를 따라 폭포 조명을 보며 걷습니다.</span></div></li>
+      <li><b>폭죽</b><div><strong>20:00(겨울) · 22:00(여름 2026)</strong><span>퀸 빅토리아 파크 잔디밭이나 파라펫 벽에서 봅니다. 30~60분 전에 도착해 자리를 잡으세요. 겨울은 20:00, 여름은 22:00가 기준입니다.</span></div></li>
+      <li><b>폭죽 후</b><div><strong>클리프턴 힐 또는 호텔</strong><span>미드웨이·스카이휠은 늦은 밤까지 여는 날이 많습니다. 호텔이 폴스뷰라면 방에서 야경을 한 번 더 봅니다.</span></div></li>
+    </ul>
+    <div class="callout">
+      <span class="t">겨울에 간다면</span>
+      해가 일찍 져 16:30이면 조명이 켜집니다. 크루즈 대신 저니 비하인드 더 폴스·나이아가라 테이크스 플라이트를 넣고, 폭죽은 20:00라 저녁 식사 후 바로 보러 나가면 됩니다. 방한 장갑·방수 겉옷·미끄러지지 않는 신발을 챙기세요.
+    </div>
+    <p class="note-inline">운영 시간과 폭죽 시간은 계절·날씨에 따라 달라집니다. 방문 날 공식 안내를 확인하세요.</p>
+  </section>
+
+  <!-- ================= 15 ================= -->
+  <section id="s15" class="sec">
+    <div class="sec-head"><span class="sec-num">15</span><h2>폭포 뒤 클리프턴 힐 — 놀이동산·어트랙션</h2></div>
+    <p class="lede">클리프턴 힐은 폭포(테이블 락)에서 도보 10분 안팎의 대표 엔터테인먼트 거리입니다. 관람차·고카트·아케이드·왁스뮤지엄·미니골프가 한곳에 모여 있어 아이와 함께라면 오후부터 저녁까지 시간을 보내기 좋습니다. 아래 요금과 시간은 2027년 1월 2일 클리프턴 힐 공식 안내에서 확인한 값이며, 날씨와 시즌에 따라 바뀝니다.</p>
+
+    <table class="tbl multi wrap">
+      <thead><tr><th>어트랙션</th><th>무엇을 하나</th><th>요금·운영 (공식 확인)</th><th>팁</th></tr></thead>
+      <tbody>
+        <tr><td>나이아가라 스카이휠</td><td data-l="무엇을 하나">175피트(약 53m) 대관람차. 냉·난방 곤돌라로 8~12분 회전.</td><td data-l="요금·운영">성인 CAD 15 + HST · 3~12세 CAD 7 + HST · 연중 운행</td><td data-l="팁">밤에 타면 클리프턴 힐과 폭포 조명이 한눈에 들어옵니다. 휠체어 접근 가능.</td></tr>
+        <tr><td>나이아가라 스피드웨이</td><td data-l="무엇을 하나">입체 고가 트랙을 달리는 고카트.</td><td data-l="요금·운영">운전자 CAD 14 + HST(약 5분) · 동승 CAD 5 + HST · 운전자 키 147cm 이상</td><td data-l="팁">비·눈이 오면 트랙이 말라야 다시 열려 일시 중단됩니다. 겨울 운행 여부 확인.</td></tr>
+        <tr><td>그레이트 캐나디언 미드웨이</td><td data-l="무엇을 하나">70,000제곱피트 실내 아케이드. 300개 넘는 게임, 4D 시뮬레이터, 고스트 블래스터.</td><td data-l="요금·운영">게임별 크레딧 · 연중 · 늦은 밤까지 여는 날이 많음</td><td data-l="팁">비 오는 날과 폭죽 후 저녁 코스로 좋습니다. 실내라 날씨 영향이 적습니다.</td></tr>
+        <tr><td>크리피 캐슬 · 카니발 카오스</td><td data-l="무엇을 하나">실내 공포·인터랙티브 체험.</td><td data-l="요금·운영">개별 티켓 또는 펀 패스 포함</td><td data-l="팁">아이가 어리면 무서워할 수 있으니 취향을 먼저 확인하세요.</td></tr>
+        <tr><td>무비랜드 왁스뮤지엄</td><td data-l="무엇을 하나">영화·TV·음악 스타 왁스뮤지엄.</td><td data-l="요금·운영">개별 티켓 또는 펀 패스 포함 · 연중</td><td data-l="팁">실내라 겨울에도 편합니다.</td></tr>
+        <tr><td>스트라이크 게임 존</td><td data-l="무엇을 하나">10핀 볼링.</td><td data-l="요금·운영">개별 요금 · 연중</td><td data-l="팁">가족 단위로 한 게임 쉬어 가기 좋습니다.</td></tr>
+        <tr><td>다이노소어 어드벤처 골프 · 위저드 골프</td><td data-l="무엇을 하나">미니골프. 다이노소어는 야외, 위저드는 실내 글로우 골프.</td><td data-l="요금·운영">개별 요금 또는 펀 패스 · 다이노소어는 시즌 운행</td><td data-l="팁">추운 계절에는 실내인 위저드 골프를 고르세요.</td></tr>
+        <tr><td>클리프턴 힐 펀 패스</td><td data-l="무엇을 하나">스카이휠·크리피 캐슬·고스트 블래스터·위저드 골프·왁스뮤지엄·카니발 카오스·토이 스토어 4D 묶음.</td><td data-l="요금·운영">성인 CAD 34.95 · 12세 이하 CAD 22.95 (+세금)</td><td data-l="팁">세 곳 이상 탈 계획이면 펀 패스가 유리합니다. 가격·구성은 공식 사이트 확인.</td></tr>
+      </tbody>
+    </table>
+    <p class="src">출처: <a href="https://www.cliftonhill.com/niagara-falls-attractions" target="_blank" rel="noopener">Clifton Hill — Attractions &amp; Fun Pass</a> · <a href="https://www.cliftonhill.com/info/hours" target="_blank" rel="noopener">Clifton Hill — Hours</a> · 스카이휠·스피드웨이·미드웨이 각 공식 페이지 (2027년 1월 2일 확인)</p>
+
+    <ul class="tips" style="margin-top:18px">
+      <li><b>아이 동반</b><span>스카이휠은 전 연령, 스피드웨이는 운전자 147cm·동승 101cm 이상이면 탈 수 있습니다. 3~12세는 스카이휠·스피드웨이 요금이 따로 있습니다.</span></li>
+      <li><b>덜 붐비는 때</b><span>클리프턴 힐 공식 안내는 오전 11시 전이 가장 한산하고 평일이 주말보다 여유롭다고 안내합니다.</span></li>
+      <li><b>비 오는 날</b><span>미드웨이·왁스뮤지엄·볼링·실내 공포체험·스카이휠(밀폐 곤돌라)로 일정을 짜면 날씨 영향을 덜 받습니다.</span></li>
+      <li><b>주차</b><span>클리프턴 힐 메인 주차장이 있고, 폭포 바로 옆은 나이아가라 파크스 Falls Parking(Lot A)입니다. 두 곳 모두 유료이고 요금은 변동됩니다.</span></li>
+      <li><b>밤 코스</b><span>폭죽이 끝난 뒤 미드웨이·스카이휠이 늦게까지 열어 아이와 마무리 코스로 좋습니다.</span></li>
+    </ul>
+
+    <div class="callout">
+      <span class="t">마린랜드는 운영하지 않습니다</span>
+      마린랜드(Marineland)는 <b>2024년 9월 1일 이후 일반 관람을 하지 않습니다.</b> 2026년 9월 남아 있던 벨루가·돌고래의 이전이 끝났고, 부지는 매각·재개발 논의 단계입니다. 2027년 1월 현재 어트랙션으로 운영하지 않으니 일정에 넣지 마세요.
+    </div>
+    <p class="src">출처: <a href="https://www.cbc.ca/news/canada/hamilton/marineland-niagara-last-beluga-9.7327953" target="_blank" rel="noopener">CBC News — Canada’s last captive whales leave Marineland (2026.9.1)</a></p>
+  </section>
+
+  <!-- ================= 16 ================= -->
+  <section id="s16" class="sec">
+    <div class="sec-head"><span class="sec-num">16</span><h2>캐나다(토론토)에서 오는 길</h2></div>
+    <p class="lede">토론토에서 나이아가라 폭포까지는 약 125~130km, 차로 1시간 30분~2시간 거리입니다. 차가 없어도 GO 기차·버스, 고속버스, 투어 상품으로 갈 수 있습니다. 요금과 시간표는 2027년 1월 2일 공식 안내에서 확인했고, 운행 상황에 따라 달라집니다.</p>
+
+    <table class="tbl multi wrap">
+      <thead><tr><th>방법</th><th>소요 시간</th><th>비용</th><th>장점</th><th>주의·추천</th></tr></thead>
+      <tbody>
+        <tr><td>GO Transit (기차·버스 + WEGO)</td><td data-l="소요 시간">약 2시간 30분 내외</td><td data-l="비용">GO+WEGO 1일 패키지: 주말 CAD 22 · 평일 CAD 34<br>2일: 주말 CAD 35 · 평일 CAD 40</td><td data-l="장점">기차역에서 WEGO로 테이블 락까지 연결. 주차 걱정 없이 다녀옵니다.</td><td data-l="주의·추천">직행 열차 편수가 적어 평일 낮에는 Lakeshore West로 벌링턴까지 간 뒤 GO Bus 12로 갈아타는 경우가 많습니다. 12세 이하 GO 무료.</td></tr>
+        <tr><td>FlixBus</td><td data-l="소요 시간">최소 1시간 30분 (125km)</td><td data-l="비용">CAD 19.98부터 (2027.1.2)</td><td data-l="장점">저렴하고 토론토 유니언 버스터미널 등에서 출발. 테이블 락과 래피즈뷰에 정차합니다.</td><td data-l="주의·추천">교통 상황에 따라 시간이 늘어납니다. 래피즈뷰 하차 시 티켓을 보여주면 무료 WEGO 셔틀을 탈 수 있습니다.</td></tr>
+        <tr><td>Megabus</td><td data-l="소요 시간">약 2시간</td><td data-l="비용">노선 페이지 확인 (세일가 빈번)</td><td data-l="장점">토론토 버스터미널에서 나이아가라폴스 버스터미널(4555 Erie Ave)로 직행. 성수기에는 거의 매시간 증편.</td><td data-l="주의·추천">버스터미널에서 폭포까지는 WEGO나 택시를 타야 합니다. 공식 시간표 확인.</td></tr>
+        <tr><td>렌터카·자차 (QEW)</td><td data-l="소요 시간">약 1시간 30분~2시간</td><td data-l="비용">유류비 + 주차료</td><td data-l="장점">일정이 자유롭고 와이너리·나이아가라온더레이크까지 들를 수 있습니다.</td><td data-l="주의·추천">QEW를 타고 오면 됩니다. Falls Parking(Lot A)은 테이블 락 바로 옆(요금 변동), Rapidsview(Lot C)는 1일 CAD 10에 WEGO로 7~8분(겨울 휴장).</td></tr>
+        <tr><td>투어 상품 (토론토 출발)</td><td data-l="소요 시간">약 9시간</td><td data-l="비용">₩100,300부터</td><td data-l="장점">호텔 픽업과 영어 가이드. 메이플 시럽 시음·월풀 정차까지 포함.</td><td data-l="주의·추천">영어 진행이고, 크루즈·저니 비하인드 더 폴스 입장은 옵션에 따라 별도입니다.</td></tr>
+      </tbody>
+    </table>
+    <p class="src">출처: <a href="https://www.niagaraparks.com/parking-and-transportation/traveling-from-toronto/" target="_blank" rel="noopener">Niagara Parks — Toronto to Niagara Falls (GO+WEGO 패키지)</a> · <a href="https://www.gotransit.com/en/partners-and-promotions/toronto-to-niagara-falls-weekday-trips" target="_blank" rel="noopener">GO Transit</a> · <a href="https://www.flixbus.ca/bus-routes/toronto-on-niagara-falls-on" target="_blank" rel="noopener">FlixBus</a> · <a href="https://ca.megabus.com/route-guides/toronto-to-niagara-falls-bus" target="_blank" rel="noopener">Megabus</a> · <a href="https://www.niagaraparks.com/parking-and-transportation/niagara-parks-parking/" target="_blank" rel="noopener">Niagara Parks — Parking</a> (2027년 1월 2일 확인)</p>
+
+    <h3 class="sub-h">토론토에서 출발하는 일일 투어<span class="en">Toronto pick-up</span></h3>
+    <div class="aff-grid">
+      <article class="aff-card aff-span">
+        <div class="aff-top"><span class="aff-brand">Klook</span><span class="aff-tag">토론토 출발 · 당일</span></div>
+        <h3>토론토 나이아가라 폭포 보트 크루즈 일일 투어</h3>
+        <div class="aff-official">클룩 상품번호 100670 · 토론토·미시사가 호텔 픽업</div>
+        <p>토론토 시내와 미시사가에서 픽업해 나이아가라 폭포까지 다녀오는 약 9시간 일일 투어입니다. 07:30~08:35 사이 픽업 → 10:00 메이플 리프 플레이스에서 메이플 시럽 3종 시음 → 10:30~14:45 나이아가라 폭포에서 자유시간 3~4시간 → 14:45 나이아가라 월풀 사진 정차 → 16:15~18:15 사이 복귀 순서입니다.</p>
+        <div class="aff-price">₩100,300~<small>1인 · 클룩 표시가 (2027.1.2) · 옵션별 상이</small></div>
+        <ul class="aff-facts">
+          <li><b>포함</b>영어 운전기사·가이드 · 차내 실시간 해설 · 미팅 장소 왕복 이동 · 운영업체 보험 · 우비</li>
+          <li><b>불포함</b>보트 크루즈·저니 비하인드 더 폴스 입장(선택 옵션) · 식사·음료 · 팁 · 아동용 카시트 · 버스 수하물</li>
+          <li><b>진행</b>영어 · 조인 그룹(최대 30인) · 24시간 전 전액 환불 · 예약 즉시 확정 · 여권 불필요(미국 국경을 넘지 않음)</li>
+          <li><b>추천</b>토론토에 숙소가 있고, 차 없이 하루에 폭포와 메이플 시럽·월풀까지 보고 싶은 분</li>
+          <li><b>팁</b>예약 시 영문 호텔명과 주소를 입력하세요. 겨울에는 보트가 쉬어 저니 비하인드 더 폴스로 대체되는 옵션이 있습니다. 유모차·휠체어 탑승 불가.</li>
+        </ul>
+        <div class="aff-foot">
+          <a class="aff-go" href="https://affiliate.klook.com/sl/1KczYtw" target="_blank" rel="noopener noreferrer sponsored">클룩에서 보기 <span class="ar" aria-hidden="true">↗</span></a>
+          <span class="aff-rate">4.8 / 5 · 후기 172건 · 2K+명 선택</span>
+        </div>
+      </article>
+    </div>
+    <p class="note-inline">투어 가격·포함 사항은 2027년 1월 2일 클룩 상품 페이지(100670)에서 확인했습니다. 옵션(입장권 포함 여부)과 날짜에 따라 달라질 수 있습니다.</p>
+
+    <h3 class="sub-h">나이아가라 시내 이동 — WEGO 버스<span class="en">Getting around</span></h3>
+    <ul class="tips">
+      <li><b>요금</b><span>성인 24시간 CAD 17 · 48시간 CAD 20, 3~12세 CAD 13 · 16 (세금 포함, 나이아가라 파크스 2027년 1월 확인). 2세 이하는 무료입니다.</span></li>
+      <li><b>노선</b><span>블루 라인과 그린 라인이 폭포 입구의 테이블 락 센터에서 만납니다. 테이블 락·클리프턴 힐·호텔가를 오갈 때 쓰기 좋습니다.</span></li>
+      <li><b>운행</b><span>연중 운행합니다. 5~10월에는 나이아가라온더레이크 셔틀(오렌지 라인)이 WEGO 티켓에 포함됩니다.</span></li>
+      <li><b>공항에서</b><span>토론토 피어슨 공항에서는 UP Express로 유니언역까지 간 뒤 GO train·버스로 갈아타는 방법이 있습니다.</span></li>
+    </ul>
+    <p class="src">출처: <a href="https://www.niagaraparks.com/parking-and-transportation/wego-niagara-falls-bus/" target="_blank" rel="noopener">Niagara Parks — WEGO Niagara Falls Bus</a> (2027년 1월 2일 확인)</p>
+  </section>
+
+  <!-- ================= 17 ================= -->
+  <section id="s17" class="sec">
+    <div class="sec-head"><span class="sec-num">17</span><h2>뉴욕에서 오는 길</h2></div>
+    <p class="lede">뉴욕에서 나이아가라까지는 약 400마일(약 640km)입니다. 항공·기차·버스·렌터카 네 가지 방법이 있고, 기차와 버스는 캐나다 쪽 나이아가라로 바로 들어갑니다. 아래는 2027년 1월 2일 각 운영사 공식 안내에서 확인한 내용입니다.</p>
+
+    <table class="tbl multi wrap">
+      <thead><tr><th>방법</th><th>소요 시간</th><th>비용</th><th>장점</th><th>주의·추천</th></tr></thead>
+      <tbody>
+        <tr><td>항공 · 버펄로(BUF)</td><td data-l="소요 시간">비행 1시간 20분 전후 + 공항에서 약 30~40분(미국 쪽) / 캐나다 쪽은 국경 대기 포함</td><td data-l="비용">항공권 변동</td><td data-l="장점">가장 빠릅니다. JFK·LGA 등에서 출발편이 있습니다.</td><td data-l="주의·추천">BUF에서 렌터카·택시·우버/리프트·공항 셔틀·FlixBus·NFTA 버스가 있습니다. 공항에서 캐나다 쪽까지는 국경 통과가 필요합니다.</td></tr>
+        <tr><td>기차 · Maple Leaf</td><td data-l="소요 시간">뉴욕 → 나이아가라폴스(ON) 약 10시간 · 토론토~뉴욕 전 구간 약 12시간 30분</td><td data-l="비용">구간별 변동</td><td data-l="장점">맨해튼 한복판에서 타서 국경 검사를 거쳐 캐나다 쪽 나이아가라역에 도착합니다. 경치가 좋고 좌석이 넓습니다.</td><td data-l="주의·추천">메이플 리프는 하루 1편입니다. 국경에서 승객 전원이 내려 입국심사를 받습니다. 늦은 오후~저녁 도착이라 1박 계획이 좋습니다.</td></tr>
+        <tr><td>버스 · 고속버스</td><td data-l="소요 시간">최소 8시간 5분 ~ 10시간 이상</td><td data-l="비용">US$55.46부터 (2027.1.2)</td><td data-l="장점">FlixBus·Greyhound 등이 다니며 가장 저렴한 편입니다.</td><td data-l="주의·추천">장거리이고 국경 정차가 있습니다. FlixBus 기준 1일 여러 편이며, 예약 시점·교통에 따라 시간이 달라집니다.</td></tr>
+        <tr><td>렌터카 · 자차</td><td data-l="소요 시간">약 7~8시간 (약 630km)</td><td data-l="비용">유류비·통행료·렌터카 요금</td><td data-l="장점">I-90·I-190으로 날짜와 경유지를 자유롭게 정할 수 있습니다.</td><td data-l="주의·추천">렌터카 회사에 국경 횡단 계획을 미리 알리고, 캐나다 비거주자 보험 카드(무료)를 받으세요. 일방향 반납은 제한될 수 있습니다.</td></tr>
+      </tbody>
+    </table>
+    <p class="src">출처: <a href="https://www.niagarafallsusa.com/planning-tools/transportation/" target="_blank" rel="noopener">Niagara Falls USA — Transportation</a> · <a href="https://www.amtrak.com/maple-leaf-train" target="_blank" rel="noopener">Amtrak — Maple Leaf</a> · <a href="https://www.flixbus.com/bus-routes/bus-new-york-ny-niagara-falls-on" target="_blank" rel="noopener">FlixBus — New York to Niagara Falls</a> · <a href="https://www.avis.com/en/help/usa-faqs/driving-to-mexico-canada" target="_blank" rel="noopener">Avis — Driving to Canada</a> (2027년 1월 2일 확인)</p>
+
+    <h3 class="sub-h">국경 통과 핵심 체크 — 레인보우 브리지<span class="en">Border crossing</span></h3>
+    <div class="card">
+      <div class="body">
+        <div class="kicker">Rainbow Bridge · Niagara Falls Bridge Commission</div>
+        <h3>도보로도 건널 수 있는 유일한 다리 <span class="pill warm">24시간</span></h3>
+        <ul class="tips">
+          <li><b>다리</b><span>래인보우 브리지는 차량과 도보 모두 통행할 수 있고 24시간 운영합니다. 나이아가라 폭포 브리지 위원회 안내상 도보로 건널 수 있는 곳은 래인보우 브리지뿐이고, 루이스턴-퀸스턴과 월풀 브리지는 도보 통행이 안 됩니다(월풀은 NEXUS 전용).</span></li>
+          <li><b>도보 요금</b><span>도보 통행료는 미국 방향으로 갈 때만 받습니다. 미국 25센트 동전 정확한 금액(US$1.00) 또는 카드·모바일 탭 CAD/US$1.25입니다.</span></li>
+          <li><b>여권</b><span>모든 여행자에게 여권 원본이 필요합니다. 아이나 미성년자를 동반하면 추가 서류를 요구할 수 있으니 캐나다 국경 서비스(CBSA) 안내를 확인하세요.</span></li>
+          <li><b>미국 입국(ESTA)</b><span>한국 여권은 미국 무비자(VWP)로 입국하지만 ESTA 승인이 필요합니다. 2022년 10월부터는 육로로 미국에 들어갈 때도 ESTA가 필요합니다(CBP). 뉴욕에서 출발했다면 이미 승인을 받았는지 확인하세요.</span></li>
+          <li><b>캐나다 입국(eTA)</b><span>한국 여권은 항공으로 캐나다에 들어가거나 환승할 때 eTA가 필요합니다. 차·버스·기차·배로 육로 국경을 넘을 때는 eTA 없이 여권으로 입국할 수 있습니다(Canada.ca).</span></li>
+          <li><b>ArriveCAN</b><span>현재 ArriveCAN 건강 신고는 필요하지 않습니다(나이아가라 파크스 안내).</span></li>
+          <li><b>렌터카</b><span>회사에 국경 횡단을 미리 알리고 캐나다 비거주자 보험 카드(노란 카드)와 렌터카 계약서를 차 안에 두세요. 회사·지점에 따라 국경 횡단이 제한될 수 있습니다.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout sea">
+      <span class="t">출발 전 확인</span>
+      위 내용은 2027년 1월 2일 공식 안내 기준의 요약입니다. 국적·체류 신분·입국 방법에 따라 달라질 수 있으니 출발 전 <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta/eligibility.html" target="_blank" rel="noopener">Canada.ca eTA 안내</a>와 <a href="https://www.cbp.gov/travel/international-visitors/esta/frequently-asked-questions-about-visa-waiver-program-vwp-and-electronic-system-travel" target="_blank" rel="noopener">CBP ESTA 안내</a>에서 꼭 다시 확인하세요. 국경 대기 시간은 <a href="https://www.niagarafallsbridges.com/" target="_blank" rel="noopener">Niagara Falls Bridge Commission</a>에서 실시간으로 볼 수 있습니다.
+    </div>
+    <p class="src">출처: <a href="https://www.niagarafallsbridges.com/crossing-info/pedestrian-crossing-information" target="_blank" rel="noopener">NFBC — Pedestrian Crossing</a> · <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/entry-requirements-country.html" target="_blank" rel="noopener">Canada.ca — What you need to enter Canada</a> · <a href="https://www.cbp.gov/newsroom/local-media-release/cbp-buffalo-reminder-esta-requirement-land-border-ports-entry" target="_blank" rel="noopener">CBP — ESTA at land border</a> · <a href="https://www.niagaraparks.com/visitor-information/u-s-visitor-tips/" target="_blank" rel="noopener">Niagara Parks — U.S. Visitor Tips</a> (2027년 1월 2일 확인)</p>
+  </section>
+
+  <!-- ================= 18 ================= -->
+  <section id="s18" class="sec">
+    <div class="sec-head"><span class="sec-num">18</span><h2>캐나다 측 vs 미국 측 — 어느 쪽에서 볼까</h2></div>
+    <p class="lede">나이아가라 폭포는 미국과 캐나다 국경에 걸쳐 있고, 두 나라 쪽에서 보는 풍경이 꽤 다릅니다. 뉴욕 주립공원 쪽은 폭포에 바짝 다가가는 재미, 온타리오 쪽은 폭포 세 개를 한눈에 담는 파노라마와 야간 조명·폭죽이 강점입니다.</p>
+    <table class="tbl multi wrap">
+      <thead><tr><th>항목</th><th>캐나다 측 (온타리오)</th><th>미국 측 (뉴욕)</th></tr></thead>
+      <tbody>
+        <tr><td>대표 뷰</td><td data-l="캐나다">호스슈 폭포를 정면으로, 폭포 세 개를 한눈에 담는 파노라마.</td><td data-l="미국">아메리칸 폭포·브라이덜 베일 폭포를 눈앞에서, 호스슈 폭포는 옆에서.</td></tr>
+        <tr><td>산책</td><td data-l="캐나다">퀸 빅토리아 파크, 테이블 락, 클리프턴 힐까지 걸어서 이어집니다.</td><td data-l="미국">나이아가라 폭포 주립공원(고트 아일랜드, 프로스펙트 포인트, 루나 아일랜드, 테라핀 포인트).</td></tr>
+        <tr><td>대표 액티비티</td><td data-l="캐나다">저니 비하인드 더 폴스, 나이아가라 시티 크루즈, 스카이론 타워, 클리프턴 힐.</td><td data-l="미국">케이브 오브 더 윈즈(연중, 겨울 09:00~16:00), 메이드 오브 더 미스트(2026년 4월 24일~11월 8일 운항, 겨울 휴항), 관측 타워.</td></tr>
+        <tr><td>밤 풍경</td><td data-l="캐나다">야간 조명과 폭죽을 정면으로 보는 명당(퀸 빅토리아 파크).</td><td data-l="미국">조명은 보이지만 정면은 아니고, 폭죽 정면을 보려면 국경을 넘어야 합니다.</td></tr>
+        <tr><td>숙소·먹거리</td><td data-l="캐나다">폴스뷰 호텔, 식당, 클리프턴 힐 체험이 밀집해 있습니다.</td><td data-l="미국">주립공원 중심이라 호텔·상업 시설이 적고 조용합니다.</td></tr>
+        <tr><td>국경</td><td data-l="캐나다">여권을 챙기면 래인보우 브리지로 미국 쪽을 잠깐 다녀올 수 있습니다.</td><td data-l="미국">다리 하나만 건너면 캐나다 쪽입니다. 도보 15~20분 안팎.</td></tr>
+        <tr><td>이런 분께</td><td data-l="캐나다">첫 방문, 폭포 파노라마, 야간 조명·폭죽, 아이 동반 여행.</td><td data-l="미국">자연·주립공원 중심, 미국 일정 중 하루, 케이브 오브 더 윈즈.</td></tr>
+      </tbody>
+    </table>
+    <p class="src">출처: <a href="https://www.niagarafallstourism.com/usa/" target="_blank" rel="noopener">Niagara Falls Tourism — Planning a Trip from the USA?</a> · <a href="https://www.niagarafallsstatepark.com/" target="_blank" rel="noopener">Niagara Falls State Park (NY)</a> · <a href="https://www.niagarafallsstatepark.com/attractions/cave-of-the-winds/" target="_blank" rel="noopener">Cave of the Winds</a> · <a href="https://www.niagarafallsstatepark.com/attractions/maid-of-the-mist/" target="_blank" rel="noopener">Maid of the Mist</a> (2027년 1월 2일 확인)</p>
+    <div class="callout">
+      <span class="t">한쪽만 고른다면</span>
+      폭포 세 개가 한 화면에 들어오는 정면 파노라마와 야간 조명·폭죽은 캐나다 쪽이 보기 좋습니다. 미국 쪽은 폭포에 더 가까이 다가가고 싶거나 주립공원 산책을 좋아할 때 좋은 선택입니다. 하루에 양쪽을 다 보고 싶다면 여권을 챙겨 래인보우 브리지를 건너세요.
+    </div>
+  </section>
+
+  <!-- ================= 19 ================= -->
+  <section id="s19" class="sec">
+    <div class="sec-head"><span class="sec-num">19</span><h2>계절 — 12월에 간다면 달라지는 것</h2></div>
     <p class="lede">제가 다녀온 건 8월이었습니다. 같은 상품을 겨울에 예약한다면 보트가 빠지고, 대신 조명과 불꽃이 들어옵니다. 상품도 11월 1일부터 3월 31일까지는 폭포뷰 객실로 진행한다고 안내합니다.</p>
 
     <ul class="tips">
       <li><b>보트</b><span>캐나다 시티 크루즈는 4~11월, 미국 메이드 오브 더 미스트는 2026년 4월 24일~11월 8일 운항했습니다. 겨울에는 두 배 모두 쉽니다.</span></li>
-      <li><b>대신</b><span>저니 비하인드 더 폴스는 연중 운영합니다. 얼음이 붙은 폭포를 아래에서 보는 겨울 코스입니다.</span></li>
-      <li><b>조명</b><span>겨울 축제 기간에는 폭포에 조명이 들어오고 불꽃이 올라갑니다. 2026년은 11월 14일~2027년 1월 10일에 열리고, 불꽃은 금·토 20:00(12월 18일~1월 2일은 매일)입니다.</span></li>
+      <li><b>대신</b><span>저니 비하인드 더 폴스는 연중 운영합니다. 얼음이 붙은 폭포를 아래에서 보는 겨울 코스입니다. 미국 쪽 케이브 오브 더 윈즈도 연중 운영하며 겨울에는 09:00~16:00입니다.</span></li>
+      <li><b>조명</b><span>매일 밤 조명이 들어옵니다. 11월 1일~12월 31일에는 16:30~02:00, 1월에는 17:00~01:00입니다(13번 표 참고).</span></li>
+      <li><b>불꽃</b><span>2026~2027 겨울 시즌은 11월 14일~12월 12일 금·토 20:00, 12월 18일~1월 2일 매일 20:00, 1월 8·9일 20:00에 열렸습니다. 12월 31일은 21:00와 자정 두 번입니다.</span></li>
+      <li><b>축제</b><span>윈터 페스티벌 오브 라이츠가 2026년 11월 14일~2027년 1월 10일 열렸습니다. 조명 산책은 매일 17:00~자정 무료였습니다.</span></li>
       <li><b>옷</b><span>물안개가 얼어붙습니다. 방수 겉옷과 장갑, 모자를 챙기고 신발은 미끄러지지 않는 것으로 신으세요.</span></li>
     </ul>
-    <p class="note-inline">축제·운항 일정은 나이아가라 폴스 투어리즘과 나이아가라 파크스 안내(2026년 10~11월 확인) 기준입니다. 해마다 날짜가 바뀌니 예약 전에 그해 일정을 확인하세요.</p>
-
-    <div class="callout sea">
-      <span class="t">이 여행을 마무리하며</span>
-      사진으로 보던 폭포가 눈앞에서 소리로 먼저 왔습니다. 새벽에 출발해 하루를 통째로 쓰는 여행이지만, 폭포 옆에서 하룻밤을 자고 다음 날 아침 다시 그 앞에 서는 경험은 그 이동 시간을 충분히 갚아 줍니다. 아이와 함께라면 더 그렇습니다.
-    </div>
+    <p class="note-inline">축제·운항 일정은 나이아가라 폴스 투어리즘과 나이아가라 파크스 안내(2027년 1월 2일 확인) 기준입니다. 해마다 날짜가 바뀌니 예약 전에 그해 일정을 확인하세요.</p>
   </section>
+
+  <!-- ================= 20 ================= -->
+  <section id="s20" class="sec">
+    <div class="sec-head"><span class="sec-num">20</span><h2>자주 묻는 질문</h2></div>
+    <p class="lede">예약 전에 가장 많이 물어보는 것들을 모았습니다. 요금과 일정은 바뀔 수 있으니 방문 전 공식 안내를 한 번 더 확인하세요.</p>
+    <div class="faq-list">
+      <details class="faq">
+        <summary>폭죽은 언제 보나요?</summary>
+        <div class="a"><p>2026~2027 겨울 시즌에는 11월 14일~12월 12일 금·토 20:00, 12월 18일~1월 2일 매일 20:00, 1월 8·9일 20:00에 열렸고, 12월 31일은 21:00와 자정에 두 번 쏘았습니다. 여름 시즌은 2026년에 5월 15일~10월 12일 매일 밤 22:00였고, 2027년 여름 일정은 아직 발표되지 않았습니다.</p><p>일정은 바뀔 수 있으니 <a href="https://www.niagaraparks.com/events/falls-fireworks/" target="_blank" rel="noopener">나이아가라 파크스 폭죽 일정</a>에서 확인하세요.</p></div>
+      </details>
+      <details class="faq">
+        <summary>폭죽과 야간 조명은 같은 건가요?</summary>
+        <div class="a"><p>다릅니다. 조명(Illumination)은 1년 내내 매일 밤 폭포에 LED 조명이 들어오는 것이고, 폭죽(Fireworks)은 시즌·요일별로 쏘는 불꽃입니다. 폭죽이 취소되는 날에도 조명은 켜집니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary>폭죽은 무료인가요?</summary>
+        <div class="a"><p>퀸 빅토리아 파크 같은 공공 구역에서 보면 무료입니다. 스카이론 타워 전망대, 나이아가라 스카이휠 같은 유료 시설에서 보면 해당 입장권이 필요합니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary>바람이 불면 폭죽이 취소되나요?</summary>
+        <div class="a"><p>강한 바람 등 안전에 문제가 있으면 취소될 수 있습니다. 나이아가라 파크스 취소 안내 자동전화 1.877.642.7275, 현장 직원, 공식 소셜 공지를 확인하세요.</p></div>
+      </details>
+      <details class="faq">
+        <summary>폭죽을 가장 잘 보는 자리는 어디인가요?</summary>
+        <div class="a"><p>나이아가라 파크스는 퀸 빅토리아 파크(잔디밭·파라펫 벽), 저니 비하인드 더 폴스 물가, 퀸 빅토리아 플레이스 레스토랑 테라스를 꼽습니다. 위에서 360°로 보고 싶으면 스카이론 타워 전망대가 좋습니다. 폭죽 30~60분 전에 도착해 자리를 잡으세요.</p></div>
+      </details>
+      <details class="faq">
+        <summary>스카이론 타워 전망대만 따로 오를 수 있나요?</summary>
+        <div class="a"><p>네. 이 페이지 12번의 ‘스카이론 타워 전망대 티켓’이 전망대만 오르는 입장권입니다. 1박 2일 투어에 포함된 스카이론 점심과는 별개입니다. 폭죽 시간에 맞추려면 20~30분 전에 올라가세요.</p></div>
+      </details>
+      <details class="faq">
+        <summary>토론토에서 차 없이 갈 수 있나요?</summary>
+        <div class="a"><p>GO Transit 기차·버스와 WEGO 패키지, FlixBus, Megabus가 있고, 토론토 호텔 픽업 일일 투어도 있습니다. GO는 직행 열차 편수가 적어 평일 낮에는 벌링턴까지 기차로 간 뒤 GO Bus 12로 갈아타는 경우가 많습니다. 자세한 비교는 16번에 있습니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary>뉴욕에서 기차로 가면 국경에서 무엇을 하나요?</summary>
+        <div class="a"><p>Amtrak Maple Leaf는 뉴욕에서 하루 1편이고 약 10시간이 걸립니다. 국경에 이르면 승객 전원이 내려 캐나다 입국심사를 받습니다. 여권 원본을 챙기고, 미국 쪽 ESTA와 캐나다 체류 조건을 확인하세요.</p></div>
+      </details>
+      <details class="faq">
+        <summary>여권·ESTA·eTA는 어떻게 준비하나요?</summary>
+        <div class="a"><p>한국 여권 기준으로 미국은 무비자(VWP)로 입국하지만 ESTA 승인이 필요합니다. 2022년 10월부터 육로 입국도 ESTA가 필요합니다. 캐나다는 항공으로 입국·환승할 때 eTA가 필요하고, 차·버스·기차로 육로 국경을 넘을 때는 eTA 없이 여권으로 입국합니다. 국적과 체류 신분에 따라 다르니 공식 사이트에서 확인하세요.</p></div>
+      </details>
+      <details class="faq">
+        <summary>미국 쪽과 캐나다 쪽 중 어디가 더 좋나요?</summary>
+        <div class="a"><p>폭포 세 개를 한눈에 담는 파노라마와 야간 조명·폭죽은 캐나다 쪽이 보기 좋습니다. 미국 쪽은 폭포에 더 바짝 다가가 걸을 수 있고 주립공원 분위기가 좋습니다. 자세한 비교는 18번에 있습니다.</p></div>
+      </details>
+      <details class="faq">
+        <summary>아이와 함께라면 어디에서 놀까요?</summary>
+        <div class="a"><p>클리프턴 힐의 나이아가라 스카이휠, 그레이트 캐나디언 미드웨이, 미니골프, 볼링을 추천합니다. 스피드웨이는 운전자 키 147cm 이상이어야 합니다. 마린랜드는 2024년 9월 이후 운영하지 않습니다(15번 참고).</p></div>
+      </details>
+      <details class="faq">
+        <summary>겨울에 가도 볼 게 있나요?</summary>
+        <div class="a"><p>네. 저니 비하인드 더 폴스는 연중 운영하고, 스카이휠·미드웨이 등 실내 시설도 많습니다. 11월 중순~1월 초에는 윈터 페스티벌 오브 라이츠와 주말·연휴 폭죽이 있고, 미국 쪽 케이브 오브 더 윈즈도 겨울에 엽니다. 대신 크루즈는 쉽니다.</p></div>
+      </details>
+    </div>
+    <p class="src">문의·확인: <a href="https://www.niagaraparks.com/events/falls-fireworks/" target="_blank" rel="noopener">Niagara Parks</a> · <a href="https://www.niagarafallstourism.com/fireworks/" target="_blank" rel="noopener">Niagara Falls Tourism</a> · <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta/eligibility.html" target="_blank" rel="noopener">Canada.ca</a> · <a href="https://www.cbp.gov/travel/international-visitors/esta/frequently-asked-questions-about-visa-waiver-program-vwp-and-electronic-system-travel" target="_blank" rel="noopener">CBP</a></p>
+  </section>
+
+  <div class="callout sea" style="margin-top:54px">
+    <span class="t">이 여행을 마무리하며</span>
+    사진으로 보던 폭포가 눈앞에서 소리로 먼저 왔습니다. 새벽에 출발해 하루를 통째로 쓰는 여행이지만, 폭포 옆에서 하룻밤을 자고 다음 날 아침 다시 그 앞에 서는 경험은 그 이동 시간을 충분히 갚아 줍니다. 아이와 함께라면 더 그렇습니다.
+  </div>
+
+  <div class="nf-cta nf-cta--end" aria-label="추천 상품 같이 보기와 공유">
+    <div>
+      <span class="nf-cta-k">Before you go</span>
+      <strong>추천 상품 같이 보기 · 친구에게 공유하기</strong>
+    </div>
+    <div class="nf-cta-b">
+      <a class="nf-cta-btn nf-cta-btn--solid" href="#s12" data-nf-open>추천 상품 같이 보기</a>
+      <button type="button" class="nf-cta-btn" data-nf-share>친구에게 공유하기</button>
+    </div>
+  </div>
 
   <!-- ===== 방명록 (여행 기록별) ===== -->
   <section class="mt-share-story" data-mt-share-story data-share-url="https://mickeytravelnote.kr/niagara-falls/" aria-label="이 이야기 공유하기"></section>
@@ -611,18 +1213,246 @@
        data-hint-meta="예: 2026.08 · 뉴욕 출발 1박 2일 · 3인 1실"></div>
 
   <footer>
-    <b>확인 기준</b> 2026년 12월 2일 · 마이리얼트립 상품 3509784(요금·포함 사항·일정·취소 규정), 스카이론 타워 공식 홈페이지(전망대 요금·운영시간), 나이아가라 파크스(시티 크루즈 요금·운항 기간, 저니 비하인드 더 폴스, WEGO 요금), 나이아가라 폴스 투어리즘(겨울 축제·불꽃 일정), 메이드 오브 더 미스트(요금·운항 기간)를 대조했습니다.<br>
+    <b>확인 기준</b> 1~11번의 여행 기록은 2026년 12월 2일 기준(마이리얼트립 상품 3509784, 스카이론 타워, 나이아가라 파크스, 메이드 오브 더 미스트)입니다. 12~20번의 상품·일정·요금·교통·국경 정보와 19번 계절 안내는 2027년 1월 2일에 아래 공식 자료에서 확인했습니다.<br>
+    <b>공식 출처</b> <a href="https://www.niagaraparks.com/events/falls-fireworks/" target="_blank" rel="noopener">Niagara Parks 폭죽</a> · <a href="https://www.niagaraparks.com/events/falls-illumination/" target="_blank" rel="noopener">폭포 조명</a> · <a href="https://www.niagaraparks.com/events/winter-festival-of-lights/" target="_blank" rel="noopener">Winter Festival of Lights</a> · <a href="https://www.niagaraparks.com/parking-and-transportation/wego-niagara-falls-bus/" target="_blank" rel="noopener">WEGO</a> · <a href="https://www.niagaraparks.com/parking-and-transportation/niagara-parks-parking/" target="_blank" rel="noopener">주차</a> · <a href="https://www.niagaraparks.com/parking-and-transportation/traveling-from-toronto/" target="_blank" rel="noopener">토론토에서 오기</a> · <a href="https://www.niagarafallstourism.com/fireworks/" target="_blank" rel="noopener">Niagara Falls Tourism 폭죽</a> · <a href="https://www.niagarafallstourism.com/illumination/" target="_blank" rel="noopener">조명</a> · <a href="https://www.niagarafallstourism.com/wfol/" target="_blank" rel="noopener">Winter Festival of Lights</a> · <a href="https://www.skylon.com/the-view/fireworks/" target="_blank" rel="noopener">Skylon Tower</a> · <a href="https://www.cliftonhill.com/niagara-falls-attractions" target="_blank" rel="noopener">Clifton Hill</a> · <a href="https://www.niagarafallsusa.com/planning-tools/transportation/" target="_blank" rel="noopener">Niagara Falls USA</a> · <a href="https://www.niagarafallsstatepark.com/" target="_blank" rel="noopener">Niagara Falls State Park</a> · <a href="https://www.niagarafallsbridges.com/crossing-info/pedestrian-crossing-information" target="_blank" rel="noopener">Niagara Falls Bridge Commission</a> · <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/entry-requirements-country.html" target="_blank" rel="noopener">Canada.ca eTA</a> · <a href="https://www.cbp.gov/travel/international-visitors/esta/frequently-asked-questions-about-visa-waiver-program-vwp-and-electronic-system-travel" target="_blank" rel="noopener">CBP ESTA</a> · <a href="https://www.gotransit.com/en/partners-and-promotions/toronto-to-niagara-falls-weekday-trips" target="_blank" rel="noopener">GO Transit</a> · <a href="https://www.flixbus.ca/bus-routes/toronto-on-niagara-falls-on" target="_blank" rel="noopener">FlixBus</a> · <a href="https://ca.megabus.com/route-guides/toronto-to-niagara-falls-bus" target="_blank" rel="noopener">Megabus</a> · <a href="https://www.amtrak.com/maple-leaf-train" target="_blank" rel="noopener">Amtrak Maple Leaf</a> · <a href="https://www.cbc.ca/news/canada/hamilton/marineland-niagara-last-beluga-9.7327953" target="_blank" rel="noopener">CBC Marineland</a> (2027년 1월 2일 확인)<br>
+    <b>예약 상품</b> 12번·16번 상품 카드의 가격·포함 사항은 2027년 1월 2일 마이리얼트립(상품 3509784)과 클룩(상품 44602·98140·100670) 페이지에서 확인했습니다.<br>
     <b>사진</b> 2026년 8월 12~13일 직접 촬영한 6장입니다. 사람이 크게 잡힌 사진과 가족 얼굴이 나오는 컷은 넣지 않았습니다.<br>
-    <b>주의</b> 요금·운영시간·운항 기간·축제 일정은 바뀔 수 있습니다. 예약과 방문 전에 공식 안내를 확인하세요. 이 페이지는 2026년 12월 확인 기준입니다.
-    <p class="attr">마이리얼트립·트립닷컴 링크는 파트너스 링크로, 예약 시 사이트 운영에 일부 도움이 됩니다. 요금과 조건은 예약처 안내 그대로입니다.</p>
+    <b>주의</b> 요금·운영시간·운항 기간·축제·폭죽 일정·교통·국경 규정은 바뀔 수 있습니다. 예약과 방문 전에 공식 안내를 확인하세요.
+    <p class="attr">마이리얼트립·클룩·트립닷컴 링크는 파트너스 링크로, 예약 시 사이트 운영에 일부 도움이 됩니다. 요금과 조건은 예약처 안내 그대로입니다.</p>
     <p class="sig">Niagara Falls, One Night · New York to Canada</p>
     <p class="footnav"><a href="../">← 미키 여행노트</a> · <a href="../#overseas">해외여행</a> · <a href="https://blog.naver.com/pkh830/224501953844" target="_blank" rel="noopener">나이아가라 블로그 후기</a> · <a href="https://blog.naver.com/pkh830/224430339622" target="_blank" rel="noopener">뉴욕 가족여행 2주 총정리</a></p>
   </footer>
 
 </div>
+
+<div class="nf-drawer" id="nf-drawer" hidden>
+  <div class="nf-scrim" data-nf-close></div>
+  <aside class="nf-panel" role="dialog" aria-modal="true" aria-labelledby="nf-drawer-title" aria-describedby="nf-drawer-desc" tabindex="-1">
+    <span class="nf-grip" aria-hidden="true"></span>
+    <div class="nf-head">
+      <div>
+        <span class="nf-kicker">Niagara Falls · Quick pick</span>
+        <h2 id="nf-drawer-title">추천 상품 같이 보기</h2>
+      </div>
+      <button type="button" class="nf-close" data-nf-close aria-label="추천 상품 패널 닫기">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="nf-body">
+      <p class="nf-desc" id="nf-drawer-desc">이 페이지에서 소개한 나이아가라 상품을 한곳에 모았습니다. 직접 이용한 상품, 클룩의 투어·티켓, 토론토 출발 투어, 처음 소개한 예약 링크까지 바로 열 수 있습니다.</p>
+      <ul class="nf-list">
+        <li class="nf-item is-feature">
+          <span class="nf-brand">MyRealTrip · 직접 이용한 상품</span>
+          <strong class="nf-name">타미스 나이아가라 1박 2일</strong>
+          <span class="nf-meta">스카이론 3코스 런치 · 캐나다 호텔 1박 · 1박 2일(41시간) · 674,752원~</span>
+          <div class="nf-row">
+            <a class="nf-go" href="https://myrealt.rip/1N18N13" target="_blank" rel="noopener noreferrer sponsored" data-nf-aff>마이리얼트립에서 보기 <span aria-hidden="true">↗</span></a>
+            <button type="button" class="nf-detail" data-nf-go="s12">본문 카드 보기</button>
+          </div>
+        </li>
+        <li class="nf-item">
+          <span class="nf-brand">Klook · 헬리콥터 &amp; 스카이론 타워</span>
+          <strong class="nf-name">나이아가라 폭포 헬리콥터 &amp; 스카이론 타워</strong>
+          <span class="nf-meta">12분 헬리콥터 · 시티 크루즈 · 저니 비하인드 더 폴스 · 스카이론 점심 · 약 4시간 30분 · ₩466,500</span>
+          <div class="nf-row">
+            <a class="nf-go" href="https://affiliate.klook.com/sl/1ynNiTB" target="_blank" rel="noopener noreferrer sponsored" data-nf-aff>클룩에서 보기 <span aria-hidden="true">↗</span></a>
+            <button type="button" class="nf-detail" data-nf-go="s12">본문 카드 보기</button>
+          </div>
+        </li>
+        <li class="nf-item">
+          <span class="nf-brand">Klook · 스카이론 타워 전망대</span>
+          <strong class="nf-name">캐나다 나이아가라 폭포 스카이론 타워 전망대 티켓</strong>
+          <span class="nf-meta">전망대 일반 입장(실내·실외) · ₩18,800~ · 야경·폭죽을 위에서 보기 좋은 자리</span>
+          <div class="nf-row">
+            <a class="nf-go" href="https://affiliate.klook.com/sl/gWDMY7q" target="_blank" rel="noopener noreferrer sponsored" data-nf-aff>클룩에서 보기 <span aria-hidden="true">↗</span></a>
+            <button type="button" class="nf-detail" data-nf-go="s12">본문 카드 보기</button>
+          </div>
+        </li>
+        <li class="nf-item">
+          <span class="nf-brand">Klook · 토론토 출발 일일 투어</span>
+          <strong class="nf-name">토론토 나이아가라 폭포 보트 크루즈 일일 투어</strong>
+          <span class="nf-meta">토론토·미시사가 호텔 픽업 · 메이플 시럽 시음 · 폭포 자유시간 3~4시간 · 약 9시간 · ₩100,300~</span>
+          <div class="nf-row">
+            <a class="nf-go" href="https://affiliate.klook.com/sl/1KczYtw" target="_blank" rel="noopener noreferrer sponsored" data-nf-aff>클룩에서 보기 <span aria-hidden="true">↗</span></a>
+            <button type="button" class="nf-detail" data-nf-go="s16">본문 카드 보기</button>
+          </div>
+        </li>
+        <li class="nf-item">
+          <span class="nf-brand">MyRealTrip · 기존 예약 링크</span>
+          <strong class="nf-name">타미스 나이아가라 1박 2일 (처음 소개한 링크)</strong>
+          <span class="nf-meta">2026년 12월 01번·11번 버튼과 같은 상품 3509784. 기존 링크도 그대로 열립니다.</span>
+          <div class="nf-row">
+            <a class="nf-go nf-go--line" href="https://myrealt.rip/1A7rL6c" target="_blank" rel="noopener noreferrer sponsored" data-nf-aff>기존 링크 열기 <span aria-hidden="true">↗</span></a>
+            <button type="button" class="nf-detail" data-nf-go="s01">본문 01번 보기</button>
+          </div>
+        </li>
+      </ul>
+
+      <div class="nf-share">
+        <span class="nf-share-k">Share with friends</span>
+        <strong class="nf-share-t">친구에게 공유하기</strong>
+        <p>여행 요약과 추천 상품 4개, 페이지 링크를 한 번에 보냅니다. 휴대폰에서는 기기 공유 창이 열리고, 지원하지 않는 환경에서는 카톡·문자에 붙여넣을 내용을 복사합니다.</p>
+        <div class="nf-share-btns">
+          <button type="button" class="nf-share-btn" data-nf-share>친구에게 공유하기</button>
+          <button type="button" class="nf-ticket-btn" data-mt-share-quick data-share-title="나이아가라 폭포 1박 2일 · 미키 여행노트" data-share-desc="뉴욕에서 새벽 출발해 폭포 옆에서 하룻밤. 스카이론 타워 런치, 시티 크루즈, 야간 조명·폭죽까지 정리한 가이드." data-share-img="https://mickeytravelnote.kr/niagara-falls/images/hero-wide.webp" data-share-url="https://mickeytravelnote.kr/niagara-falls/">티켓형 공유 시트 열기</button>
+        </div>
+      </div>
+      <p class="nf-note">마이리얼트립·클룩 링크는 파트너스(제휴) 링크로, 예약 시 사이트 운영에 일부 도움이 됩니다. 요금과 조건은 예약처 안내 그대로입니다.</p>
+    </div>
+  </aside>
+</div>
+<div class="nf-toast" id="nf-toast" role="status" aria-live="polite"></div>
+
 <script src="../assets/partner-links.js"></script>
 <script src="../assets/guestbook.js"></script>
 <script src="../assets/share.js"></script>
+<script>
+(function () {
+  'use strict';
+  var drawer = document.getElementById('nf-drawer');
+  var toastEl = document.getElementById('nf-toast');
+  var lastFocus = null, toastTimer = null, closeTimer = null;
+  var SHARE = {
+    title: '나이아가라 폭포 1박 2일 · 미키 여행노트',
+    summary: '뉴욕에서 새벽 출발해 폭포 옆에서 하룻밤. 스카이론 타워 런치, 시티 크루즈, 저녁 폭죽·야간 조명, 토론토·뉴욕에서 오는 길까지 정리한 가이드.',
+    url: 'https://mickeytravelnote.kr/niagara-falls/',
+    products: [
+      ['타미스 나이아가라 1박 2일 (미키 직접 이용 · 마이리얼트립)', 'https://myrealt.rip/1N18N13'],
+      ['나이아가라 폭포 헬리콥터 & 스카이론 타워 (클룩)', 'https://affiliate.klook.com/sl/1ynNiTB'],
+      ['스카이론 타워 전망대 티켓 (클룩)', 'https://affiliate.klook.com/sl/gWDMY7q'],
+      ['토론토 출발 나이아가라 일일 투어 (클룩)', 'https://affiliate.klook.com/sl/1KczYtw']
+    ]
+  };
+  function toast(msg) {
+    if (!toastEl) {
+      if (window.MTShare && typeof MTShare.toast === 'function') MTShare.toast(msg);
+      return;
+    }
+    toastEl.textContent = msg;
+    void toastEl.offsetWidth;
+    toastEl.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('is-on'); }, 3400);
+  }
+  function openDrawer() {
+    if (!drawer) return;
+    clearTimeout(closeTimer);
+    lastFocus = (document.activeElement && document.activeElement !== document.body) ? document.activeElement : null;
+    drawer.hidden = false;
+    document.body.classList.add('nf-locked');
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { drawer.classList.add('is-open'); });
+    });
+    setTimeout(function () {
+      var panel = drawer.querySelector('.nf-panel');
+      if (panel) { try { panel.focus({ preventScroll: true }); } catch (e) { panel.focus(); } }
+    }, 80);
+  }
+  function closeDrawer() {
+    if (!drawer || drawer.hidden) return;
+    drawer.classList.remove('is-open');
+    document.body.classList.remove('nf-locked');
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(function () {
+      if (!drawer.classList.contains('is-open')) drawer.hidden = true;
+    }, 320);
+    if (lastFocus && typeof lastFocus.focus === 'function') {
+      try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
+    }
+    lastFocus = null;
+  }
+  function buildText() {
+    var lines = ['[나이아가라 폭포 1박 2일 · 미키 여행노트]', SHARE.summary, SHARE.url, '', '추천 상품'];
+    SHARE.products.forEach(function (p, i) {
+      lines.push((i + 1) + ') ' + p[0]);
+      lines.push('   ' + p[1]);
+    });
+    lines.push('', '※ 일부 링크는 제휴(파트너) 링크입니다.');
+    return lines.join('\n');
+  }
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:0;left:-9999px;opacity:0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    if (!ok) throw new Error('copy-unavailable');
+    return true;
+  }
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
+    }
+    return new Promise(function (resolve, reject) {
+      try { legacyCopy(text); resolve(); } catch (e) { reject(e); }
+    });
+  }
+  function copyAndTell(text, prefix) {
+    copyText(text).then(function () {
+      toast(prefix + '여행 요약과 추천 상품을 복사했어요! 카톡·문자에 붙여넣어 보내세요.');
+    }).catch(function () {
+      toast('복사가 되지 않았어요. 주소를 직접 복사해 주세요.');
+    });
+  }
+  function doShare() {
+    var text = buildText();
+    var payload = { title: SHARE.title, text: text };
+    var canShare = (typeof navigator.share === 'function');
+    if (canShare && typeof navigator.canShare === 'function') {
+      try { canShare = navigator.canShare(payload); } catch (e) { canShare = true; }
+    }
+    if (canShare) {
+      try {
+        var p = navigator.share(payload);
+        if (p && typeof p.then === 'function') {
+          p.then(function () { toast('공유 창을 열었어요.'); }, function (err) {
+            if (err && err.name === 'AbortError') return;
+            copyAndTell(text, '공유 창을 열지 못해 복사했어요. ');
+          });
+        } else {
+          toast('공유 창을 열었어요.');
+        }
+        return;
+      } catch (e) {}
+    }
+    copyAndTell(text, '');
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var op = t.closest('[data-nf-open]');
+    if (op) { e.preventDefault(); openDrawer(); return; }
+    if (t.closest('[data-nf-close]')) { e.preventDefault(); closeDrawer(); return; }
+    var go = t.closest('[data-nf-go]');
+    if (go) {
+      var id = go.getAttribute('data-nf-go');
+      closeDrawer();
+      var el = document.getElementById(id);
+      if (el) setTimeout(function () { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 90);
+      return;
+    }
+    var sh = t.closest('[data-nf-share]');
+    if (sh) { e.preventDefault(); doShare(); return; }
+  }, false);
+  document.addEventListener('keydown', function (e) {
+    if (!drawer || drawer.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeDrawer(); return; }
+    if (e.key === 'Tab') {
+      var f = drawer.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])');
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  }, false);
+})();
+</script>
+
 <script src="/assets/music-player.js" defer></script>
 </body>
 </html>
