@@ -156,7 +156,6 @@
 <link rel="stylesheet" href="assets/booking-cta.css">
 <link rel="stylesheet" href="assets/share.css">
 <link rel="stylesheet" href="assets/klook-widgets.css">
-<link rel="stylesheet" href="assets/magazine-launch.css">
 <link rel="stylesheet" href="/assets/music-player.css">
 <noscript><style>[data-reveal]{opacity:1 !important;transform:none !important}</style></noscript>
 <style>
@@ -920,7 +919,7 @@
     .paper-hero-photo{background:var(--navy-2) url("/assets/hero-nyc-poster.jpg") center/cover no-repeat}
   }
   @media print{
-    body::before,.ww-head,.ww-mobile,.mt-music,.mt-launch,.mt-share-band{display:none!important}
+    body::before,.ww-head,.ww-mobile,.mt-music,.mt-share-band{display:none!important}
     [data-reveal]{opacity:1!important;transform:none!important}
     body{background:#fff}
   }
@@ -980,28 +979,6 @@
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
-
-<!-- 정식 오픈 팝업 "드디어 사이트 오픈!" — assets/magazine-launch.js · assets/magazine-launch.css -->
-<div class="mt-launch" data-mt-launch hidden>
-  <div class="mt-launch-veil" data-mt-launch-veil data-mt-launch-close aria-hidden="true"></div>
-  <section class="mt-launch-card" data-mt-launch-card role="dialog" aria-modal="true" aria-labelledby="mt-launch-title" aria-describedby="mt-launch-desc" tabindex="-1">
-    <button class="mt-launch-x" type="button" data-mt-launch-close aria-label="팝업 닫기">×</button>
-    <figure class="mt-launch-art">
-      <img src="assets/grand-opening-bg.jpg" alt="손을 흔들며 환하게 웃는 세 명의 여행자와 색종이·우표·나침반 일러스트" width="1200" height="675" decoding="async" fetchpriority="high">
-    </figure>
-    <div class="mt-launch-copy">
-      <p class="mt-launch-eyebrow">GRAND OPENING · 2026</p>
-      <h2 class="mt-launch-title" id="mt-launch-title"><span class="mt-launch-title-brand">미키 여행노트</span><span class="mt-launch-title-main">드디어 사이트 오픈!</span></h2>
-      <p class="mt-launch-desc" id="mt-launch-desc">직접 다녀온 자유여행 가이드 18편과 여행 특가·할인코드를 한곳에 담았어요.</p>
-      <div class="mt-launch-actions">
-        <button class="mt-launch-btn primary" type="button" data-mt-launch-music><span class="ic" aria-hidden="true">♪</span>음악과 함께 둘러보기</button>
-        <button class="mt-launch-btn ghost" type="button" data-mt-launch-quiet>조용히 둘러보기</button>
-        <button class="mt-launch-btn share" type="button" data-mt-launch-share data-share-title="미키 여행노트 · 직접 걸은 도시, 오래 남는 문장" data-share-desc="나이아가라폭포와 히로시마의 낮·밤, 도쿄, 삿포로, 디즈니랜드 두 편과 서울·인천 호캉스 네 편. 직접 다녀오고 확인한 18편의 여행 기록." data-share-url="https://mickeytravelnote.kr/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5.5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="18.5" r="2.6"/><path d="M8.4 10.7 15.6 6.8M8.4 13.3l7.2 3.9"/></svg>공유하기</button>
-      </div>
-      <button class="mt-launch-today" type="button" data-mt-launch-today>오늘 하루 보지 않기</button>
-    </div>
-  </section>
-</div>
 
 <header class="ww-head" id="ww-head">
   <div class="ww-shell ww-head-in">
@@ -2005,7 +1982,6 @@
 <script src="assets/partner-links.js"></script>
 <script src="assets/share.js"></script>
 <script src="/assets/music-player.js" defer></script>
-<script src="assets/magazine-launch.js" defer></script>
 <script type="text/javascript">
   /* 클룩 제휴 위젯(검색 위젯·신칸센 배너) 로더 */
   (function (d, sc, u) {

@@ -702,6 +702,85 @@
     table.hh{font-size:8.4pt} table.hh td{padding:1px 4px}
   }
 
+/* ============================================================
+   미야지마 반나절 투어 · 클룩 제휴 카드
+   딥 네이비 #162133 × 샴페인 골드 #B89352 × 크림 종이 질감 매거진 톤
+   ============================================================ */
+.mjk-tour{
+  position:relative; margin:22px 0 6px; max-width:100%; padding:1px; border-radius:3px;
+  background:linear-gradient(135deg,#8f6c36 0%,#d8bd86 24%,#b89352 50%,#e7d5ac 72%,#95733d 100%);
+  box-shadow:0 18px 34px -28px rgba(16,27,45,.55)
+}
+.mjk-tour-in{
+  position:relative; overflow:hidden; border-radius:2px; padding:24px 26px 22px; color:#f3ece0;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(184,147,82,.20) 0%, rgba(184,147,82,0) 55%),
+    repeating-linear-gradient(0deg, rgba(245,240,230,.028) 0 1px, rgba(245,240,230,0) 1px 3px),
+    repeating-linear-gradient(90deg, rgba(245,240,230,.02) 0 1px, rgba(245,240,230,0) 1px 4px),
+    linear-gradient(155deg,#1a2740 0%,#162133 46%,#101a2b 100%)
+}
+.mjk-tour-in::before{
+  content:""; position:absolute; inset:9px; border:1px solid rgba(184,147,82,.34);
+  border-radius:1px; pointer-events:none
+}
+.mjk-tour-in::after{
+  content:""; position:absolute; inset:0; pointer-events:none; opacity:.5;
+  background-image:radial-gradient(rgba(245,240,230,.05) .6px, transparent .7px);
+  background-size:3px 3px
+}
+.mjk-tour-mark{
+  position:absolute; right:20px; top:14px; z-index:0; pointer-events:none; user-select:none;
+  font-family:'Noto Serif KR',Georgia,serif; font-size:82px; line-height:1; font-weight:600;
+  letter-spacing:.06em; color:rgba(184,147,82,.10); white-space:nowrap
+}
+.mjk-tour-body{position:relative; z-index:1}
+.mjk-kicker{
+  display:flex; align-items:center; gap:10px; margin:0;
+  font-size:9.5px; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color:#d8bd86
+}
+.mjk-kicker::before{content:""; width:22px; height:1px; background:#b89352; opacity:.9}
+.mjk-title{
+  margin:10px 0 0; font-family:'Noto Serif KR',Georgia,serif; font-weight:500;
+  font-size:clamp(19px,2.5vw,23px); line-height:1.42; letter-spacing:-.025em; color:#f7f2e8
+}
+.mjk-lead{margin:9px 0 0; max-width:47em; font-size:12.8px; line-height:1.85; color:rgba(243,236,224,.82)}
+.mjk-lead b{font-weight:600; color:#f0e3c8}
+.mjk-meta{
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0;
+  margin:16px 0 0; padding:12px 0; list-style:none;
+  border-top:1px solid rgba(184,147,82,.30); border-bottom:1px solid rgba(184,147,82,.30)
+}
+.mjk-meta li{min-width:0; padding:0 14px; border-left:1px solid rgba(184,147,82,.24)}
+.mjk-meta li:first-child{padding-left:0; border-left:0}
+.mjk-meta b{display:block; font-family:'Noto Serif KR',Georgia,serif; font-size:13px; font-weight:500; letter-spacing:-.01em; color:#f0e3c8; line-height:1.5}
+.mjk-meta span{display:block; margin-top:2px; font-size:10.6px; line-height:1.5; color:rgba(243,236,224,.6)}
+.mjk-foot{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:14px 20px; margin-top:16px}
+.mjk-note{flex:1 1 250px; min-width:0; margin:0; font-size:10.6px; line-height:1.72; color:rgba(243,236,224,.58)}
+.mjk-btn{
+  flex:0 0 auto; display:inline-flex; align-items:center; gap:8px; min-height:42px; padding:11px 18px;
+  border:1px solid rgba(231,213,172,.55); border-radius:2px; white-space:nowrap;
+  background:linear-gradient(135deg,#d8bd86,#b89352 62%,#a37e3f); color:#162133;
+  font-size:12.6px; font-weight:700; letter-spacing:.01em; line-height:1.2;
+  transition:background .25s, border-color .25s, transform .25s
+}
+.mjk-btn .ar{font-family:'Instrument Serif',Georgia,serif; font-size:15px; line-height:1; font-weight:400}
+.mjk-btn:hover{background:linear-gradient(135deg,#e7d5ac,#cca866 62%,#b89352); border-color:#f0e3c8}
+.mjk-btn:active{transform:translateY(1px)}
+.mjk-btn:focus-visible{outline:2px solid #f0e3c8; outline-offset:2px}
+@media (max-width:560px){
+  .mjk-tour{margin-top:20px}
+  .mjk-tour-in{padding:21px 18px 19px}
+  .mjk-tour-in::before{inset:7px}
+  .mjk-tour-mark{right:12px; top:10px; font-size:56px}
+  .mjk-meta{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .mjk-meta li{padding:0 8px}
+  .mjk-meta b{font-size:11.8px}
+  .mjk-meta span{font-size:9.8px}
+  .mjk-foot{align-items:stretch}
+  .mjk-btn{justify-content:center; width:100%}
+}
+@media print{.mjk-tour{display:none!important}}
+
 /* Trip.com partner banners */
 .trip-partner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
   gap:clamp(18px,4vw,44px);margin:26px 0 0;padding:22px 0 4px;border-top:1px solid rgba(126,104,82,.24)}
@@ -1279,6 +1358,27 @@ img, svg, video, iframe{ max-width:100%; }
           <a class="mapbtn food" href="https://maps.google.com/?cid=14374600920018936146">📍 どんちゃん</a>
         </li>
       </ul>
+
+      <!-- 미야지마 반나절 투어 — 클룩 제휴 카드 -->
+      <aside class="mjk-tour" aria-label="미야지마 반나절 투어 · 클룩 제휴 광고">
+        <div class="mjk-tour-in">
+          <span class="mjk-tour-mark" aria-hidden="true">宮島</span>
+          <div class="mjk-tour-body">
+            <p class="mjk-kicker">Miyajima · Guided Tour</p>
+            <h4 class="mjk-title">미야지마 반나절 프라이빗 투어</h4>
+            <p class="mjk-lead"><b>정부 공인 영어 가이드</b>와 함께 약 4시간. 이쓰쿠시마 신사와 오모테산도를 관심사에 맞춰 도는 프라이빗 투어로, 미야지마구치 여객선 터미널이나 히로시마 시내 숙소에서 만납니다. 교통·페리·입장료·점심은 별도입니다.</p>
+            <ul class="mjk-meta">
+              <li><b>약 4시간</b><span>반나절 일정</span></li>
+              <li><b>공인 가이드</b><span>영어 진행</span></li>
+              <li><b>프라이빗</b><span>맞춤 코스</span></li>
+            </ul>
+            <div class="mjk-foot">
+              <p class="mjk-note">제휴 광고 · 이 링크를 통해 예약하면 사이트 운영에 일정 수수료가 더해집니다. 요금·가능 날짜·포함 사항은 클룩 안내를 따릅니다.</p>
+              <a class="mjk-btn" href="https://affiliate.klook.com/sl/1nMAKsV" target="_blank" rel="noopener noreferrer sponsored" data-aff="hiroshima-miyajima-tour">클룩에서 상품 보기 <span class="ar" aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </aside>
     </div>
   </div>
 
