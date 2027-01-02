@@ -132,6 +132,20 @@
   .duo figure{margin:16px 0}
   .lead-fig{margin:24px 0 20px}
 
+  /* ---------- real photos & videos (2026.08 direct) ---------- */
+  .nf-media{max-width:760px;margin:24px auto 26px}
+  .nf-media--narrow{max-width:560px}
+  .nf-media-k{display:block;font-family:var(--latin);font-style:italic;font-size:12.5px;letter-spacing:.06em;color:var(--copper);margin-bottom:7px;text-align:center}
+  .nf-media video{display:block;width:100%;height:auto;border-radius:16px;background:#0a1119;box-shadow:0 22px 44px -30px rgba(11,28,38,.7)}
+  .nf-media figcaption{font-size:11.6px;color:var(--faint);line-height:1.6;margin-top:8px;text-align:center}
+  .nf-media figcaption b{color:var(--sub);font-weight:600}
+  .nf-fig--solo{max-width:430px;margin:26px auto 8px}
+  .aff-photo{margin:14px 0 16px}
+  .aff-photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 68%;border-radius:14px;border:1px solid rgba(195,160,106,.42);background:#0a1119}
+  .aff-photo figcaption{font-size:11.4px;line-height:1.6;color:rgba(239,227,201,.72);text-align:left;margin-top:8px}
+  .aff-photo figcaption b{color:#fcf4e3;font-weight:600}
+  @media(max-width:420px){.nf-media{margin:18px auto 22px}}
+
   /* ---------- callout ---------- */
   .callout{border-left:3px solid var(--gold);background:#fcf8ef;padding:15px 17px;border-radius:0 14px 14px 0;
     font-size:13.2px;line-height:1.7;color:#4a4038;margin:20px 0}
@@ -478,7 +492,7 @@
 
     <div class="callout sea">
       <span class="t">이 페이지의 사진과 범위</span>
-      사진은 2026년 8월 12~13일 직접 촬영한 것입니다. 사람이 크게 잡힌 컷은 넣지 않았습니다. 요금·운영시간·운항 기간은 <b>2026년 12월 2일</b> 공식 안내를 기준으로 정리했으니, 예약 전에 한 번 더 확인하세요.
+      사진과 영상은 2026년 8월 12~13일 직접 촬영한 것입니다. 사람이 크게 잡힌 컷은 넣지 않았습니다. 요금·운영시간·운항 기간은 <b>2026년 12월 2일</b> 공식 안내를 기준으로 정리했으니, 예약 전에 한 번 더 확인하세요.
     </div>
   </section>
 
@@ -520,6 +534,11 @@
     </figure>
 
     <p>1박 2일의 값은 결국 ‘저녁과 아침’입니다. 해가 진 뒤 폭포에 조명이 들어오고, 아침에는 사람이 적은 산책로를 걸을 수 있습니다. 다음 날 이동 시간까지 생각하면, 폭포를 보는 시간이 두 배로 늘어납니다.</p>
+
+    <figure class="lead-fig">
+      <img src="images/morning-mist.webp" srcset="images/morning-mist-m.webp 800w, images/morning-mist.webp 1600w" sizes="(max-width:760px) 100vw, 800px" alt="아침 햇살을 받아 물안개가 피어오르는 호스슈 폭포" width="1600" height="1435" loading="lazy" decoding="async">
+      <figcaption><b>1박 2일의 아침, 호스슈 폭포</b> · 아침 햇살과 물안개가 폭포 위로 번집니다 · 2026.08 직접 촬영</figcaption>
+    </figure>
   </section>
 
   <!-- ================= 03 ================= -->
@@ -542,6 +561,7 @@
       <li><b>서류</b><span>여권 원본은 차에 타기 전에 꺼내 두세요. 국경에서 바로 확인합니다.</span></li>
       <li><b>복장</b><span>새벽엔 쌀쌀하고 낮에는 햇볕이 강합니다. 벗고 입기 쉬운 겉옷이 편합니다.</span></li>
     </ul>
+    <p class="note-inline">이번 투어에서 실제로 탑승한 차량은 메르세데스-벤츠 스프린터 고급 차량이었습니다. 실내 사진은 12번 ‘타미스 1박 2일’ 카드에 담았습니다.</p>
   </section>
 
   <!-- ================= 04 ================= -->
@@ -608,6 +628,14 @@
       <figcaption><b>배 위에서 올려다본 아메리칸 폭포</b> · 물안개 때문에 렌즈를 계속 닦아야 합니다 · 2026.08.12 15:49</figcaption>
     </figure>
 
+    <figure class="nf-media nf-media--narrow">
+      <span class="nf-media-k">Direct footage · 직접 촬영</span>
+      <video controls muted loop playsinline preload="metadata" poster="media/american-falls-boat-poster.jpg" width="960" height="946" aria-label="아메리칸 폭포 아래를 지나는 크루즈 보트">
+        <source src="media/american-falls-boat.mp4" type="video/mp4">
+      </video>
+      <figcaption><b>폭포 아래를 지나는 크루즈 보트</b> · 창가에서 내려다본 아메리칸 폭포와 물안개 · 2026.08 직접 촬영</figcaption>
+    </figure>
+
     <table class="tbl multi">
       <thead><tr><th>구분</th><th>요금</th><th>메모</th></tr></thead>
       <tbody>
@@ -641,6 +669,16 @@
       <li><b>클리프턴 힐</b><span>폭포에서 걸어 10분 거리에 놀이시설과 식당이 모여 있습니다. 아이와 함께라면 저녁 전에 한 번 들를 만합니다.</span></li>
       <li><b>사진</b><span>물안개가 계속 날립니다. 렌즈를 닦을 천과 방수 커버를 챙기면 사진이 훨씬 잘 나옵니다.</span></li>
     </ul>
+
+    <figure class="lead-fig">
+      <img src="images/rainbow-skyline.webp" srcset="images/rainbow-skyline-m.webp 800w, images/rainbow-skyline.webp 1600w" sizes="(max-width:760px) 100vw, 800px" alt="폭포 아래 무지개와 캐나다 스카이라인 — 쉐라톤 폴스뷰, 스카이론 타워, 스카이휠" width="1600" height="1435" loading="lazy" decoding="async">
+      <figcaption><b>폭포 아래 무지개와 스카이라인</b> · 쉐라톤 폴스뷰, 스카이론 타워, 스카이휠이 한눈에 · 2026.08 직접 촬영</figcaption>
+    </figure>
+
+    <figure class="nf-fig--solo">
+      <img src="images/tesla-statue.webp" srcset="images/tesla-statue-m.webp 718w, images/tesla-statue.webp 1435w" sizes="(max-width:520px) 100vw, 430px" alt="퀸 빅토리아 파크의 니콜라 테슬라 동상" width="1435" height="1600" loading="lazy" decoding="async">
+      <figcaption><b>퀸 빅토리아 파크의 니콜라 테슬라 동상</b> · 교류 전류로 나이아가라 수력발전을 가능하게 한 발명가 · 2026.08 직접 촬영</figcaption>
+    </figure>
   </section>
 
   <!-- ================= 08 ================= -->
@@ -769,6 +807,10 @@
         <div class="aff-official">마이리얼트립 상품명 · [타미스]❄나이아가라 1박2일｜스카이론 스테이크·쉐라톤급 호텔 폭포뷰 객실 포함(뉴욕출발)</div>
         <p>2026년 8월 아이와 함께 실제로 이용한, 이 페이지의 주인공 상품입니다. 새벽 5시 뉴저지 출발, 스카이론 타워 3코스 런치, 캐나다 쉐라톤급 호텔 1박, 이튿날 호텔 조식까지 포함됩니다. 이동은 길지만 폭포 옆에서 하룻밤을 자고 아침 산책까지 할 수 있어 1박 2일을 골랐습니다.</p>
         <p class="aff-sub">다만 8월에 제가 묵은 방은 폭포뷰가 아니었습니다. 방 뷰 조건과 추가 비용은 예약 전에 확인하세요(본문 08번). 11/1~3/31 투어는 전원 폭포뷰 객실입니다.</p>
+        <figure class="aff-photo">
+          <img src="images/sprinter-interior.webp" srcset="images/sprinter-interior-m.webp 718w, images/sprinter-interior.webp 1435w" sizes="(max-width:700px) 100vw, 792px" alt="실제 탑승한 메르세데스-벤츠 스프린터 고급 차량 실내" width="1435" height="1600" loading="lazy" decoding="async">
+          <figcaption><b>실제 탑승한 벤츠 스프린터 고급 차량 실내</b> · 천장 무드등과 가죽 시트, 넓은 창이 있는 고급 밴 · 2026.08 직접 촬영</figcaption>
+        </figure>
         <ul class="aff-facts">
           <li><b>일정</b>1박 2일(41시간) · 한국어 가이드 · 최소 11인 출발</li>
           <li><b>포함</b>차량·기사·가이드 팁 · 캐나다 호텔 1박 · 스카이론 전망대 3코스 런치 · 2일차 호텔 조식</li>
@@ -852,6 +894,14 @@
   <section id="s13" class="sec">
     <div class="sec-head"><span class="sec-num">13</span><h2>저녁의 나이아가라 — 폭죽과 야간 조명</h2></div>
     <p class="lede">폭포의 낮이 끝나면 매일 밤 조명이 들어오고, 시즌에는 폭죽이 협곡 위로 올라갑니다. 조명과 폭죽은 다른 프로그램입니다. 조명은 1년 내내 매일, 폭죽은 시즌·요일별로 열립니다. 아래는 2027년 1월 2일 나이아가라 파크스와 나이아가라 폴스 투어리즘 공식 안내로 확인한 내용입니다.</p>
+
+    <figure class="nf-media">
+      <span class="nf-media-k">Direct footage · 직접 촬영</span>
+      <video controls muted loop playsinline preload="metadata" poster="media/fireworks-poster.jpg" width="1066" height="960" aria-label="나이아가라 폭포 협곡 위로 쏘아 올린 폭죽 영상">
+        <source src="media/fireworks.mp4" type="video/mp4">
+      </video>
+      <figcaption><b>직접 촬영한 실제 폭죽 영상</b> · 아메리칸 폭포와 호스슈 폭포 사이 협곡 위로 올라간 불꽃(약 1분 22초) · 2026.08</figcaption>
+    </figure>
 
     <h3 class="sub-h">폭죽 일정 — 시즌과 요일별 시간<span class="en">Fireworks</span></h3>
     <table class="tbl multi">
@@ -987,6 +1037,14 @@
     </table>
     <p class="src">출처: <a href="https://www.cliftonhill.com/niagara-falls-attractions" target="_blank" rel="noopener">Clifton Hill — Attractions &amp; Fun Pass</a> · <a href="https://www.cliftonhill.com/info/hours" target="_blank" rel="noopener">Clifton Hill — Hours</a> · 스카이휠·스피드웨이·미드웨이 각 공식 페이지 (2027년 1월 2일 확인)</p>
 
+    <figure class="nf-media">
+      <span class="nf-media-k">Direct footage · 직접 촬영</span>
+      <video controls muted loop playsinline preload="metadata" poster="media/skywheel-night-poster.jpg" width="960" height="600" aria-label="밤의 클리프턴 힐 나이아가라 스카이휠">
+        <source src="media/skywheel-night.mp4" type="video/mp4">
+      </video>
+      <figcaption><b>밤의 클리프턴 힐, 나이아가라 스카이휠</b> · 밤이 되면 조명이 들어오는 대관람차 · 2026.08 직접 촬영</figcaption>
+    </figure>
+
     <ul class="tips" style="margin-top:18px">
       <li><b>아이 동반</b><span>스카이휠은 전 연령, 스피드웨이는 운전자 147cm·동승 101cm 이상이면 탈 수 있습니다. 3~12세는 스카이휠·스피드웨이 요금이 따로 있습니다.</span></li>
       <li><b>덜 붐비는 때</b><span>클리프턴 힐 공식 안내는 오전 11시 전이 가장 한산하고 평일이 주말보다 여유롭다고 안내합니다.</span></li>
@@ -1112,6 +1170,11 @@
       <span class="t">한쪽만 고른다면</span>
       폭포 세 개가 한 화면에 들어오는 정면 파노라마와 야간 조명·폭죽은 캐나다 쪽이 보기 좋습니다. 미국 쪽은 폭포에 더 가까이 다가가고 싶거나 주립공원 산책을 좋아할 때 좋은 선택입니다. 하루에 양쪽을 다 보고 싶다면 여권을 챙겨 래인보우 브리지를 건너세요.
     </div>
+
+    <figure class="lead-fig">
+      <img src="images/falls-panorama.webp" srcset="images/falls-panorama-m.webp 800w, images/falls-panorama.webp 1600w" sizes="(max-width:760px) 100vw, 800px" alt="한 화면에 담은 아메리칸 폭포, 브라이덜 베일 폭포, 호스슈 폭포와 크루즈 선착장" width="1600" height="1435" loading="lazy" decoding="async">
+      <figcaption><b>캐나다 쪽에서 한 화면에 담은 폭포 세 개</b> · 왼쪽 아메리칸 폭포와 브라이덜 베일, 오른쪽 물안개에 덮인 호스슈 폭포, 아래 크루즈 선착장 · 2026.08 직접 촬영</figcaption>
+    </figure>
   </section>
 
   <!-- ================= 19 ================= -->
@@ -1216,7 +1279,7 @@
     <b>확인 기준</b> 1~11번의 여행 기록은 2026년 12월 2일 기준(마이리얼트립 상품 3509784, 스카이론 타워, 나이아가라 파크스, 메이드 오브 더 미스트)입니다. 12~20번의 상품·일정·요금·교통·국경 정보와 19번 계절 안내는 2027년 1월 2일에 아래 공식 자료에서 확인했습니다.<br>
     <b>공식 출처</b> <a href="https://www.niagaraparks.com/events/falls-fireworks/" target="_blank" rel="noopener">Niagara Parks 폭죽</a> · <a href="https://www.niagaraparks.com/events/falls-illumination/" target="_blank" rel="noopener">폭포 조명</a> · <a href="https://www.niagaraparks.com/events/winter-festival-of-lights/" target="_blank" rel="noopener">Winter Festival of Lights</a> · <a href="https://www.niagaraparks.com/parking-and-transportation/wego-niagara-falls-bus/" target="_blank" rel="noopener">WEGO</a> · <a href="https://www.niagaraparks.com/parking-and-transportation/niagara-parks-parking/" target="_blank" rel="noopener">주차</a> · <a href="https://www.niagaraparks.com/parking-and-transportation/traveling-from-toronto/" target="_blank" rel="noopener">토론토에서 오기</a> · <a href="https://www.niagarafallstourism.com/fireworks/" target="_blank" rel="noopener">Niagara Falls Tourism 폭죽</a> · <a href="https://www.niagarafallstourism.com/illumination/" target="_blank" rel="noopener">조명</a> · <a href="https://www.niagarafallstourism.com/wfol/" target="_blank" rel="noopener">Winter Festival of Lights</a> · <a href="https://www.skylon.com/the-view/fireworks/" target="_blank" rel="noopener">Skylon Tower</a> · <a href="https://www.cliftonhill.com/niagara-falls-attractions" target="_blank" rel="noopener">Clifton Hill</a> · <a href="https://www.niagarafallsusa.com/planning-tools/transportation/" target="_blank" rel="noopener">Niagara Falls USA</a> · <a href="https://www.niagarafallsstatepark.com/" target="_blank" rel="noopener">Niagara Falls State Park</a> · <a href="https://www.niagarafallsbridges.com/crossing-info/pedestrian-crossing-information" target="_blank" rel="noopener">Niagara Falls Bridge Commission</a> · <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/entry-requirements-country.html" target="_blank" rel="noopener">Canada.ca eTA</a> · <a href="https://www.cbp.gov/travel/international-visitors/esta/frequently-asked-questions-about-visa-waiver-program-vwp-and-electronic-system-travel" target="_blank" rel="noopener">CBP ESTA</a> · <a href="https://www.gotransit.com/en/partners-and-promotions/toronto-to-niagara-falls-weekday-trips" target="_blank" rel="noopener">GO Transit</a> · <a href="https://www.flixbus.ca/bus-routes/toronto-on-niagara-falls-on" target="_blank" rel="noopener">FlixBus</a> · <a href="https://ca.megabus.com/route-guides/toronto-to-niagara-falls-bus" target="_blank" rel="noopener">Megabus</a> · <a href="https://www.amtrak.com/maple-leaf-train" target="_blank" rel="noopener">Amtrak Maple Leaf</a> · <a href="https://www.cbc.ca/news/canada/hamilton/marineland-niagara-last-beluga-9.7327953" target="_blank" rel="noopener">CBC Marineland</a> (2027년 1월 2일 확인)<br>
     <b>예약 상품</b> 12번·16번 상품 카드의 가격·포함 사항은 2027년 1월 2일 마이리얼트립(상품 3509784)과 클룩(상품 44602·98140·100670) 페이지에서 확인했습니다.<br>
-    <b>사진</b> 2026년 8월 12~13일 직접 촬영한 6장입니다. 사람이 크게 잡힌 사진과 가족 얼굴이 나오는 컷은 넣지 않았습니다.<br>
+    <b>사진·영상</b> 2026년 8월 12~13일 직접 촬영한 사진 11장과 영상 3편(폭죽·스카이휠·아메리칸 폭포)입니다. 사람이 크게 잡힌 사진과 가족 얼굴이 나오는 컷은 넣지 않았고, 스카이휠 영상은 지나가는 사람들의 얼굴이 잡히지 않도록 관람차 중심으로 프레임을 잘랐습니다.<br>
     <b>주의</b> 요금·운영시간·운항 기간·축제·폭죽 일정·교통·국경 규정은 바뀔 수 있습니다. 예약과 방문 전에 공식 안내를 확인하세요.
     <p class="attr">마이리얼트립·클룩·트립닷컴 링크는 파트너스 링크로, 예약 시 사이트 운영에 일부 도움이 됩니다. 요금과 조건은 예약처 안내 그대로입니다.</p>
     <p class="sig">Niagara Falls, One Night · New York to Canada</p>
