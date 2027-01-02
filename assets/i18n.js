@@ -806,29 +806,33 @@
   "Disney private transfer",
   "迪士尼私人接送"
  ],
- "Trip.com — 첫 항공권 2.2만원": [
-  "Trip.com — ₩22,000 off your first flight",
-  "Trip.com — 首张机票减2.2万韩元"
+ "Trip.com — 1월 공식 기획전": [
+  "Trip.com — January official sale",
+  "Trip.com — 1月官方活动"
  ],
- "12월 항공·호텔 할인코드": [
-  "December flight & hotel promo codes",
-  "12月机票·酒店优惠码"
+ "1월 항공+호텔 반값 쿠폰": [
+  "January flight + hotel half-price coupons",
+  "1月机票+酒店半价优惠券"
  ],
- "코드 유효 2026.12.31까지": [
-  "Code valid through 31 Dec 2026",
-  "优惠码有效期至2026.12.31"
+ "공식 기획전 2027.1.24까지 · 매일 오전 11시 선착순": [
+  "Official sale through 24 Jan 2027 · daily from 11:00, first come first served",
+  "官方活动截至2027.1.24 · 每天上午11点先到先得"
  ],
- "22만원 이상 5,000원 · 55만원 이상 22,000원. 첫 호텔은 앱 쿠폰 최대 10%.": [
-  "₩5,000 off over ₩220,000 · ₩22,000 off over ₩550,000. Up to 10% app coupon on your first hotel.",
-  "满22万韩元减5,000韩元 · 满55万韩元减22,000韩元。首次酒店预订可用App优惠券最高减10%。"
+ "항공+호텔 50% 쿠폰(최대 10만원)과 10% 쿠폰이 매일 오전 11시에 열립니다. 시드니 항공·호텔 50% 쿠폰은 2.14까지. 1월 공개 할인코드는 없어 기획전 쿠폰으로 받습니다.": [
+  "A flight + hotel 50% coupon (up to ₩100,000) and a 10% coupon open every day at 11:00. Sydney flight·hotel 50% coupons run through 14 Feb. There is no public promo code in January — collect the sale coupon instead.",
+  "机票+酒店50%优惠券（最高10万韩元）与10%优惠券每天上午11点开放。悉尼机票·酒店50%优惠券截至2.14。1月没有公开优惠码，请在活动中领取优惠券。"
  ],
  "복사": [
   "Copy",
   "复制"
  ],
- "코드 적용 조건 보기": [
-  "See code terms",
-  "查看优惠码适用条件"
+ "공식 기획전 조건": [
+  "Official sale terms",
+  "查看官方活动条件"
+ ],
+ "시드니 50% 조건": [
+  "Sydney 50% terms",
+  "查看悉尼50%活动条件"
  ],
  "항공권 검색": [
   "Search flights",
@@ -978,17 +982,13 @@
   "Affiliate disclosure · Bookings through the link may earn us a commission. Discounts and booking terms are shown on Trip.com.",
   "联盟广告 · 通过链接预订，我们可能获得一定佣金。优惠及预订条件请以Trip.com为准。"
  ],
- "할인코드는 어디에 입력하나요?": [
-  "Where do I enter the promo code?",
-  "优惠码在哪里输入？"
+ "트립닷컴 1월 할인코드는 없나요?": [
+  "Is there a Trip.com promo code for January?",
+  "Trip.com 1月有优惠码吗？"
  ],
- "트립닷컴 항공권 결제 화면의 쿠폰·프로모션 코드 입력란에": [
-  "On the Trip.com flight checkout screen, enter ",
-  "在Trip.com机票结账页面的优惠券·促销代码栏中输入 "
- ],
- "을 넣습니다. 첫 항공권 예약이 대상이고, 할인은 220,000원 이상 5,000원·550,000원 이상 22,000원입니다.": [
-  " in the coupon / promo code field. Valid for a first flight booking: ₩5,000 off over ₩220,000, ₩22,000 off over ₩550,000.",
-  "。仅限首次机票预订：满220,000韩元减5,000韩元，满550,000韩元减22,000韩元。"
+ "2027년 1월 2일 기준 트립닷컴 공식 할인 안내에 일반 공개 할인코드는 없습니다. 12월 31일까지였던 첫 항공권 코드는 1월 안내에서 내려갔습니다. 대신 공식 기획전 ‘요즘은 다 트립이야’에서 매일 오전 11시 항공+호텔 50% 쿠폰(최대 10만원)을 선착순으로 받습니다. 기획전은 2027년 1월 24일까지, 시드니 항공·호텔 50% 쿠폰은 2월 14일까지입니다.": [
+  "As of 2 Jan 2027, Trip.com’s official discount page lists no public promo code. The first-flight code that ran through 31 Dec has been removed from the January notice. Instead, the official “요즘은 다 트립이야” sale gives out a flight + hotel 50% coupon (up to ₩100,000) every day at 11:00, first come first served. The sale runs through 24 Jan 2027, and Sydney flight·hotel 50% coupons through 14 Feb.",
+  "截至2027年1月2日，Trip.com官方优惠页面没有公开优惠码。原本用至12月31日的首张机票优惠码已从1月公告中撤下。取而代之的是官方活动“요즘은 다 트립이야”，每天上午11点先到先得发放机票+酒店50%优惠券（最高10万韩元）。活动截至2027年1月24日，悉尼机票·酒店50%优惠券截至2月14日。"
  ],
  "제휴 링크로 예약하면 요금이 더 비싸지나요?": [
   "Does booking through an affiliate link cost more?",
